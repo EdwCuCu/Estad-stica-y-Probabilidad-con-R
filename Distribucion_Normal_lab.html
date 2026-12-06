@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Práctica computacional 1. Distribución normal</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="distribucion_normal_lab_files/libs/clipboard/clipboard.min.js"></script>
+<script src="distribucion_normal_lab_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="distribucion_normal_lab_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="distribucion_normal_lab_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="distribucion_normal_lab_files/libs/quarto-html/popper.min.js"></script>
+<script src="distribucion_normal_lab_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="distribucion_normal_lab_files/libs/quarto-html/anchor.min.js"></script>
+<link href="distribucion_normal_lab_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="distribucion_normal_lab_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="distribucion_normal_lab_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="distribucion_normal_lab_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="distribucion_normal_lab_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="distribucion_normal_lab_files/libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+
+<script src="distribucion_normal_lab_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="distribucion_normal_lab_files/libs/plotly-binding-4.12.1/plotly.js"></script>
+
+<script src="distribucion_normal_lab_files/libs/typedarray-0.1/typedarray.min.js"></script>
+
+<script src="distribucion_normal_lab_files/libs/jquery-3.5.1/jquery.min.js"></script>
+
+<link href="distribucion_normal_lab_files/libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="distribucion_normal_lab_files/libs/crosstalk-1.2.1/js/crosstalk.min.js"></script>
+
+<link href="distribucion_normal_lab_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="distribucion_normal_lab_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Práctica computacional 1. Distribución normal</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="objetivo" class="level2">
+<h2 class="anchored" data-anchor-id="objetivo">Objetivo</h2>
+<p>Calcular probabilidades asociadas con una variable aleatoria normal mediante R y comparar los resultados teóricos con estimaciones obtenidas por simulación.</p>
+</section>
+<section id="fundamentos-matemáticos" class="level2">
+<h2 class="anchored" data-anchor-id="fundamentos-matemáticos">Fundamentos matemáticos</h2>
+<p>Sea <span class="math inline">\(X\)</span> una variable aleatoria con distribución normal:</p>
+<p><span class="math display">\[
+X \sim N(\mu,\sigma^2)
+\]</span></p>
+<p>La variable normal estándar se obtiene mediante:</p>
+<p><span class="math display">\[
+Z=\frac{X-\mu}{\sigma}
+\]</span></p>
+<p>donde <span class="math inline">\(\mu\)</span> representa la media poblacional y <span class="math inline">\(\sigma\)</span> la desviación estándar.</p>
+<p>En R, la función <code>pnorm()</code> permite calcular probabilidades acumuladas.</p>
+</section>
+<section id="problema-1.-distribución-normal-estándar" class="level2">
+<h2 class="anchored" data-anchor-id="problema-1.-distribución-normal-estándar">Problema 1. Distribución normal estándar</h2>
+<p>Sea <span class="math inline">\(Z\sim N(0,1)\)</span>.</p>
+<p>Calcule las siguientes probabilidades:</p>
+<ol type="a">
+<li><p><span class="math inline">\(P(Z\leq 1.5)\)</span></p></li>
+<li><p><span class="math inline">\(P(Z\leq 1)\)</span></p></li>
+<li><p><span class="math inline">\(P(1\leq Z\leq 1.5)\)</span></p></li>
+<li><p><span class="math inline">\(P(0\leq Z\leq 2.5)\)</span></p></li>
+</ol>
+<section id="implementación-en-r" class="level3">
+<h3 class="anchored" data-anchor-id="implementación-en-r">Implementación en R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad acumulada hasta 1.5</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="fl">1.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.9331928</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad acumulada hasta 1</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.8413447</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad entre 1 y 1.5</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="fl">1.5</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.09184805</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad entre 0 y 2.5</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="fl">2.5</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4937903</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="problema-2.-cálculo-de-probabilidades" class="level2">
+<h2 class="anchored" data-anchor-id="problema-2.-cálculo-de-probabilidades">Problema 2. Cálculo de probabilidades</h2>
+<p>Calcule:</p>
+<ol type="a">
+<li><p><span class="math inline">\(P(0\leq Z\leq 0.83)\)</span></p></li>
+<li><p><span class="math inline">\(P(-1.57\leq Z\leq 0)\)</span></p></li>
+<li><p><span class="math inline">\(P(Z&gt;0.44)\)</span></p></li>
+<li><p><span class="math inline">\(P(Z&gt;-0.23)\)</span></p></li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado a</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="fl">0.83</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2967306</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado b</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">0</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fl">1.57</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4417924</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado c</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="fl">0.44</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.3299686</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado d</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fl">0.23</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.5909541</code></pre>
+</div>
+</div>
+</section>
+<section id="problema-3.-distribución-normal-general" class="level2">
+<h2 class="anchored" data-anchor-id="problema-3.-distribución-normal-general">Problema 3. Distribución normal general</h2>
+<p>Una población normal tiene media 20 y desviación estándar 4.</p>
+<p>Calcule:</p>
+<ol type="a">
+<li><p>El valor estandarizado correspondiente a 25.</p></li>
+<li><p>La proporción de la población entre 20 y 25.</p></li>
+<li><p>La proporción de la población menor que 18.</p></li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>desviacion <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado a</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (<span class="dv">25</span> <span class="sc">-</span> media) <span class="sc">/</span> desviacion</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>z</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.25</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado b</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">25</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion) <span class="sc">-</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(<span class="dv">20</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.3943502</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado c</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">18</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.3085375</code></pre>
+</div>
+</div>
+</section>
+<section id="problema-4.-distribución-normal-con-media-12.2" class="level2">
+<h2 class="anchored" data-anchor-id="problema-4.-distribución-normal-con-media-12.2">Problema 4. Distribución normal con media 12.2</h2>
+<p>Una población tiene distribución normal con media 12.2 y desviación estándar 2.5.</p>
+<p>Calcule:</p>
+<ol type="a">
+<li><p>El valor estandarizado correspondiente a 14.3.</p></li>
+<li><p>La proporción de la población comprendida entre 12.2 y 14.3.</p></li>
+<li><p>La proporción de la población menor que 10.</p></li>
+</ol>
+<section id="implementación-computacional" class="level3">
+<h3 class="anchored" data-anchor-id="implementación-computacional">Implementación computacional</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> <span class="fl">12.2</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>desviacion <span class="ot">&lt;-</span> <span class="fl">2.5</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co"># a) Estandarización</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (<span class="fl">14.3</span> <span class="sc">-</span> media) <span class="sc">/</span> desviacion</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>z</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.84</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># b) Probabilidad entre 12.2 y 14.3</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="fl">14.3</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion) <span class="sc">-</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(<span class="fl">12.2</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2995458</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># c) Probabilidad de valores menores que 10</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">10</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1894297</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="problema-5.-distribución-de-salarios" class="level2">
+<h2 class="anchored" data-anchor-id="problema-5.-distribución-de-salarios">Problema 5. Distribución de salarios</h2>
+<p>Un estudio sobre salarios por hora de integrantes de equipos de mantenimiento de aerolíneas encontró un salario medio de 20.50 dólares y una desviación estándar de 3.50 dólares.</p>
+<p>Suponga que los salarios siguen una distribución normal.</p>
+<p>Calcule la probabilidad de que un trabajador seleccionado aleatoriamente gane:</p>
+<ol type="a">
+<li><p>Entre 20.50 y 24 dólares por hora.</p></li>
+<li><p>Más de 24 dólares por hora.</p></li>
+<li><p>Menos de 19 dólares por hora.</p></li>
+</ol>
+<section id="implementación-computacional-1" class="level3">
+<h3 class="anchored" data-anchor-id="implementación-computacional-1">Implementación computacional</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> <span class="fl">20.50</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>desviacion <span class="ot">&lt;-</span> <span class="fl">3.50</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co"># a) Entre 20.50 y 24</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">24</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion) <span class="sc">-</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(<span class="fl">20.50</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.3413447</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># b) Más de 24</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">24</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1586553</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># c) Menos de 19</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">19</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.3341176</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="problema-6.-distribución-de-pesos" class="level2">
+<h2 class="anchored" data-anchor-id="problema-6.-distribución-de-pesos">Problema 6. Distribución de pesos</h2>
+<p>Una variable aleatoria presenta distribución normal con media de 400 libras y desviación estándar de 10 libras.</p>
+<p>Calcule:</p>
+<ol type="a">
+<li><p>La probabilidad de obtener un valor entre 400 y 415 libras.</p></li>
+<li><p>La probabilidad de obtener un valor entre 395 y 400 libras.</p></li>
+<li><p>La probabilidad de obtener un valor inferior a 395 libras.</p></li>
+</ol>
+<section id="implementación-computacional-2" class="level3">
+<h3 class="anchored" data-anchor-id="implementación-computacional-2">Implementación computacional</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> <span class="dv">400</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>desviacion <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="co"># a) Entre 400 y 415</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">415</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion) <span class="sc">-</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(<span class="dv">400</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4331928</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># b) Entre 395 y 400</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">400</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion) <span class="sc">-</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(<span class="dv">395</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1914625</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># c) Menor que 395</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">395</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.3085375</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="simulación-computacional" class="level2">
+<h2 class="anchored" data-anchor-id="simulación-computacional">Simulación computacional</h2>
+<p>Vamos a estimar mediante simulación la probabilidad:</p>
+<p><span class="math display">\[
+P(1\leq Z\leq 1.5)
+\]</span></p>
+<p>Primero calculamos su valor teórico y después generamos observaciones aleatorias de una distribución normal estándar.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Generar 10000 observaciones</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">10000</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>)</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad teórica</span></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>prob_teorica <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(<span class="fl">1.5</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">1</span>)</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimación mediante simulación</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>prob_simulada <span class="ot">&lt;-</span> <span class="fu">mean</span>(datos <span class="sc">&gt;=</span> <span class="dv">1</span> <span class="sc">&amp;</span> datos <span class="sc">&lt;=</span> <span class="fl">1.5</span>)</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparación</span></span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">Probabilidad_teorica =</span> prob_teorica,</span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Probabilidad_simulada =</span> prob_simulada</span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Probabilidad_teorica Probabilidad_simulada
+1           0.09184805                0.0882</code></pre>
+</div>
+</div>
+</section>
+<section id="representación-gráfica" class="level2">
+<h2 class="anchored" data-anchor-id="representación-gráfica">Representación gráfica</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Valores de la distribución normal estándar</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">1000</span>)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(x)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Límites del intervalo</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fl">1.5</span></span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Dibujar la curva normal</span></span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, y,</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>     <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"darkblue"</span>,</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>     <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Distribución normal estándar"</span>,</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Valores de Z"</span>,</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Densidad"</span>)</span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcular el área del intervalo</span></span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a>x_area <span class="ot">&lt;-</span> <span class="fu">seq</span>(a, b, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>y_area <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(x_area)</span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Sombrear el área</span></span>
+<span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a><span class="fu">polygon</span>(<span class="fu">c</span>(a, x_area, b),</span>
+<span id="cb43-24"><a href="#cb43-24" aria-hidden="true" tabindex="-1"></a>        <span class="fu">c</span>(<span class="dv">0</span>, y_area, <span class="dv">0</span>),</span>
+<span id="cb43-25"><a href="#cb43-25" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"lightblue"</span>,</span>
+<span id="cb43-26"><a href="#cb43-26" aria-hidden="true" tabindex="-1"></a>        <span class="at">border =</span> <span class="cn">NA</span>)</span>
+<span id="cb43-27"><a href="#cb43-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-28"><a href="#cb43-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Dibujar nuevamente la curva</span></span>
+<span id="cb43-29"><a href="#cb43-29" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(x, y, <span class="at">col =</span> <span class="st">"darkblue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb43-30"><a href="#cb43-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-31"><a href="#cb43-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcular la probabilidad</span></span>
+<span id="cb43-32"><a href="#cb43-32" aria-hidden="true" tabindex="-1"></a>probabilidad <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(b) <span class="sc">-</span> <span class="fu">pnorm</span>(a)</span>
+<span id="cb43-33"><a href="#cb43-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-34"><a href="#cb43-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Mostrar el resultado</span></span>
+<span id="cb43-35"><a href="#cb43-35" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>,</span>
+<span id="cb43-36"><a href="#cb43-36" aria-hidden="true" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"Probabilidad ="</span>,</span>
+<span id="cb43-37"><a href="#cb43-37" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">round</span>(probabilidad, <span class="dv">4</span>)),</span>
+<span id="cb43-38"><a href="#cb43-38" aria-hidden="true" tabindex="-1"></a>       <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-normal-sombreada" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-normal-sombreada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="distribucion_normal_lab_files/figure-html/fig-normal-sombreada-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-normal-sombreada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Probabilidad bajo la curva normal estándar
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="experimentación-computacional-distribución-normal" class="level2">
+<h2 class="anchored" data-anchor-id="experimentación-computacional-distribución-normal">Experimentación computacional: distribución normal</h2>
+<p>Sea <span class="math inline">\(X\sim N(\mu,\sigma^2)\)</span>. Para <span class="math inline">\(a&lt;b\)</span>, la probabilidad de que <span class="math inline">\(X\)</span> pertenezca al intervalo <span class="math inline">\([a,b]\)</span> es</p>
+<p><span class="math display">\[
+P(a\leq X\leq b)=\Phi\left(\frac{b-\mu}{\sigma}\right)-\Phi\left(\frac{a-\mu}{\sigma}\right),
+\]</span></p>
+<p>donde <span class="math inline">\(\Phi\)</span> es la función de distribución acumulada de la normal estándar. En el siguiente ejemplo se estudia el intervalo <span class="math inline">\([20,25]\)</span> para una distribución con media 20 y desviación estándar 4. La gráfica permite ampliar y explorar la curva con el cursor; para cambiar los parámetros es necesario editar el código y volver a ejecutar el documento.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Parámetros y límites del intervalo</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>media_interactiva <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>desviacion_interactiva <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>a_interactiva <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>b_interactiva <span class="ot">&lt;-</span> <span class="dv">25</span></span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(desviacion_interactiva <span class="sc">&gt;</span> <span class="dv">0</span>, a_interactiva <span class="sc">&lt;</span> b_interactiva)</span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Curva y región sombreada</span></span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>x_interactiva <span class="ot">&lt;-</span> <span class="fu">seq</span>(media_interactiva <span class="sc">-</span> <span class="dv">5</span> <span class="sc">*</span> desviacion_interactiva,</span>
+<span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a>                     media_interactiva <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> desviacion_interactiva,</span>
+<span id="cb44-14"><a href="#cb44-14" aria-hidden="true" tabindex="-1"></a>                     <span class="at">length.out =</span> <span class="dv">1000</span>)</span>
+<span id="cb44-15"><a href="#cb44-15" aria-hidden="true" tabindex="-1"></a>y_interactiva <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(x_interactiva, <span class="at">mean =</span> media_interactiva,</span>
+<span id="cb44-16"><a href="#cb44-16" aria-hidden="true" tabindex="-1"></a>                       <span class="at">sd =</span> desviacion_interactiva)</span>
+<span id="cb44-17"><a href="#cb44-17" aria-hidden="true" tabindex="-1"></a>x_area_interactiva <span class="ot">&lt;-</span> <span class="fu">seq</span>(a_interactiva, b_interactiva, <span class="at">length.out =</span> <span class="dv">300</span>)</span>
+<span id="cb44-18"><a href="#cb44-18" aria-hidden="true" tabindex="-1"></a>y_area_interactiva <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(x_area_interactiva, <span class="at">mean =</span> media_interactiva,</span>
+<span id="cb44-19"><a href="#cb44-19" aria-hidden="true" tabindex="-1"></a>                            <span class="at">sd =</span> desviacion_interactiva)</span>
+<span id="cb44-20"><a href="#cb44-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-21"><a href="#cb44-21" aria-hidden="true" tabindex="-1"></a>probabilidad_interactiva <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(b_interactiva, <span class="at">mean =</span> media_interactiva,</span>
+<span id="cb44-22"><a href="#cb44-22" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">sd =</span> desviacion_interactiva) <span class="sc">-</span></span>
+<span id="cb44-23"><a href="#cb44-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(a_interactiva, <span class="at">mean =</span> media_interactiva,</span>
+<span id="cb44-24"><a href="#cb44-24" aria-hidden="true" tabindex="-1"></a>        <span class="at">sd =</span> desviacion_interactiva)</span>
+<span id="cb44-25"><a href="#cb44-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-26"><a href="#cb44-26" aria-hidden="true" tabindex="-1"></a>fig <span class="ot">&lt;-</span> <span class="fu">plot_ly</span>()</span>
+<span id="cb44-27"><a href="#cb44-27" aria-hidden="true" tabindex="-1"></a>fig <span class="ot">&lt;-</span> fig <span class="sc">|&gt;</span></span>
+<span id="cb44-28"><a href="#cb44-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_trace</span>(<span class="at">x =</span> <span class="fu">c</span>(a_interactiva, x_area_interactiva, b_interactiva),</span>
+<span id="cb44-29"><a href="#cb44-29" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">0</span>, y_area_interactiva, <span class="dv">0</span>),</span>
+<span id="cb44-30"><a href="#cb44-30" aria-hidden="true" tabindex="-1"></a>            <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">"lines"</span>, <span class="at">fill =</span> <span class="st">"toself"</span>,</span>
+<span id="cb44-31"><a href="#cb44-31" aria-hidden="true" tabindex="-1"></a>            <span class="at">fillcolor =</span> <span class="st">"rgba(0, 120, 255, 0.35)"</span>,</span>
+<span id="cb44-32"><a href="#cb44-32" aria-hidden="true" tabindex="-1"></a>            <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"rgba(0, 120, 255, 0)"</span>),</span>
+<span id="cb44-33"><a href="#cb44-33" aria-hidden="true" tabindex="-1"></a>            <span class="at">name =</span> <span class="st">"Área del intervalo"</span>, <span class="at">hoverinfo =</span> <span class="st">"skip"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb44-34"><a href="#cb44-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_trace</span>(<span class="at">x =</span> x_interactiva, <span class="at">y =</span> y_interactiva,</span>
+<span id="cb44-35"><a href="#cb44-35" aria-hidden="true" tabindex="-1"></a>            <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">"lines"</span>,</span>
+<span id="cb44-36"><a href="#cb44-36" aria-hidden="true" tabindex="-1"></a>            <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"darkblue"</span>, <span class="at">width =</span> <span class="dv">3</span>),</span>
+<span id="cb44-37"><a href="#cb44-37" aria-hidden="true" tabindex="-1"></a>            <span class="at">name =</span> <span class="st">"Densidad normal"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb44-38"><a href="#cb44-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout</span>(<span class="at">title =</span> <span class="fu">paste0</span>(<span class="st">"P("</span>, a_interactiva, <span class="st">" ≤ X ≤ "</span>, b_interactiva,</span>
+<span id="cb44-39"><a href="#cb44-39" aria-hidden="true" tabindex="-1"></a>                        <span class="st">") = "</span>, <span class="fu">round</span>(probabilidad_interactiva, <span class="dv">4</span>)),</span>
+<span id="cb44-40"><a href="#cb44-40" aria-hidden="true" tabindex="-1"></a>         <span class="at">xaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"Valores de X"</span>),</span>
+<span id="cb44-41"><a href="#cb44-41" aria-hidden="true" tabindex="-1"></a>         <span class="at">yaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"Densidad"</span>))</span>
+<span id="cb44-42"><a href="#cb44-42" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-normal-interactiva" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-normal-interactiva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-975a4f68af2061b890ff" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-975a4f68af2061b890ff">{"x":{"visdat":{"49cce1f5fdf":["function () ","plotlyVisDat"]},"cur_data":"49cce1f5fdf","attrs":{"49cce1f5fdf":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":[20,20,20.016722408026755,20.03344481605351,20.050167224080269,20.066889632107024,20.083612040133779,20.100334448160535,20.11705685618729,20.133779264214049,20.150501672240804,20.167224080267559,20.183946488294314,20.200668896321069,20.217391304347824,20.234113712374583,20.250836120401338,20.267558528428093,20.284280936454849,20.301003344481604,20.317725752508363,20.334448160535118,20.351170568561873,20.367892976588628,20.384615384615383,20.401337792642142,20.418060200668897,20.434782608695652,20.451505016722408,20.468227424749163,20.484949832775921,20.501672240802677,20.518394648829432,20.535117056856187,20.551839464882942,20.568561872909697,20.585284280936456,20.602006688963211,20.618729096989966,20.635451505016722,20.652173913043477,20.668896321070235,20.685618729096991,20.702341137123746,20.719063545150501,20.735785953177256,20.752508361204015,20.76923076923077,20.785953177257525,20.80267558528428,20.819397993311036,20.836120401337794,20.852842809364549,20.869565217391305,20.88628762541806,20.903010033444815,20.91973244147157,20.936454849498329,20.953177257525084,20.969899665551839,20.986622073578594,21.00334448160535,21.020066889632108,21.036789297658864,21.053511705685619,21.070234113712374,21.086956521739129,21.103678929765888,21.120401337792643,21.137123745819398,21.153846153846153,21.170568561872908,21.187290969899664,21.204013377926422,21.220735785953178,21.237458193979933,21.254180602006688,21.270903010033443,21.287625418060202,21.304347826086957,21.321070234113712,21.337792642140467,21.354515050167223,21.371237458193981,21.387959866220736,21.404682274247492,21.421404682274247,21.438127090301002,21.454849498327761,21.471571906354516,21.488294314381271,21.505016722408026,21.521739130434781,21.53846153846154,21.555183946488295,21.57190635451505,21.588628762541806,21.605351170568561,21.62207357859532,21.638795986622075,21.65551839464883,21.672240802675585,21.68896321070234,21.705685618729095,21.722408026755854,21.739130434782609,21.755852842809364,21.77257525083612,21.789297658862875,21.806020066889634,21.822742474916389,21.839464882943144,21.856187290969899,21.872909698996654,21.889632107023409,21.906354515050168,21.923076923076923,21.939799331103679,21.956521739130434,21.973244147157189,21.989966555183948,22.006688963210703,22.023411371237458,22.040133779264213,22.056856187290968,22.073578595317727,22.090301003344482,22.107023411371237,22.123745819397993,22.140468227424748,22.157190635451506,22.173913043478262,22.190635451505017,22.207357859531772,22.224080267558527,22.240802675585286,22.257525083612041,22.274247491638796,22.290969899665551,22.307692307692307,22.324414715719065,22.341137123745821,22.357859531772576,22.374581939799331,22.391304347826086,22.408026755852841,22.4247491638796,22.441471571906355,22.45819397993311,22.474916387959865,22.491638795986621,22.508361204013379,22.525083612040135,22.54180602006689,22.558528428093645,22.5752508361204,22.591973244147155,22.608695652173914,22.625418060200669,22.642140468227424,22.658862876254179,22.675585284280935,22.692307692307693,22.709030100334449,22.725752508361204,22.742474916387959,22.759197324414714,22.775919732441473,22.792642140468228,22.809364548494983,22.826086956521738,22.842809364548494,22.859531772575252,22.876254180602007,22.892976588628763,22.909698996655518,22.926421404682273,22.943143812709032,22.959866220735787,22.976588628762542,22.993311036789297,23.010033444816052,23.026755852842811,23.043478260869566,23.060200668896321,23.076923076923077,23.093645484949832,23.110367892976587,23.127090301003346,23.143812709030101,23.160535117056856,23.177257525083611,23.193979933110366,23.210702341137122,23.22742474916388,23.244147157190636,23.260869565217391,23.277591973244146,23.294314381270901,23.31103678929766,23.327759197324415,23.34448160535117,23.361204013377925,23.37792642140468,23.394648829431439,23.411371237458194,23.42809364548495,23.444816053511705,23.46153846153846,23.478260869565219,23.494983277591974,23.511705685618729,23.528428093645484,23.545150501672239,23.561872909698998,23.578595317725753,23.595317725752508,23.612040133779264,23.628762541806019,23.645484949832777,23.662207357859533,23.678929765886288,23.695652173913043,23.712374581939798,23.729096989966557,23.745819397993312,23.762541806020067,23.779264214046822,23.795986622073578,23.812709030100333,23.829431438127092,23.846153846153847,23.862876254180602,23.879598662207357,23.896321070234112,23.913043478260867,23.929765886287626,23.946488294314381,23.963210702341136,23.979933110367892,23.996655518394647,24.013377926421406,24.030100334448161,24.046822742474916,24.063545150501671,24.080267558528426,24.096989966555185,24.11371237458194,24.130434782608695,24.147157190635451,24.163879598662206,24.180602006688964,24.19732441471572,24.214046822742475,24.23076923076923,24.247491638795985,24.264214046822744,24.280936454849499,24.297658862876254,24.314381270903009,24.331103678929765,24.347826086956523,24.364548494983278,24.381270903010034,24.397993311036789,24.414715719063544,24.431438127090303,24.448160535117058,24.464882943143813,24.481605351170568,24.498327759197323,24.515050167224082,24.531772575250834,24.548494983277592,24.565217391304348,24.581939799331103,24.598662207357858,24.615384615384613,24.632107023411372,24.648829431438127,24.665551839464882,24.682274247491637,24.698996655518393,24.715719063545151,24.732441471571907,24.749163879598662,24.765886287625417,24.782608695652172,24.799331103678931,24.816053511705686,24.832775919732441,24.849498327759196,24.866220735785951,24.88294314381271,24.899665551839465,24.916387959866221,24.933110367892976,24.949832775919731,24.96655518394649,24.983277591973245,25,25],"y":[0,0.099735570100358176,0.099734698543287356,0.099732083917772163,0.099727726360900451,0.099721626101138605,0.099713783458311667,0.099704198843575328,0.099692872759380019,0.099679805799427035,0.099664998648616596,0.099648452082988129,0.099630166969652392,0.099610144266715758,0.099588385023196557,0.099564890378933485,0.099539661564486084,0.099512699901027291,0.099484006800228147,0.099453583764134657,0.099421432385036659,0.099387554345329004,0.099351951417364748,0.099314625463300735,0.099275578434935133,0.099234812373537429,0.099192329409670557,0.099148131763005284,0.099102221742126975,0.099054601744334586,0.099005274255432013,0.09895424184951189,0.098901507188731669,0.098847073023082127,0.098790942190148473,0.098733117614863752,0.09867360230925476,0.098612399372180734,0.09854951198906424,0.098484943431614999,0.098418697057546162,0.098350776310283314,0.098281184718666162,0.098209925896642999,0.098137003542957887,0.098062421440830758,0.09798618345763023,0.097908293544539504,0.09782875573621494,0.097747574150437874,0.097664752987759312,0.097580296531137672,0.097494209145569749,0.09740649527771468,0.097317159455511171,0.097226206287788053,0.097133640463867951,0.097039466753164424,0.096943690004772515,0.096846315147052511,0.096747347187207497,0.096646791210854205,0.096544652381587548,0.096440935940538833,0.096335647205927522,0.0962287915726069,0.096120374511603407,0.096010401569649975,0.095898878368713109,0.095785810605514041,0.095671204051043859,0.095555064550072746,0.095437398020653375,0.095318210453618407,0.095197507912072446,0.095075296530878026,0.094951582516136224,0.09482637214466158,0.094699671763451634,0.094571487789150921,0.094441826707509599,0.094310695072836848,0.094178099507448945,0.094044046701112244,0.093908543410481035,0.093771596458530185,0.09363321273398309,0.093493399190734461,0.093352162847268355,0.093209510786071648,0.093065450153042309,0.092919988156893465,0.092773132068552769,0.092624889220557213,0.092475267006443623,0.092324272880134589,0.092171914355320392,0.092018199004836446,0.091863134460036813,0.091706728410163613,0.091548988601712192,0.091389922837792695,0.091229538977487631,0.091067844935205672,0.090904848680031694,0.09074055823507346,0.09057498167680425,0.090408127134402508,0.090240002789087864,0.09007061687345376,0.089899977670797118,0.089728093514444371,0.089554972787074846,0.089380623920040911,0.08920505539268514,0.089028275731654713,0.088850293510213146,0.088671117347548886,0.088490755908081725,0.088309217900766443,0.088126512078393962,0.08794264723689027,0.087757632214612746,0.087571475891644518,0.087384187189086443,0.087195775068347137,0.087006248530431068,0.086815616615224411,0.086623888400779378,0.086431073002596615,0.086237179572905984,0.086042217299945711,0.08584619540723995,0.085649123152874873,0.085451009828773586,0.085251864759969487,0.085051697303878696,0.084850516849570942,0.084648332817039859,0.084445154656471927,0.084240991847514685,0.084035853898544316,0.083829750345931917,0.08362269075330972,0.083414684710836365,0.083205741834461833,0.082995871765191798,0.082785084168351925,0.082573388732851374,0.082360795170446685,0.082147313215005166,0.081932952621768335,0.081717723166615644,0.081501634645327767,0.081284696872850642,0.081066919682559468,0.080848312925523122,0.080628886469768998,0.080408650199548501,0.080187614014602657,0.079965787829428911,0.079743181572548311,0.079519805185773548,0.079295668623478116,0.079070781851865876,0.078845154848242213,0.078618797600285922,0.078391720105322402,0.078163932369598191,0.077935444407556481,0.077706266241114305,0.077476407898941113,0.077245879415738808,0.077014690831523611,0.076782852190909093,0.076550373542391498,0.076317264937636506,0.076083536430768067,0.075849198077659233,0.075614259935224568,0.075378732060715256,0.075142624511015887,0.074905947341943668,0.074668710607550023,0.074430924359424139,0.074192598645999336,0.073953743511861778,0.07371436899706163,0.073474485136426917,0.073234101958880193,0.072993229486757558,0.07275187773513081,0.072510056711132378,0.072267776413283094,0.072025046830822989,0.071781877943045302,0.071538279718633108,0.071294262114999646,0.071049835077631587,0.070805008539435554,0.070559792420088252,0.070314196625389513,0.070068231046619162,0.06982190555989734,0.069575230025548163,0.069328214287467396,0.069080868172493232,0.068833201489781282,0.068585224030183051,0.06833694556562836,0.068088375848511684,0.067839524611082155,0.067590401564837796,0.067341016399923681,0.067091378784534153,0.066841498364319268,0.066591384761795117,0.066341047575758663,0.066090496380706701,0.065839740726259047,0.065588790136586403,0.06533765410984195,0.065086342117598117,0.064834863604287293,0.064583227986647285,0.064331444653171435,0.064079522963562896,0.063827472248193989,0.063575301807570067,0.063323020911798061,0.063070638800059739,0.062818164680090008,0.062565607727659539,0.062312977086062711,0.062060281865610273,0.061807531143126884,0.06155473396145357,0.061301899328955502,0.061049036219034188,0.060796153569645246,0.060543260282821053,0.060290365224198422,0.060037477222551705,0.05978460506933056,0.059531757518203401,0.059278943284605784,0.059026171045294097,0.058773449437904676,0.058520787060517845,0.058268192471227553,0.058015674187716346,0.057763240686835457,0.057510900404190782,0.057258661733733424,0.057006533027356476,0.056754522594496773,0.056502638701742193,0.056250889572444632,0.055999283386338021,0.055747828279162241,0.055496532342292418,0.055245403622373693,0.054994450120961769,0.054743679794168519,0.054493100552313746,0.054242720259582114,0.053992546733685795,0.053742587745532956,0.05349285101890125,0.053243344230117555,0.05299407500774303,0.052745050932263733,0.052496279535787317,0.052247768301744456,0.051999524664597202,0.051751556009551732,0.051503869672277609,0.051256472938632308,0.051009373044391439,0.050762577174984926,0.050516092465238242,0.050269925999119912,0.050024084809494357,0.04977857587788042,0.049533406134215786,0.049288582456626567,0.049044111671202997,0.048800000551780603,0.04855625581972689,0.048312884143734053,0.048069892139616696,0.047827286370115726,0.047585073344707601,0.047343259519419187,0.047101851296648456,0.046860855024990239,0.046620276999068108,0.046380123459371543,0.046140400592098646,0.045901114529004652,0.045662271347255479,0],"type":"scatter","mode":"lines","fill":"toself","fillcolor":"rgba(0, 120, 255, 0.35)","line":{"color":"rgba(0, 120, 255, 0)"},"name":"Área del intervalo","hoverinfo":"skip","inherit":true},"49cce1f5fdf.1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":[0,0.04004004004004004,0.080080080080080079,0.12012012012012012,0.16016016016016016,0.20020020020020018,0.24024024024024024,0.28028028028028029,0.32032032032032032,0.36036036036036034,0.40040040040040037,0.44044044044044045,0.48048048048048048,0.52052052052052056,0.56056056056056058,0.60060060060060061,0.64064064064064064,0.68068068068068066,0.72072072072072069,0.76076076076076071,0.80080080080080074,0.84084084084084088,0.8808808808808809,0.92092092092092093,0.96096096096096095,1.0010010010010011,1.0410410410410411,1.0810810810810811,1.1211211211211212,1.1611611611611612,1.2012012012012012,1.2412412412412412,1.2812812812812813,1.3213213213213213,1.3613613613613613,1.4014014014014013,1.4414414414414414,1.4814814814814814,1.5215215215215214,1.5615615615615615,1.6016016016016015,1.6416416416416417,1.6816816816816818,1.7217217217217218,1.7617617617617618,1.8018018018018018,1.8418418418418419,1.8818818818818819,1.9219219219219219,1.9619619619619619,2.0020020020020022,2.0420420420420422,2.0820820820820822,2.1221221221221223,2.1621621621621623,2.2022022022022023,2.2422422422422423,2.2822822822822824,2.3223223223223224,2.3623623623623624,2.4024024024024024,2.4424424424424425,2.4824824824824825,2.5225225225225225,2.5625625625625625,2.6026026026026026,2.6426426426426426,2.6826826826826826,2.7227227227227226,2.7627627627627627,2.8028028028028027,2.8428428428428427,2.8828828828828827,2.9229229229229228,2.9629629629629628,3.0030030030030028,3.0430430430430429,3.0830830830830829,3.1231231231231229,3.1631631631631629,3.203203203203203,3.2432432432432434,3.2832832832832834,3.3233233233233235,3.3633633633633635,3.4034034034034035,3.4434434434434436,3.4834834834834836,3.5235235235235236,3.5635635635635636,3.6036036036036037,3.6436436436436437,3.6836836836836837,3.7237237237237237,3.7637637637637638,3.8038038038038038,3.8438438438438438,3.8838838838838838,3.9239239239239239,3.9639639639639639,4.0040040040040044,4.0440440440440444,4.0840840840840844,4.1241241241241244,4.1641641641641645,4.2042042042042045,4.2442442442442445,4.2842842842842845,4.3243243243243246,4.3643643643643646,4.4044044044044046,4.4444444444444446,4.4844844844844847,4.5245245245245247,4.5645645645645647,4.6046046046046047,4.6446446446446448,4.6846846846846848,4.7247247247247248,4.7647647647647648,4.8048048048048049,4.8448448448448449,4.8848848848848849,4.924924924924925,4.964964964964965,5.005005005005005,5.045045045045045,5.0850850850850851,5.1251251251251251,5.1651651651651651,5.2052052052052051,5.2452452452452452,5.2852852852852852,5.3253253253253252,5.3653653653653652,5.4054054054054053,5.4454454454454453,5.4854854854854853,5.5255255255255253,5.5655655655655654,5.6056056056056054,5.6456456456456454,5.6856856856856854,5.7257257257257255,5.7657657657657655,5.8058058058058055,5.8458458458458455,5.8858858858858856,5.9259259259259256,5.9659659659659656,6.0060060060060056,6.0460460460460457,6.0860860860860857,6.1261261261261257,6.1661661661661658,6.2062062062062058,6.2462462462462458,6.2862862862862858,6.3263263263263259,6.3663663663663659,6.4064064064064059,6.4464464464464468,6.4864864864864868,6.5265265265265269,6.5665665665665669,6.6066066066066069,6.6466466466466469,6.686686686686687,6.726726726726727,6.766766766766767,6.8068068068068071,6.8468468468468471,6.8868868868868871,6.9269269269269271,6.9669669669669672,7.0070070070070072,7.0470470470470472,7.0870870870870872,7.1271271271271273,7.1671671671671673,7.2072072072072073,7.2472472472472473,7.2872872872872874,7.3273273273273274,7.3673673673673674,7.4074074074074074,7.4474474474474475,7.4874874874874875,7.5275275275275275,7.5675675675675675,7.6076076076076076,7.6476476476476476,7.6876876876876876,7.7277277277277276,7.7677677677677677,7.8078078078078077,7.8478478478478477,7.8878878878878878,7.9279279279279278,7.9679679679679678,8.0080080080080087,8.0480480480480487,8.0880880880880888,8.1281281281281288,8.1681681681681688,8.2082082082082088,8.2482482482482489,8.2882882882882889,8.3283283283283289,8.3683683683683689,8.408408408408409,8.448448448448449,8.488488488488489,8.5285285285285291,8.5685685685685691,8.6086086086086091,8.6486486486486491,8.6886886886886892,8.7287287287287292,8.7687687687687692,8.8088088088088092,8.8488488488488493,8.8888888888888893,8.9289289289289293,8.9689689689689693,9.0090090090090094,9.0490490490490494,9.0890890890890894,9.1291291291291294,9.1691691691691695,9.2092092092092095,9.2492492492492495,9.2892892892892895,9.3293293293293296,9.3693693693693696,9.4094094094094096,9.4494494494494496,9.4894894894894897,9.5295295295295297,9.5695695695695697,9.6096096096096097,9.6496496496496498,9.6896896896896898,9.7297297297297298,9.7697697697697699,9.8098098098098099,9.8498498498498499,9.8898898898898899,9.92992992992993,9.96996996996997,10.01001001001001,10.05005005005005,10.09009009009009,10.13013013013013,10.17017017017017,10.21021021021021,10.25025025025025,10.29029029029029,10.33033033033033,10.37037037037037,10.41041041041041,10.45045045045045,10.49049049049049,10.53053053053053,10.57057057057057,10.61061061061061,10.65065065065065,10.69069069069069,10.73073073073073,10.77077077077077,10.810810810810811,10.850850850850851,10.890890890890891,10.930930930930931,10.970970970970971,11.011011011011011,11.051051051051051,11.091091091091091,11.131131131131131,11.171171171171171,11.211211211211211,11.251251251251251,11.291291291291291,11.331331331331331,11.371371371371371,11.411411411411411,11.451451451451451,11.491491491491491,11.531531531531531,11.571571571571571,11.611611611611611,11.651651651651651,11.691691691691691,11.731731731731731,11.771771771771771,11.811811811811811,11.851851851851851,11.891891891891891,11.931931931931931,11.971971971971971,12.012012012012011,12.052052052052051,12.092092092092091,12.132132132132131,12.172172172172171,12.212212212212211,12.252252252252251,12.292292292292291,12.332332332332332,12.372372372372372,12.412412412412412,12.452452452452452,12.492492492492492,12.532532532532532,12.572572572572572,12.612612612612612,12.652652652652652,12.692692692692692,12.732732732732732,12.772772772772772,12.812812812812812,12.852852852852854,12.892892892892894,12.932932932932934,12.972972972972974,13.013013013013014,13.053053053053054,13.093093093093094,13.133133133133134,13.173173173173174,13.213213213213214,13.253253253253254,13.293293293293294,13.333333333333334,13.373373373373374,13.413413413413414,13.453453453453454,13.493493493493494,13.533533533533534,13.573573573573574,13.613613613613614,13.653653653653654,13.693693693693694,13.733733733733734,13.773773773773774,13.813813813813814,13.853853853853854,13.893893893893894,13.933933933933934,13.973973973973974,14.014014014014014,14.054054054054054,14.094094094094094,14.134134134134134,14.174174174174174,14.214214214214214,14.254254254254255,14.294294294294295,14.334334334334335,14.374374374374375,14.414414414414415,14.454454454454455,14.494494494494495,14.534534534534535,14.574574574574575,14.614614614614615,14.654654654654655,14.694694694694695,14.734734734734735,14.774774774774775,14.814814814814815,14.854854854854855,14.894894894894895,14.934934934934935,14.974974974974975,15.015015015015015,15.055055055055055,15.095095095095095,15.135135135135135,15.175175175175175,15.215215215215215,15.255255255255255,15.295295295295295,15.335335335335335,15.375375375375375,15.415415415415415,15.455455455455455,15.495495495495495,15.535535535535535,15.575575575575575,15.615615615615615,15.655655655655655,15.695695695695695,15.735735735735735,15.775775775775776,15.815815815815816,15.855855855855856,15.895895895895896,15.935935935935936,15.975975975975976,16.016016016016017,16.056056056056057,16.096096096096097,16.136136136136138,16.176176176176178,16.216216216216218,16.256256256256258,16.296296296296298,16.336336336336338,16.376376376376378,16.416416416416418,16.456456456456458,16.496496496496498,16.536536536536538,16.576576576576578,16.616616616616618,16.656656656656658,16.696696696696698,16.736736736736738,16.776776776776778,16.816816816816818,16.856856856856858,16.896896896896898,16.936936936936938,16.976976976976978,17.017017017017018,17.057057057057058,17.097097097097098,17.137137137137138,17.177177177177178,17.217217217217218,17.257257257257258,17.297297297297298,17.337337337337338,17.377377377377378,17.417417417417418,17.457457457457458,17.497497497497498,17.537537537537538,17.577577577577578,17.617617617617618,17.657657657657658,17.697697697697699,17.737737737737739,17.777777777777779,17.817817817817819,17.857857857857859,17.897897897897899,17.937937937937939,17.977977977977979,18.018018018018019,18.058058058058059,18.098098098098099,18.138138138138139,18.178178178178179,18.218218218218219,18.258258258258259,18.298298298298299,18.338338338338339,18.378378378378379,18.418418418418419,18.458458458458459,18.498498498498499,18.538538538538539,18.578578578578579,18.618618618618619,18.658658658658659,18.698698698698699,18.738738738738739,18.778778778778779,18.818818818818819,18.858858858858859,18.898898898898899,18.938938938938939,18.978978978978979,19.019019019019019,19.059059059059059,19.099099099099099,19.139139139139139,19.179179179179179,19.219219219219219,19.25925925925926,19.2992992992993,19.33933933933934,19.37937937937938,19.41941941941942,19.45945945945946,19.4994994994995,19.53953953953954,19.57957957957958,19.61961961961962,19.65965965965966,19.6996996996997,19.73973973973974,19.77977977977978,19.81981981981982,19.85985985985986,19.8998998998999,19.93993993993994,19.97997997997998,20.02002002002002,20.06006006006006,20.1001001001001,20.14014014014014,20.18018018018018,20.22022022022022,20.26026026026026,20.3003003003003,20.34034034034034,20.38038038038038,20.42042042042042,20.46046046046046,20.5005005005005,20.54054054054054,20.58058058058058,20.62062062062062,20.66066066066066,20.7007007007007,20.74074074074074,20.780780780780781,20.820820820820821,20.860860860860861,20.900900900900901,20.940940940940941,20.980980980980981,21.021021021021021,21.061061061061061,21.101101101101101,21.141141141141141,21.181181181181181,21.221221221221221,21.261261261261261,21.301301301301301,21.341341341341341,21.381381381381381,21.421421421421421,21.461461461461461,21.501501501501501,21.541541541541541,21.581581581581581,21.621621621621621,21.661661661661661,21.701701701701701,21.741741741741741,21.781781781781781,21.821821821821821,21.861861861861861,21.901901901901901,21.941941941941941,21.981981981981981,22.022022022022021,22.062062062062061,22.102102102102101,22.142142142142141,22.182182182182181,22.222222222222221,22.262262262262261,22.302302302302301,22.342342342342342,22.382382382382382,22.422422422422422,22.462462462462462,22.502502502502502,22.542542542542542,22.582582582582582,22.622622622622622,22.662662662662662,22.702702702702702,22.742742742742742,22.782782782782782,22.822822822822822,22.862862862862862,22.902902902902902,22.942942942942942,22.982982982982982,23.023023023023022,23.063063063063062,23.103103103103102,23.143143143143142,23.183183183183182,23.223223223223222,23.263263263263262,23.303303303303302,23.343343343343342,23.383383383383382,23.423423423423422,23.463463463463462,23.503503503503502,23.543543543543542,23.583583583583582,23.623623623623622,23.663663663663662,23.703703703703702,23.743743743743742,23.783783783783782,23.823823823823822,23.863863863863862,23.903903903903903,23.943943943943943,23.983983983983983,24.024024024024023,24.064064064064063,24.104104104104103,24.144144144144143,24.184184184184183,24.224224224224223,24.264264264264263,24.304304304304303,24.344344344344343,24.384384384384383,24.424424424424423,24.464464464464463,24.504504504504503,24.544544544544543,24.584584584584583,24.624624624624623,24.664664664664663,24.704704704704703,24.744744744744743,24.784784784784783,24.824824824824823,24.864864864864863,24.904904904904903,24.944944944944943,24.984984984984983,25.025025025025023,25.065065065065063,25.105105105105103,25.145145145145143,25.185185185185183,25.225225225225223,25.265265265265263,25.305305305305303,25.345345345345343,25.385385385385383,25.425425425425423,25.465465465465464,25.505505505505504,25.545545545545544,25.585585585585584,25.625625625625624,25.665665665665667,25.705705705705707,25.745745745745747,25.785785785785787,25.825825825825827,25.865865865865867,25.905905905905907,25.945945945945947,25.985985985985987,26.026026026026027,26.066066066066067,26.106106106106107,26.146146146146148,26.186186186186188,26.226226226226228,26.266266266266268,26.306306306306308,26.346346346346348,26.386386386386388,26.426426426426428,26.466466466466468,26.506506506506508,26.546546546546548,26.586586586586588,26.626626626626628,26.666666666666668,26.706706706706708,26.746746746746748,26.786786786786788,26.826826826826828,26.866866866866868,26.906906906906908,26.946946946946948,26.986986986986988,27.027027027027028,27.067067067067068,27.107107107107108,27.147147147147148,27.187187187187188,27.227227227227228,27.267267267267268,27.307307307307308,27.347347347347348,27.387387387387388,27.427427427427428,27.467467467467468,27.507507507507508,27.547547547547548,27.587587587587588,27.627627627627628,27.667667667667668,27.707707707707709,27.747747747747749,27.787787787787789,27.827827827827829,27.867867867867869,27.907907907907909,27.947947947947949,27.987987987987989,28.028028028028029,28.068068068068069,28.108108108108109,28.148148148148149,28.188188188188189,28.228228228228229,28.268268268268269,28.308308308308309,28.348348348348349,28.388388388388389,28.428428428428429,28.468468468468469,28.508508508508509,28.548548548548549,28.588588588588589,28.628628628628629,28.668668668668669,28.708708708708709,28.748748748748749,28.788788788788789,28.828828828828829,28.868868868868869,28.908908908908909,28.948948948948949,28.988988988988989,29.029029029029029,29.069069069069069,29.109109109109109,29.149149149149149,29.189189189189189,29.22922922922923,29.26926926926927,29.30930930930931,29.34934934934935,29.38938938938939,29.42942942942943,29.46946946946947,29.50950950950951,29.54954954954955,29.58958958958959,29.62962962962963,29.66966966966967,29.70970970970971,29.74974974974975,29.78978978978979,29.82982982982983,29.86986986986987,29.90990990990991,29.94994994994995,29.98998998998999,30.03003003003003,30.07007007007007,30.11011011011011,30.15015015015015,30.19019019019019,30.23023023023023,30.27027027027027,30.31031031031031,30.35035035035035,30.39039039039039,30.43043043043043,30.47047047047047,30.51051051051051,30.55055055055055,30.59059059059059,30.63063063063063,30.67067067067067,30.71071071071071,30.75075075075075,30.790790790790791,30.830830830830831,30.870870870870871,30.910910910910911,30.950950950950951,30.990990990990991,31.031031031031031,31.071071071071071,31.111111111111111,31.151151151151151,31.191191191191191,31.231231231231231,31.271271271271271,31.311311311311311,31.351351351351351,31.391391391391391,31.431431431431431,31.471471471471471,31.511511511511511,31.551551551551551,31.591591591591591,31.631631631631631,31.671671671671671,31.711711711711711,31.751751751751751,31.791791791791791,31.831831831831831,31.871871871871871,31.911911911911911,31.951951951951951,31.991991991991991,32.032032032032035,32.072072072072075,32.112112112112115,32.152152152152155,32.192192192192195,32.232232232232235,32.272272272272275,32.312312312312315,32.352352352352355,32.392392392392395,32.432432432432435,32.472472472472475,32.512512512512515,32.552552552552555,32.592592592592595,32.632632632632635,32.672672672672675,32.712712712712715,32.752752752752755,32.792792792792795,32.832832832832835,32.872872872872875,32.912912912912915,32.952952952952955,32.992992992992995,33.033033033033036,33.073073073073076,33.113113113113116,33.153153153153156,33.193193193193196,33.233233233233236,33.273273273273276,33.313313313313316,33.353353353353356,33.393393393393396,33.433433433433436,33.473473473473476,33.513513513513516,33.553553553553556,33.593593593593596,33.633633633633636,33.673673673673676,33.713713713713716,33.753753753753756,33.793793793793796,33.833833833833836,33.873873873873876,33.913913913913916,33.953953953953956,33.993993993993996,34.034034034034036,34.074074074074076,34.114114114114116,34.154154154154156,34.194194194194196,34.234234234234236,34.274274274274276,34.314314314314316,34.354354354354356,34.394394394394396,34.434434434434436,34.474474474474476,34.514514514514516,34.554554554554556,34.594594594594597,34.634634634634637,34.674674674674677,34.714714714714717,34.754754754754757,34.794794794794797,34.834834834834837,34.874874874874877,34.914914914914917,34.954954954954957,34.994994994994997,35.035035035035037,35.075075075075077,35.115115115115117,35.155155155155157,35.195195195195197,35.235235235235237,35.275275275275277,35.315315315315317,35.355355355355357,35.395395395395397,35.435435435435437,35.475475475475477,35.515515515515517,35.555555555555557,35.595595595595597,35.635635635635637,35.675675675675677,35.715715715715717,35.755755755755757,35.795795795795797,35.835835835835837,35.875875875875877,35.915915915915917,35.955955955955957,35.995995995995997,36.036036036036037,36.076076076076077,36.116116116116117,36.156156156156158,36.196196196196198,36.236236236236238,36.276276276276278,36.316316316316318,36.356356356356358,36.396396396396398,36.436436436436438,36.476476476476478,36.516516516516518,36.556556556556558,36.596596596596598,36.636636636636638,36.676676676676678,36.716716716716718,36.756756756756758,36.796796796796798,36.836836836836838,36.876876876876878,36.916916916916918,36.956956956956958,36.996996996996998,37.037037037037038,37.077077077077078,37.117117117117118,37.157157157157158,37.197197197197198,37.237237237237238,37.277277277277278,37.317317317317318,37.357357357357358,37.397397397397398,37.437437437437438,37.477477477477478,37.517517517517518,37.557557557557558,37.597597597597598,37.637637637637638,37.677677677677679,37.717717717717719,37.757757757757759,37.797797797797799,37.837837837837839,37.877877877877879,37.917917917917919,37.957957957957959,37.997997997997999,38.038038038038039,38.078078078078079,38.118118118118119,38.158158158158159,38.198198198198199,38.238238238238239,38.278278278278279,38.318318318318319,38.358358358358359,38.398398398398399,38.438438438438439,38.478478478478479,38.518518518518519,38.558558558558559,38.598598598598599,38.638638638638639,38.678678678678679,38.718718718718719,38.758758758758759,38.798798798798799,38.838838838838839,38.878878878878879,38.918918918918919,38.958958958958959,38.998998998998999,39.039039039039039,39.079079079079079,39.119119119119119,39.159159159159159,39.199199199199199,39.23923923923924,39.27927927927928,39.31931931931932,39.35935935935936,39.3993993993994,39.43943943943944,39.47947947947948,39.51951951951952,39.55955955955956,39.5995995995996,39.63963963963964,39.67967967967968,39.71971971971972,39.75975975975976,39.7997997997998,39.83983983983984,39.87987987987988,39.91991991991992,39.95995995995996,40],"y":[3.7167987868357442e-07,3.907362939886411e-07,4.1072859440522687e-07,4.317005564006867e-07,4.536978920007848e-07,4.7676832883280181e-07,5.0096169321602231e-07,5.2632999640365918e-07,5.5292752408330975e-07,5.8081092924613132e-07,6.1003932853808978e-07,6.4067440220985661e-07,6.7278049778524043e-07,7.0642473757140173e-07,7.4167713013751768e-07,7.7861068589209262e-07,8.1730153689265769e-07,8.5782906102526004e-07,9.0027601069482906e-07,9.4472864617130953e-07,9.9127687374027504e-07,1.0400143888106722e-06,1.0910388241362931e-06,1.144451903311668e-06,1.2003595997071523e-06,1.2588723010121976e-06,1.3201049795600082e-06,1.3841773686111498e-06,1.4512141447780222e-06,1.5213451167765908e-06,1.5947054206962267e-06,1.671435721983147e-06,1.75168242433754e-06,1.8355978857291405e-06,1.9233406417408191e-06,2.0150756364545159e-06,2.1109744610987473e-06,2.2112156006817785e-06,2.3159846888395933e-06,2.4254747711327478e-06,2.5398865770313092e-06,2.6594288008321228e-06,2.7843183917578773e-06,2.9147808534925636e-06,3.0510505534132055e-06,3.1933710417829067e-06,3.3419953811756492e-06,3.4971864864085473e-06,3.659217475262518e-06,3.8283720302778658e-06,4.0049447719164586e-06,4.189241643387593e-06,4.3815803074401941e-06,4.5822905554290975e-06,4.791714728968768e-06,5.0102081544931185e-06,5.2381395910453349e-06,5.4758916916271483e-06,5.7238614784421078e-06,5.9824608323728733e-06,6.2521169970375587e-06,6.533273097775578e-06,6.8263886759184261e-06,7.1319402387060349e-06,7.4504218252141847e-06,7.7823455886635612e-06,8.1282423954859285e-06,8.4886624415273112e-06,8.864175885773382e-06,9.2553735019861639e-06,9.6628673486458609e-06,1.008729145759631e-05,1.0529302541795981e-05,1.0989580722581177e-05,1.1468830276851687e-05,1.1967780404592741e-05,1.2487186017150975e-05,1.3027828546685187e-05,1.3590516777216125e-05,1.4176087697702017e-05,1.4785407377569901e-05,1.5419371865134771e-05,1.6078908109341245e-05,1.6764974905263954e-05,1.7478563863805048e-05,1.8220700406028587e-05,1.8992444782572014e-05,1.9794893118577142e-05,2.062917848458213e-05,2.1496471993816612e-05,2.2397983926342788e-05,2.3334964880483045e-05,2.4308706951975159e-05,2.5320544941294321e-05,2.6371857589578906e-05,2.7464068843595653e-05,2.8598649150176555e-05,2.9777116780557165e-05,3.1001039185041635e-05,3.2272034378416731e-05,3.359177235653206e-05,3.4961976544457311e-05,3.6384425276625143e-05,3.7860953309357283e-05,3.9393453366168534e-05,4.0983877716234163e-05,4.2634239786398411e-05,4.4346615807093129e-05,4.6123146492526109e-05,4.7966038755489304e-05,4.9877567457125313e-05,5.1860077191980165e-05,5.3915984108657827e-05,5.6047777766378815e-05,5.8258023027731872e-05,6.0549361987893639e-05,6.2924515940575008e-05,6.5386287380938112e-05,6.7937562045710046e-05,7.0581310990701663e-05,7.3320592705923034e-05,7.6158555268464385e-05,7.9098438533294361e-05,8.2143576362104286e-05,8.5297398890305206e-05,8.8563434832261627e-05,9.1945313824821491e-05,9.544676880917765e-05,9.9071638451068557e-05,0.00010282386959929985,0.00010670751978254103,0.00011072675974432004,0.00011488587601611151,0.00011918927352837992,0.00012364147825940996,0.0001282471399217194,0.00013301103468581945,0.00013793806794104731,0.00014303327709316434,0.00014830183439836964,0.00015374904983334557,0.00015938037400090756,0.00016520140107079105,0.00017121787175506661,0.00017743567631763044,0.0001838608576171718,0.00019049961418297459,0.00019735830332286389,0.00020444344426255804,0.00021176172131563985,0.00021931998708331099,0.00022712526568303696,0.00023518475600514631,0.00024350583499638603,0.00025209606096938508,0.00026096317693691831,0.00027011511396981484,0.00027955999457728254,0.00028930613610837584,0.00029936205417326614,0.0003097364660829129,0.00032043829430567725,0.00033147666993934736,0.00034286093619699445,0.00035460065190499803,0.00036670559501152491,0.000379185766103675,0.0003920513919314429,0.00040531292893656586,0.00041898106678427794,0.00043306673189590181,0.00044758109098015002,0.00046253555456093475,0.00047794178049941278,0.0004938116775079133,0.00051015740865334479,0.00052699139484757161,0.00054432631832220695,0.00056217512608518173,0.00058055103335637019,0.00059946752697949087,0.00061893836880741763,0.00063897759905796252,0.00065959953963711892,0.00068081879742668526,0.00070265026753309017,0.00072510913649420573,0.0007482108854408204,0.00077197129320939457,0.00079640643940264279,0.00082153270739440405,0.00084736678727520673,0.00087392567873483939,0.00090122669387819501,0.000929287459970556,0.00095812592210844688,0.0009877603458120878,0.0010182093195354311,0.0010494917570896885,0.0010816268999762001,0.0011146343196244194,0.0011485339195307328,0.0011833459372937805,0.0012190909465418739,0.0012557898587480488,0.0012934639249282422,0.001332134737218034,0.0013718242303233229,0.0014125546828402842,0.0014543487184398806,0.0014972293069121856,0.0015412197650657021,0.0015863437574768552,0.0016326252970847669,0.0016800887456264247,0.0017287588139072844,0.0017786605619023595,0.0018298193986827898,0.0018822610821629044,0.0019360117186627203,0.0019910977622808615,0.0020475460140728296,0.0021053836210295882,0.0021646380748513764,0.002225337210511717,0.0022875092046065596,0.0023511825734835196,0.0024163861711461745,0.0024831491869284424,0.0025515011429340165,0.0026214718912359481,0.0026930916108314179,0.0027663908043468327,0.002841400294488415,0.0029181512202334746,0.0029966750327576419,0.0030770034910933791,0.0031591686575151564,0.0032432028926467509,0.0033291388502861975,0.0034170094719440098,0.0035068479810903639,0.0035986878771070508,0.0036925629289400654,0.0037885071684488534,0.0038865548834483149,0.0039867406104397603,0.0040890991270272218,0.0041936654440155215,0.0043004747971867787,0.004409562638752044,0.0045209646284749931,0.0046347166244647313,0.0047508546736349019,0.0048694150018264923,0.0049904340035918753,0.0051139482316378314,0.0052399943859254526,0.0053686093024250406,0.0054998299415243016,0.0056336933760883483,0.005770236779170242,0.005909497411370963,0.0060515126078480369,0.0061963197649721625,0.0063439563266314489,0.0064944597701831874,0.0066478675920531877,0.0068042172929831252,0.0069635463629264564,0.0071258922655938108,0.0072912924226490386,0.0074597841975573087,0.007631404879086979,0.0078061916644672552,0.0079841816422038907,0.0081654117745555508,0.0083499188796736738,0.0085377396134090674,0.0087289104507887027,0.0089234676671665156,0.0091214473190523501,0.0093228852246235137,0.0095278169439236438,0.0097362777587540698,0.0099483026522630552,0.01016392628823868,0.010383182990111458,0.010606106719673178,0.010832731055518699,0.011063089171217807,0.011297213813224681,0.011535137278532693,0.011776891392082758,0.012022507483933711,0.012272016366203599,0.01252544830979105,0.012782833020886352,0.013044199617281982,0.013309576604493067,0.013578991851698134,0.013852472567511287,0.014130045275596914,0.014411735790138694,0.014697569191174785,0.014987569799811475,0.015281761153327991,0.015580165980185339,0.015882806174952541,0.016189702773163762,0.016500875926120324,0.016816344875651819,0.017136127928850796,0.017460242432795915,0.017788704749278617,0.018121530229548814,0.018458733189095161,0.018800326882475946,0.019146323478216803,0.019496734033791714,0.019851568470703969,0.020210835549684197,0.020574542846022385,0.02094269672505163,0.02131530231780095,0.021692363496835069,0.022073882852299258,0.022459861668187229,0.022850299898850627,0.023245196145768414,0.023644547634594924,0.024048350192505282,0.024456598225857058,0.02486928469818718,0.025286401108563086,0.025707937470307408,0.026133882290115124,0.026564222547582766,0.026998943675168606,0.027438029538603411,0.027881462417770824,0.028329222988076799,0.028781290302327248,0.029237641773133149,0.029698253155862206,0.0301630985321561,0.030632150294032386,0.031105379128589711,0.031582754003335253,0.032064242152152742,0.03254980906192969,0.033039418459861775,0.03353303230145268,0.034030610759226948,0.034532112212173532,0.035037493235937384,0.035546708593775928,0.036059711228297493,0.03657645225399779,0.037096880950610811,0.037620944757289831,0.038148589267633877,0.038679758225574866,0.039214393522139894,0.039752435193102953,0.040293821417539975,0.040838488517300445,0.041386370957408498,0.041937401347406034,0.042491510443649558,0.04304862715257237,0.043608678534922798,0.044171589810988988,0.044737284366819847,0.045305683761451422,0.045876707735147314,0.0464502742186612,0.047026299343528651,0.047604697453395177,0.048185381116386539,0.048768261138526774,0.049353246578208616,0.049940244761720619,0.050529161299834098,0.051119900105452809,0.051712363412327107,0.052306451794834098,0.052902064188824045,0.0534990979135328,0.054097448694559437,0.054697010687907215,0.055297676505085214,0.055899337239267606,0.056501882492506185,0.057105200403991502,0.057709177679356821,0.058313699621018386,0.058918650159544825,0.059523911886047609,0.060129366085583585,0.060734892771560071,0.061340370721131722,0.061945677511578409,0.062550689557651279,0.063155282149874842,0.063759329493790692,0.064362704750128924,0.064965280075891585,0.065566926666332195,0.066167514797814492,0.066766913871532621,0.067364992458074549,0.067961618342809296,0.068556658572078183,0.069149979500169309,0.069741446837054064,0.070330925696862986,0.070918280647078905,0.071503375758422985,0.072086074655409976,0.072666240567547571,0.073243736381154056,0.073818424691768511,0.074390167857126169,0.074958828050671764,0.07552426731558276,0.076086347619273756,0.076644930908352782,0.077199879163999952,0.077751054457737973,0.078298319007563844,0.078841535234410579,0.079380565818906984,0.079915273758403738,0.080445522424232779,0.080971175619167501,0.081492097635049984,0.082008153310552112,0.082519208089036192,0.083025128076481075,0.083525780099439145,0.084021031762989459,0.08451075150865206,0.084994808672228403,0.085473073541532316,0.085945417413976433,0.086411712653978179,0.086871832750150063,0.087325652372238119,0.087773047427773435,0.088213895118400498,0.088648073995847149,0.089075464017500314,0.08949594660155212,0.089909404681681265,0.090315722761233938,0.090714786966869881,0.091106485101638324,0.091490706697449548,0.091867343066907595,0.092236287354470273,0.092597434586902699,0.092950681722991174,0.093295927702484349,0.093633073494229432,0.09396202214347095,0.094282678818280938,0.094594950855089135,0.094898747803282682,0.095193981468845459,0.095480565957007213,0.09575841771387418,0.096027455567012393,0.096287600764956516,0.096538777015616972,0.096780910523559527,0.097013930026131415,0.097237766828409525,0.097452354836946628,0.097657630592292335,0.097853533300266429,0.098040004861963168,0.09821698990246544,0.098384435798249389,0.09854229270326012,0.098690513573640615,0.098829054191096596,0.098957873184881209,0.09907693205238402,0.099186195178310205,0.09928562985243633,0.099375206285930634,0.09945489762622603,0.099524679970435778,0.099584532377302262,0.099634436877670485,0.099674378483479098,0.09970434519526257,0.099724328008159155,0.099734320916420649,0.099734320916420649,0.099724328008159155,0.09970434519526257,0.099674378483479098,0.099634436877670485,0.099584532377302262,0.099524679970435778,0.09945489762622603,0.099375206285930634,0.09928562985243633,0.099186195178310205,0.09907693205238402,0.098957873184881209,0.098829054191096596,0.098690513573640615,0.09854229270326012,0.098384435798249389,0.09821698990246544,0.098040004861963168,0.097853533300266429,0.097657630592292335,0.097452354836946628,0.097237766828409525,0.097013930026131415,0.096780910523559527,0.096538777015616972,0.096287600764956516,0.096027455567012393,0.09575841771387418,0.095480565957007213,0.095193981468845459,0.094898747803282682,0.094594950855089135,0.094282678818280938,0.09396202214347095,0.093633073494229432,0.093295927702484349,0.092950681722991174,0.092597434586902699,0.092236287354470273,0.091867343066907595,0.091490706697449548,0.091106485101638324,0.090714786966869881,0.090315722761233938,0.089909404681681265,0.08949594660155212,0.089075464017500314,0.088648073995847149,0.088213895118400498,0.087773047427773435,0.087325652372238119,0.086871832750150063,0.086411712653978179,0.085945417413976433,0.085473073541532316,0.084994808672228403,0.08451075150865206,0.084021031762989459,0.083525780099439145,0.083025128076481075,0.082519208089036192,0.082008153310552112,0.081492097635049984,0.080971175619167501,0.080445522424232779,0.079915273758403738,0.079380565818906984,0.078841535234410579,0.078298319007563844,0.077751054457737973,0.077199879163999952,0.076644930908352782,0.076086347619273756,0.07552426731558276,0.074958828050671764,0.074390167857126169,0.073818424691768511,0.073243736381154056,0.072666240567547571,0.072086074655409976,0.071503375758422985,0.070918280647078905,0.070330925696862986,0.069741446837054064,0.069149979500169309,0.068556658572078183,0.067961618342809296,0.067364992458074549,0.066766913871532621,0.066167514797814492,0.065566926666332195,0.064965280075891585,0.064362704750128924,0.063759329493790692,0.063155282149874842,0.062550689557651279,0.061945677511578409,0.061340370721131722,0.060734892771560071,0.06012936608558362,0.059523911886047644,0.058918650159544853,0.058313699621018407,0.057709177679356849,0.057105200403991523,0.056501882492506206,0.055899337239267627,0.055297676505085241,0.054697010687907235,0.054097448694559472,0.053499097913532821,0.05290206418882408,0.052306451794834133,0.051712363412327128,0.05111990010545283,0.050529161299834133,0.049940244761720647,0.049353246578208644,0.048768261138526794,0.048185381116386566,0.047604697453395205,0.047026299343528678,0.046450274218661228,0.045876707735147342,0.045305683761451443,0.044737284366819875,0.044171589810989016,0.043608678534922819,0.043048627152572391,0.042491510443649586,0.041937401347406054,0.041386370957408526,0.040838488517300466,0.040293821417539996,0.039752435193102974,0.039214393522139915,0.038679758225574887,0.038148589267633898,0.037620944757289852,0.037096880950610839,0.036576452253997763,0.036059711228297466,0.0355467085937759,0.035037493235937363,0.034532112212173512,0.03403061075922692,0.033533032301452652,0.033039418459861754,0.032549809061929669,0.032064242152152721,0.031582754003335226,0.031105379128589697,0.030632150294032358,0.030163098532156082,0.029698253155862185,0.029237641773133125,0.028781290302327223,0.028329222988076778,0.027881462417770807,0.027438029538603394,0.026998943675168592,0.026564222547582745,0.026133882290115106,0.02570793747030739,0.025286401108563068,0.024869284698187163,0.024456598225857044,0.024048350192505268,0.02364454763459491,0.023245196145768397,0.022850299898850613,0.022459861668187215,0.022073882852299238,0.021692363496835055,0.021315302317800933,0.020942696725051616,0.020574542846022371,0.020210835549684183,0.019851568470703969,0.019496734033791714,0.019146323478216803,0.018800326882475946,0.018458733189095161,0.018121530229548814,0.017788704749278617,0.017460242432795915,0.017136127928850796,0.016816344875651819,0.016500875926120324,0.016189702773163762,0.015882806174952541,0.015580165980185339,0.015281761153327991,0.014987569799811475,0.014697569191174785,0.014411735790138694,0.014130045275596914,0.013852472567511287,0.013578991851698134,0.013309576604493067,0.013044199617281982,0.012782833020886352,0.01252544830979105,0.012272016366203599,0.012022507483933711,0.011776891392082758,0.011535137278532693,0.011297213813224681,0.011063089171217807,0.010832731055518699,0.010606106719673178,0.010383182990111458,0.01016392628823868,0.0099483026522630552,0.0097362777587540698,0.0095278169439236438,0.0093228852246235137,0.0091214473190523501,0.0089234676671665156,0.0087289104507887027,0.0085377396134090674,0.0083499188796736738,0.0081654117745555508,0.0079841816422038907,0.0078061916644672552,0.007631404879086979,0.0074597841975573087,0.0072912924226490386,0.0071258922655938108,0.0069635463629264564,0.0068042172929831252,0.0066478675920531877,0.0064944597701831874,0.0063439563266314489,0.0061963197649721625,0.0060515126078480369,0.005909497411370963,0.005770236779170242,0.0056336933760883483,0.0054998299415243016,0.0053686093024250406,0.0052399943859254526,0.0051139482316378314,0.0049904340035918753,0.0048694150018264923,0.0047508546736349019,0.0046347166244647313,0.0045209646284749931,0.004409562638752044,0.0043004747971867787,0.0041936654440155215,0.0040890991270272218,0.0039867406104397603,0.0038865548834483149,0.0037885071684488534,0.0036925629289400654,0.0035986878771070508,0.0035068479810903639,0.0034170094719440098,0.0033291388502861975,0.0032432028926467509,0.0031591686575151564,0.0030770034910933791,0.0029966750327576419,0.0029181512202334746,0.002841400294488415,0.0027663908043468327,0.0026930916108314179,0.0026214718912359481,0.0025515011429340165,0.0024831491869284424,0.0024163861711461745,0.0023511825734835196,0.0022875092046065596,0.002225337210511717,0.0021646380748513764,0.0021053836210295882,0.0020475460140728296,0.0019910977622808615,0.0019360117186627203,0.0018822610821629044,0.0018298193986827898,0.0017786605619023595,0.0017287588139072844,0.0016800887456264247,0.0016326252970847669,0.0015863437574768552,0.0015412197650657021,0.0014972293069121856,0.0014543487184398806,0.0014125546828402842,0.0013718242303233229,0.001332134737218034,0.0012934639249282422,0.0012557898587480488,0.0012190909465418739,0.0011833459372937805,0.0011485339195307328,0.0011146343196244194,0.0010816268999761975,0.0010494917570896857,0.0010182093195354282,0.0009877603458120852,0.00095812592210844428,0.00092928745997055361,0.00090122669387819165,0.00087392567873483689,0.00084736678727520445,0.00082153270739440199,0.00079640643940264073,0.00077197129320939251,0.00074821088544081845,0.00072510913649420378,0.00070265026753308843,0.00068081879742668341,0.00065959953963711719,0.00063897759905796024,0.00061893836880741601,0.00059946752697948914,0.00058055103335636802,0.00056217512608517978,0.00054432631832220543,0.0005269913948475701,0.00051015740865334349,0.000493811677507912,0.00047794178049941104,0.00046253555456093355,0.00044758109098014877,0.00043306673189590029,0.0004189810667842768,0.0004053129289365644,0.00039205139193144149,0.00037918576610367397,0.00036670559501152361,0.00035460065190499705,0.00034286093619699353,0.00033147666993934622,0.00032043829430567611,0.00030973646608291235,0.0002993620541732656,0.00028930613610837535,0.0002795599945772821,0.00027011511396981462,0.00026096317693691809,0.00025209606096938459,0.00024350583499638582,0.0002351847560051459,0.00022712526568303653,0.00021931998708331059,0.00021176172131563963,0.00020444344426255771,0.0001973583033228637,0.0001904996141829744,0.00018386085761717147,0.00017743567631763011,0.00017121787175506631,0.00016520140107079075,0.00015938037400090727,0.0001537490498333453,0.0001483018343983694,0.0001430332770931641,0.00013793806794104707,0.0001330110346858192,0.00012824713992171918,0.00012364147825940974,0.0001191892735283797,0.00011488587601611129,0.00011072675974431983,0.00010670751978254085,0.00010282386959929967,9.9071638451068381e-05,9.5446768809177474e-05,9.1945313824821329e-05,8.8563434832261465e-05,8.5297398890305057e-05,8.2143576362104137e-05,7.9098438533294226e-05,7.6158555268464263e-05,7.3320592705922912e-05,7.0581310990701555e-05,6.7937562045709937e-05,6.538628738093799e-05,6.29245159405749e-05,6.054936198789353e-05,5.825802302773177e-05,5.6047777766378713e-05,5.3915984108657725e-05,5.186007719198007e-05,4.9877567457125224e-05,4.7966038755489216e-05,4.6123146492526069e-05,4.4346615807093054e-05,4.2634239786398337e-05,4.0983877716234095e-05,3.9393453366168467e-05,3.7860953309357222e-05,3.6384425276625082e-05,3.496197654445725e-05,3.3591772356531999e-05,3.2272034378416731e-05,3.1001039185041635e-05,2.9777116780557165e-05,2.8598649150176555e-05,2.7464068843595653e-05,2.6371857589578906e-05,2.5320544941294321e-05,2.4308706951975159e-05,2.3334964880483045e-05,2.2397983926342788e-05,2.1496471993816612e-05,2.062917848458213e-05,1.9794893118577142e-05,1.8992444782572014e-05,1.8220700406028587e-05,1.7478563863805048e-05,1.6764974905263954e-05,1.6078908109341245e-05,1.5419371865134771e-05,1.4785407377569901e-05,1.4176087697702017e-05,1.3590516777216125e-05,1.3027828546685187e-05,1.2487186017150975e-05,1.1967780404592741e-05,1.1468830276851687e-05,1.0989580722581177e-05,1.0529302541795981e-05,1.008729145759631e-05,9.6628673486458609e-06,9.2553735019861639e-06,8.864175885773382e-06,8.4886624415273112e-06,8.1282423954859285e-06,7.7823455886635612e-06,7.4504218252141847e-06,7.1319402387060349e-06,6.8263886759184261e-06,6.533273097775578e-06,6.2521169970375587e-06,5.9824608323728733e-06,5.7238614784421078e-06,5.4758916916271483e-06,5.2381395910453349e-06,5.0102081544931185e-06,4.791714728968768e-06,4.5822905554290975e-06,4.3815803074401941e-06,4.189241643387593e-06,4.0049447719164586e-06,3.8283720302778658e-06,3.659217475262518e-06,3.4971864864085473e-06,3.3419953811756492e-06,3.1933710417829067e-06,3.0510505534132055e-06,2.9147808534925636e-06,2.7843183917578773e-06,2.6594288008321228e-06,2.5398865770313092e-06,2.4254747711327478e-06,2.3159846888395933e-06,2.2112156006817785e-06,2.1109744610987473e-06,2.0150756364545159e-06,1.9233406417408191e-06,1.8355978857291405e-06,1.75168242433754e-06,1.671435721983147e-06,1.5947054206962267e-06,1.5213451167765908e-06,1.4512141447780222e-06,1.3841773686111498e-06,1.3201049795600082e-06,1.2588723010121976e-06,1.2003595997071523e-06,1.144451903311668e-06,1.0910388241362931e-06,1.0400143888106722e-06,9.9127687374027504e-07,9.4472864617130953e-07,9.0027601069482906e-07,8.5782906102526004e-07,8.1730153689265769e-07,7.7861068589209262e-07,7.4167713013751768e-07,7.0642473757140173e-07,6.7278049778524043e-07,6.4067440220985661e-07,6.1003932853808978e-07,5.8081092924613132e-07,5.5292752408330975e-07,5.2632999640365918e-07,5.0096169321602231e-07,4.7676832883280181e-07,4.536978920007848e-07,4.317005564006867e-07,4.1072859440522687e-07,3.907362939886411e-07,3.7167987868357442e-07],"type":"scatter","mode":"lines","line":{"color":"darkblue","width":3},"name":"Densidad normal","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"title":"P(20 ≤ X ≤ 25) = 0.3944","xaxis":{"domain":[0,1],"automargin":true,"title":"Valores de X"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Densidad"},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"fillcolor":"rgba(0, 120, 255, 0.35)","x":[20,20,20.016722408026755,20.03344481605351,20.050167224080269,20.066889632107024,20.083612040133779,20.100334448160535,20.11705685618729,20.133779264214049,20.150501672240804,20.167224080267559,20.183946488294314,20.200668896321069,20.217391304347824,20.234113712374583,20.250836120401338,20.267558528428093,20.284280936454849,20.301003344481604,20.317725752508363,20.334448160535118,20.351170568561873,20.367892976588628,20.384615384615383,20.401337792642142,20.418060200668897,20.434782608695652,20.451505016722408,20.468227424749163,20.484949832775921,20.501672240802677,20.518394648829432,20.535117056856187,20.551839464882942,20.568561872909697,20.585284280936456,20.602006688963211,20.618729096989966,20.635451505016722,20.652173913043477,20.668896321070235,20.685618729096991,20.702341137123746,20.719063545150501,20.735785953177256,20.752508361204015,20.76923076923077,20.785953177257525,20.80267558528428,20.819397993311036,20.836120401337794,20.852842809364549,20.869565217391305,20.88628762541806,20.903010033444815,20.91973244147157,20.936454849498329,20.953177257525084,20.969899665551839,20.986622073578594,21.00334448160535,21.020066889632108,21.036789297658864,21.053511705685619,21.070234113712374,21.086956521739129,21.103678929765888,21.120401337792643,21.137123745819398,21.153846153846153,21.170568561872908,21.187290969899664,21.204013377926422,21.220735785953178,21.237458193979933,21.254180602006688,21.270903010033443,21.287625418060202,21.304347826086957,21.321070234113712,21.337792642140467,21.354515050167223,21.371237458193981,21.387959866220736,21.404682274247492,21.421404682274247,21.438127090301002,21.454849498327761,21.471571906354516,21.488294314381271,21.505016722408026,21.521739130434781,21.53846153846154,21.555183946488295,21.57190635451505,21.588628762541806,21.605351170568561,21.62207357859532,21.638795986622075,21.65551839464883,21.672240802675585,21.68896321070234,21.705685618729095,21.722408026755854,21.739130434782609,21.755852842809364,21.77257525083612,21.789297658862875,21.806020066889634,21.822742474916389,21.839464882943144,21.856187290969899,21.872909698996654,21.889632107023409,21.906354515050168,21.923076923076923,21.939799331103679,21.956521739130434,21.973244147157189,21.989966555183948,22.006688963210703,22.023411371237458,22.040133779264213,22.056856187290968,22.073578595317727,22.090301003344482,22.107023411371237,22.123745819397993,22.140468227424748,22.157190635451506,22.173913043478262,22.190635451505017,22.207357859531772,22.224080267558527,22.240802675585286,22.257525083612041,22.274247491638796,22.290969899665551,22.307692307692307,22.324414715719065,22.341137123745821,22.357859531772576,22.374581939799331,22.391304347826086,22.408026755852841,22.4247491638796,22.441471571906355,22.45819397993311,22.474916387959865,22.491638795986621,22.508361204013379,22.525083612040135,22.54180602006689,22.558528428093645,22.5752508361204,22.591973244147155,22.608695652173914,22.625418060200669,22.642140468227424,22.658862876254179,22.675585284280935,22.692307692307693,22.709030100334449,22.725752508361204,22.742474916387959,22.759197324414714,22.775919732441473,22.792642140468228,22.809364548494983,22.826086956521738,22.842809364548494,22.859531772575252,22.876254180602007,22.892976588628763,22.909698996655518,22.926421404682273,22.943143812709032,22.959866220735787,22.976588628762542,22.993311036789297,23.010033444816052,23.026755852842811,23.043478260869566,23.060200668896321,23.076923076923077,23.093645484949832,23.110367892976587,23.127090301003346,23.143812709030101,23.160535117056856,23.177257525083611,23.193979933110366,23.210702341137122,23.22742474916388,23.244147157190636,23.260869565217391,23.277591973244146,23.294314381270901,23.31103678929766,23.327759197324415,23.34448160535117,23.361204013377925,23.37792642140468,23.394648829431439,23.411371237458194,23.42809364548495,23.444816053511705,23.46153846153846,23.478260869565219,23.494983277591974,23.511705685618729,23.528428093645484,23.545150501672239,23.561872909698998,23.578595317725753,23.595317725752508,23.612040133779264,23.628762541806019,23.645484949832777,23.662207357859533,23.678929765886288,23.695652173913043,23.712374581939798,23.729096989966557,23.745819397993312,23.762541806020067,23.779264214046822,23.795986622073578,23.812709030100333,23.829431438127092,23.846153846153847,23.862876254180602,23.879598662207357,23.896321070234112,23.913043478260867,23.929765886287626,23.946488294314381,23.963210702341136,23.979933110367892,23.996655518394647,24.013377926421406,24.030100334448161,24.046822742474916,24.063545150501671,24.080267558528426,24.096989966555185,24.11371237458194,24.130434782608695,24.147157190635451,24.163879598662206,24.180602006688964,24.19732441471572,24.214046822742475,24.23076923076923,24.247491638795985,24.264214046822744,24.280936454849499,24.297658862876254,24.314381270903009,24.331103678929765,24.347826086956523,24.364548494983278,24.381270903010034,24.397993311036789,24.414715719063544,24.431438127090303,24.448160535117058,24.464882943143813,24.481605351170568,24.498327759197323,24.515050167224082,24.531772575250834,24.548494983277592,24.565217391304348,24.581939799331103,24.598662207357858,24.615384615384613,24.632107023411372,24.648829431438127,24.665551839464882,24.682274247491637,24.698996655518393,24.715719063545151,24.732441471571907,24.749163879598662,24.765886287625417,24.782608695652172,24.799331103678931,24.816053511705686,24.832775919732441,24.849498327759196,24.866220735785951,24.88294314381271,24.899665551839465,24.916387959866221,24.933110367892976,24.949832775919731,24.96655518394649,24.983277591973245,25,25],"y":[0,0.099735570100358176,0.099734698543287356,0.099732083917772163,0.099727726360900451,0.099721626101138605,0.099713783458311667,0.099704198843575328,0.099692872759380019,0.099679805799427035,0.099664998648616596,0.099648452082988129,0.099630166969652392,0.099610144266715758,0.099588385023196557,0.099564890378933485,0.099539661564486084,0.099512699901027291,0.099484006800228147,0.099453583764134657,0.099421432385036659,0.099387554345329004,0.099351951417364748,0.099314625463300735,0.099275578434935133,0.099234812373537429,0.099192329409670557,0.099148131763005284,0.099102221742126975,0.099054601744334586,0.099005274255432013,0.09895424184951189,0.098901507188731669,0.098847073023082127,0.098790942190148473,0.098733117614863752,0.09867360230925476,0.098612399372180734,0.09854951198906424,0.098484943431614999,0.098418697057546162,0.098350776310283314,0.098281184718666162,0.098209925896642999,0.098137003542957887,0.098062421440830758,0.09798618345763023,0.097908293544539504,0.09782875573621494,0.097747574150437874,0.097664752987759312,0.097580296531137672,0.097494209145569749,0.09740649527771468,0.097317159455511171,0.097226206287788053,0.097133640463867951,0.097039466753164424,0.096943690004772515,0.096846315147052511,0.096747347187207497,0.096646791210854205,0.096544652381587548,0.096440935940538833,0.096335647205927522,0.0962287915726069,0.096120374511603407,0.096010401569649975,0.095898878368713109,0.095785810605514041,0.095671204051043859,0.095555064550072746,0.095437398020653375,0.095318210453618407,0.095197507912072446,0.095075296530878026,0.094951582516136224,0.09482637214466158,0.094699671763451634,0.094571487789150921,0.094441826707509599,0.094310695072836848,0.094178099507448945,0.094044046701112244,0.093908543410481035,0.093771596458530185,0.09363321273398309,0.093493399190734461,0.093352162847268355,0.093209510786071648,0.093065450153042309,0.092919988156893465,0.092773132068552769,0.092624889220557213,0.092475267006443623,0.092324272880134589,0.092171914355320392,0.092018199004836446,0.091863134460036813,0.091706728410163613,0.091548988601712192,0.091389922837792695,0.091229538977487631,0.091067844935205672,0.090904848680031694,0.09074055823507346,0.09057498167680425,0.090408127134402508,0.090240002789087864,0.09007061687345376,0.089899977670797118,0.089728093514444371,0.089554972787074846,0.089380623920040911,0.08920505539268514,0.089028275731654713,0.088850293510213146,0.088671117347548886,0.088490755908081725,0.088309217900766443,0.088126512078393962,0.08794264723689027,0.087757632214612746,0.087571475891644518,0.087384187189086443,0.087195775068347137,0.087006248530431068,0.086815616615224411,0.086623888400779378,0.086431073002596615,0.086237179572905984,0.086042217299945711,0.08584619540723995,0.085649123152874873,0.085451009828773586,0.085251864759969487,0.085051697303878696,0.084850516849570942,0.084648332817039859,0.084445154656471927,0.084240991847514685,0.084035853898544316,0.083829750345931917,0.08362269075330972,0.083414684710836365,0.083205741834461833,0.082995871765191798,0.082785084168351925,0.082573388732851374,0.082360795170446685,0.082147313215005166,0.081932952621768335,0.081717723166615644,0.081501634645327767,0.081284696872850642,0.081066919682559468,0.080848312925523122,0.080628886469768998,0.080408650199548501,0.080187614014602657,0.079965787829428911,0.079743181572548311,0.079519805185773548,0.079295668623478116,0.079070781851865876,0.078845154848242213,0.078618797600285922,0.078391720105322402,0.078163932369598191,0.077935444407556481,0.077706266241114305,0.077476407898941113,0.077245879415738808,0.077014690831523611,0.076782852190909093,0.076550373542391498,0.076317264937636506,0.076083536430768067,0.075849198077659233,0.075614259935224568,0.075378732060715256,0.075142624511015887,0.074905947341943668,0.074668710607550023,0.074430924359424139,0.074192598645999336,0.073953743511861778,0.07371436899706163,0.073474485136426917,0.073234101958880193,0.072993229486757558,0.07275187773513081,0.072510056711132378,0.072267776413283094,0.072025046830822989,0.071781877943045302,0.071538279718633108,0.071294262114999646,0.071049835077631587,0.070805008539435554,0.070559792420088252,0.070314196625389513,0.070068231046619162,0.06982190555989734,0.069575230025548163,0.069328214287467396,0.069080868172493232,0.068833201489781282,0.068585224030183051,0.06833694556562836,0.068088375848511684,0.067839524611082155,0.067590401564837796,0.067341016399923681,0.067091378784534153,0.066841498364319268,0.066591384761795117,0.066341047575758663,0.066090496380706701,0.065839740726259047,0.065588790136586403,0.06533765410984195,0.065086342117598117,0.064834863604287293,0.064583227986647285,0.064331444653171435,0.064079522963562896,0.063827472248193989,0.063575301807570067,0.063323020911798061,0.063070638800059739,0.062818164680090008,0.062565607727659539,0.062312977086062711,0.062060281865610273,0.061807531143126884,0.06155473396145357,0.061301899328955502,0.061049036219034188,0.060796153569645246,0.060543260282821053,0.060290365224198422,0.060037477222551705,0.05978460506933056,0.059531757518203401,0.059278943284605784,0.059026171045294097,0.058773449437904676,0.058520787060517845,0.058268192471227553,0.058015674187716346,0.057763240686835457,0.057510900404190782,0.057258661733733424,0.057006533027356476,0.056754522594496773,0.056502638701742193,0.056250889572444632,0.055999283386338021,0.055747828279162241,0.055496532342292418,0.055245403622373693,0.054994450120961769,0.054743679794168519,0.054493100552313746,0.054242720259582114,0.053992546733685795,0.053742587745532956,0.05349285101890125,0.053243344230117555,0.05299407500774303,0.052745050932263733,0.052496279535787317,0.052247768301744456,0.051999524664597202,0.051751556009551732,0.051503869672277609,0.051256472938632308,0.051009373044391439,0.050762577174984926,0.050516092465238242,0.050269925999119912,0.050024084809494357,0.04977857587788042,0.049533406134215786,0.049288582456626567,0.049044111671202997,0.048800000551780603,0.04855625581972689,0.048312884143734053,0.048069892139616696,0.047827286370115726,0.047585073344707601,0.047343259519419187,0.047101851296648456,0.046860855024990239,0.046620276999068108,0.046380123459371543,0.046140400592098646,0.045901114529004652,0.045662271347255479,0],"type":"scatter","mode":"lines","fill":"toself","line":{"color":"rgba(0, 120, 255, 0)"},"name":"Área del intervalo","hoverinfo":["skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip"],"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0,0.04004004004004004,0.080080080080080079,0.12012012012012012,0.16016016016016016,0.20020020020020018,0.24024024024024024,0.28028028028028029,0.32032032032032032,0.36036036036036034,0.40040040040040037,0.44044044044044045,0.48048048048048048,0.52052052052052056,0.56056056056056058,0.60060060060060061,0.64064064064064064,0.68068068068068066,0.72072072072072069,0.76076076076076071,0.80080080080080074,0.84084084084084088,0.8808808808808809,0.92092092092092093,0.96096096096096095,1.0010010010010011,1.0410410410410411,1.0810810810810811,1.1211211211211212,1.1611611611611612,1.2012012012012012,1.2412412412412412,1.2812812812812813,1.3213213213213213,1.3613613613613613,1.4014014014014013,1.4414414414414414,1.4814814814814814,1.5215215215215214,1.5615615615615615,1.6016016016016015,1.6416416416416417,1.6816816816816818,1.7217217217217218,1.7617617617617618,1.8018018018018018,1.8418418418418419,1.8818818818818819,1.9219219219219219,1.9619619619619619,2.0020020020020022,2.0420420420420422,2.0820820820820822,2.1221221221221223,2.1621621621621623,2.2022022022022023,2.2422422422422423,2.2822822822822824,2.3223223223223224,2.3623623623623624,2.4024024024024024,2.4424424424424425,2.4824824824824825,2.5225225225225225,2.5625625625625625,2.6026026026026026,2.6426426426426426,2.6826826826826826,2.7227227227227226,2.7627627627627627,2.8028028028028027,2.8428428428428427,2.8828828828828827,2.9229229229229228,2.9629629629629628,3.0030030030030028,3.0430430430430429,3.0830830830830829,3.1231231231231229,3.1631631631631629,3.203203203203203,3.2432432432432434,3.2832832832832834,3.3233233233233235,3.3633633633633635,3.4034034034034035,3.4434434434434436,3.4834834834834836,3.5235235235235236,3.5635635635635636,3.6036036036036037,3.6436436436436437,3.6836836836836837,3.7237237237237237,3.7637637637637638,3.8038038038038038,3.8438438438438438,3.8838838838838838,3.9239239239239239,3.9639639639639639,4.0040040040040044,4.0440440440440444,4.0840840840840844,4.1241241241241244,4.1641641641641645,4.2042042042042045,4.2442442442442445,4.2842842842842845,4.3243243243243246,4.3643643643643646,4.4044044044044046,4.4444444444444446,4.4844844844844847,4.5245245245245247,4.5645645645645647,4.6046046046046047,4.6446446446446448,4.6846846846846848,4.7247247247247248,4.7647647647647648,4.8048048048048049,4.8448448448448449,4.8848848848848849,4.924924924924925,4.964964964964965,5.005005005005005,5.045045045045045,5.0850850850850851,5.1251251251251251,5.1651651651651651,5.2052052052052051,5.2452452452452452,5.2852852852852852,5.3253253253253252,5.3653653653653652,5.4054054054054053,5.4454454454454453,5.4854854854854853,5.5255255255255253,5.5655655655655654,5.6056056056056054,5.6456456456456454,5.6856856856856854,5.7257257257257255,5.7657657657657655,5.8058058058058055,5.8458458458458455,5.8858858858858856,5.9259259259259256,5.9659659659659656,6.0060060060060056,6.0460460460460457,6.0860860860860857,6.1261261261261257,6.1661661661661658,6.2062062062062058,6.2462462462462458,6.2862862862862858,6.3263263263263259,6.3663663663663659,6.4064064064064059,6.4464464464464468,6.4864864864864868,6.5265265265265269,6.5665665665665669,6.6066066066066069,6.6466466466466469,6.686686686686687,6.726726726726727,6.766766766766767,6.8068068068068071,6.8468468468468471,6.8868868868868871,6.9269269269269271,6.9669669669669672,7.0070070070070072,7.0470470470470472,7.0870870870870872,7.1271271271271273,7.1671671671671673,7.2072072072072073,7.2472472472472473,7.2872872872872874,7.3273273273273274,7.3673673673673674,7.4074074074074074,7.4474474474474475,7.4874874874874875,7.5275275275275275,7.5675675675675675,7.6076076076076076,7.6476476476476476,7.6876876876876876,7.7277277277277276,7.7677677677677677,7.8078078078078077,7.8478478478478477,7.8878878878878878,7.9279279279279278,7.9679679679679678,8.0080080080080087,8.0480480480480487,8.0880880880880888,8.1281281281281288,8.1681681681681688,8.2082082082082088,8.2482482482482489,8.2882882882882889,8.3283283283283289,8.3683683683683689,8.408408408408409,8.448448448448449,8.488488488488489,8.5285285285285291,8.5685685685685691,8.6086086086086091,8.6486486486486491,8.6886886886886892,8.7287287287287292,8.7687687687687692,8.8088088088088092,8.8488488488488493,8.8888888888888893,8.9289289289289293,8.9689689689689693,9.0090090090090094,9.0490490490490494,9.0890890890890894,9.1291291291291294,9.1691691691691695,9.2092092092092095,9.2492492492492495,9.2892892892892895,9.3293293293293296,9.3693693693693696,9.4094094094094096,9.4494494494494496,9.4894894894894897,9.5295295295295297,9.5695695695695697,9.6096096096096097,9.6496496496496498,9.6896896896896898,9.7297297297297298,9.7697697697697699,9.8098098098098099,9.8498498498498499,9.8898898898898899,9.92992992992993,9.96996996996997,10.01001001001001,10.05005005005005,10.09009009009009,10.13013013013013,10.17017017017017,10.21021021021021,10.25025025025025,10.29029029029029,10.33033033033033,10.37037037037037,10.41041041041041,10.45045045045045,10.49049049049049,10.53053053053053,10.57057057057057,10.61061061061061,10.65065065065065,10.69069069069069,10.73073073073073,10.77077077077077,10.810810810810811,10.850850850850851,10.890890890890891,10.930930930930931,10.970970970970971,11.011011011011011,11.051051051051051,11.091091091091091,11.131131131131131,11.171171171171171,11.211211211211211,11.251251251251251,11.291291291291291,11.331331331331331,11.371371371371371,11.411411411411411,11.451451451451451,11.491491491491491,11.531531531531531,11.571571571571571,11.611611611611611,11.651651651651651,11.691691691691691,11.731731731731731,11.771771771771771,11.811811811811811,11.851851851851851,11.891891891891891,11.931931931931931,11.971971971971971,12.012012012012011,12.052052052052051,12.092092092092091,12.132132132132131,12.172172172172171,12.212212212212211,12.252252252252251,12.292292292292291,12.332332332332332,12.372372372372372,12.412412412412412,12.452452452452452,12.492492492492492,12.532532532532532,12.572572572572572,12.612612612612612,12.652652652652652,12.692692692692692,12.732732732732732,12.772772772772772,12.812812812812812,12.852852852852854,12.892892892892894,12.932932932932934,12.972972972972974,13.013013013013014,13.053053053053054,13.093093093093094,13.133133133133134,13.173173173173174,13.213213213213214,13.253253253253254,13.293293293293294,13.333333333333334,13.373373373373374,13.413413413413414,13.453453453453454,13.493493493493494,13.533533533533534,13.573573573573574,13.613613613613614,13.653653653653654,13.693693693693694,13.733733733733734,13.773773773773774,13.813813813813814,13.853853853853854,13.893893893893894,13.933933933933934,13.973973973973974,14.014014014014014,14.054054054054054,14.094094094094094,14.134134134134134,14.174174174174174,14.214214214214214,14.254254254254255,14.294294294294295,14.334334334334335,14.374374374374375,14.414414414414415,14.454454454454455,14.494494494494495,14.534534534534535,14.574574574574575,14.614614614614615,14.654654654654655,14.694694694694695,14.734734734734735,14.774774774774775,14.814814814814815,14.854854854854855,14.894894894894895,14.934934934934935,14.974974974974975,15.015015015015015,15.055055055055055,15.095095095095095,15.135135135135135,15.175175175175175,15.215215215215215,15.255255255255255,15.295295295295295,15.335335335335335,15.375375375375375,15.415415415415415,15.455455455455455,15.495495495495495,15.535535535535535,15.575575575575575,15.615615615615615,15.655655655655655,15.695695695695695,15.735735735735735,15.775775775775776,15.815815815815816,15.855855855855856,15.895895895895896,15.935935935935936,15.975975975975976,16.016016016016017,16.056056056056057,16.096096096096097,16.136136136136138,16.176176176176178,16.216216216216218,16.256256256256258,16.296296296296298,16.336336336336338,16.376376376376378,16.416416416416418,16.456456456456458,16.496496496496498,16.536536536536538,16.576576576576578,16.616616616616618,16.656656656656658,16.696696696696698,16.736736736736738,16.776776776776778,16.816816816816818,16.856856856856858,16.896896896896898,16.936936936936938,16.976976976976978,17.017017017017018,17.057057057057058,17.097097097097098,17.137137137137138,17.177177177177178,17.217217217217218,17.257257257257258,17.297297297297298,17.337337337337338,17.377377377377378,17.417417417417418,17.457457457457458,17.497497497497498,17.537537537537538,17.577577577577578,17.617617617617618,17.657657657657658,17.697697697697699,17.737737737737739,17.777777777777779,17.817817817817819,17.857857857857859,17.897897897897899,17.937937937937939,17.977977977977979,18.018018018018019,18.058058058058059,18.098098098098099,18.138138138138139,18.178178178178179,18.218218218218219,18.258258258258259,18.298298298298299,18.338338338338339,18.378378378378379,18.418418418418419,18.458458458458459,18.498498498498499,18.538538538538539,18.578578578578579,18.618618618618619,18.658658658658659,18.698698698698699,18.738738738738739,18.778778778778779,18.818818818818819,18.858858858858859,18.898898898898899,18.938938938938939,18.978978978978979,19.019019019019019,19.059059059059059,19.099099099099099,19.139139139139139,19.179179179179179,19.219219219219219,19.25925925925926,19.2992992992993,19.33933933933934,19.37937937937938,19.41941941941942,19.45945945945946,19.4994994994995,19.53953953953954,19.57957957957958,19.61961961961962,19.65965965965966,19.6996996996997,19.73973973973974,19.77977977977978,19.81981981981982,19.85985985985986,19.8998998998999,19.93993993993994,19.97997997997998,20.02002002002002,20.06006006006006,20.1001001001001,20.14014014014014,20.18018018018018,20.22022022022022,20.26026026026026,20.3003003003003,20.34034034034034,20.38038038038038,20.42042042042042,20.46046046046046,20.5005005005005,20.54054054054054,20.58058058058058,20.62062062062062,20.66066066066066,20.7007007007007,20.74074074074074,20.780780780780781,20.820820820820821,20.860860860860861,20.900900900900901,20.940940940940941,20.980980980980981,21.021021021021021,21.061061061061061,21.101101101101101,21.141141141141141,21.181181181181181,21.221221221221221,21.261261261261261,21.301301301301301,21.341341341341341,21.381381381381381,21.421421421421421,21.461461461461461,21.501501501501501,21.541541541541541,21.581581581581581,21.621621621621621,21.661661661661661,21.701701701701701,21.741741741741741,21.781781781781781,21.821821821821821,21.861861861861861,21.901901901901901,21.941941941941941,21.981981981981981,22.022022022022021,22.062062062062061,22.102102102102101,22.142142142142141,22.182182182182181,22.222222222222221,22.262262262262261,22.302302302302301,22.342342342342342,22.382382382382382,22.422422422422422,22.462462462462462,22.502502502502502,22.542542542542542,22.582582582582582,22.622622622622622,22.662662662662662,22.702702702702702,22.742742742742742,22.782782782782782,22.822822822822822,22.862862862862862,22.902902902902902,22.942942942942942,22.982982982982982,23.023023023023022,23.063063063063062,23.103103103103102,23.143143143143142,23.183183183183182,23.223223223223222,23.263263263263262,23.303303303303302,23.343343343343342,23.383383383383382,23.423423423423422,23.463463463463462,23.503503503503502,23.543543543543542,23.583583583583582,23.623623623623622,23.663663663663662,23.703703703703702,23.743743743743742,23.783783783783782,23.823823823823822,23.863863863863862,23.903903903903903,23.943943943943943,23.983983983983983,24.024024024024023,24.064064064064063,24.104104104104103,24.144144144144143,24.184184184184183,24.224224224224223,24.264264264264263,24.304304304304303,24.344344344344343,24.384384384384383,24.424424424424423,24.464464464464463,24.504504504504503,24.544544544544543,24.584584584584583,24.624624624624623,24.664664664664663,24.704704704704703,24.744744744744743,24.784784784784783,24.824824824824823,24.864864864864863,24.904904904904903,24.944944944944943,24.984984984984983,25.025025025025023,25.065065065065063,25.105105105105103,25.145145145145143,25.185185185185183,25.225225225225223,25.265265265265263,25.305305305305303,25.345345345345343,25.385385385385383,25.425425425425423,25.465465465465464,25.505505505505504,25.545545545545544,25.585585585585584,25.625625625625624,25.665665665665667,25.705705705705707,25.745745745745747,25.785785785785787,25.825825825825827,25.865865865865867,25.905905905905907,25.945945945945947,25.985985985985987,26.026026026026027,26.066066066066067,26.106106106106107,26.146146146146148,26.186186186186188,26.226226226226228,26.266266266266268,26.306306306306308,26.346346346346348,26.386386386386388,26.426426426426428,26.466466466466468,26.506506506506508,26.546546546546548,26.586586586586588,26.626626626626628,26.666666666666668,26.706706706706708,26.746746746746748,26.786786786786788,26.826826826826828,26.866866866866868,26.906906906906908,26.946946946946948,26.986986986986988,27.027027027027028,27.067067067067068,27.107107107107108,27.147147147147148,27.187187187187188,27.227227227227228,27.267267267267268,27.307307307307308,27.347347347347348,27.387387387387388,27.427427427427428,27.467467467467468,27.507507507507508,27.547547547547548,27.587587587587588,27.627627627627628,27.667667667667668,27.707707707707709,27.747747747747749,27.787787787787789,27.827827827827829,27.867867867867869,27.907907907907909,27.947947947947949,27.987987987987989,28.028028028028029,28.068068068068069,28.108108108108109,28.148148148148149,28.188188188188189,28.228228228228229,28.268268268268269,28.308308308308309,28.348348348348349,28.388388388388389,28.428428428428429,28.468468468468469,28.508508508508509,28.548548548548549,28.588588588588589,28.628628628628629,28.668668668668669,28.708708708708709,28.748748748748749,28.788788788788789,28.828828828828829,28.868868868868869,28.908908908908909,28.948948948948949,28.988988988988989,29.029029029029029,29.069069069069069,29.109109109109109,29.149149149149149,29.189189189189189,29.22922922922923,29.26926926926927,29.30930930930931,29.34934934934935,29.38938938938939,29.42942942942943,29.46946946946947,29.50950950950951,29.54954954954955,29.58958958958959,29.62962962962963,29.66966966966967,29.70970970970971,29.74974974974975,29.78978978978979,29.82982982982983,29.86986986986987,29.90990990990991,29.94994994994995,29.98998998998999,30.03003003003003,30.07007007007007,30.11011011011011,30.15015015015015,30.19019019019019,30.23023023023023,30.27027027027027,30.31031031031031,30.35035035035035,30.39039039039039,30.43043043043043,30.47047047047047,30.51051051051051,30.55055055055055,30.59059059059059,30.63063063063063,30.67067067067067,30.71071071071071,30.75075075075075,30.790790790790791,30.830830830830831,30.870870870870871,30.910910910910911,30.950950950950951,30.990990990990991,31.031031031031031,31.071071071071071,31.111111111111111,31.151151151151151,31.191191191191191,31.231231231231231,31.271271271271271,31.311311311311311,31.351351351351351,31.391391391391391,31.431431431431431,31.471471471471471,31.511511511511511,31.551551551551551,31.591591591591591,31.631631631631631,31.671671671671671,31.711711711711711,31.751751751751751,31.791791791791791,31.831831831831831,31.871871871871871,31.911911911911911,31.951951951951951,31.991991991991991,32.032032032032035,32.072072072072075,32.112112112112115,32.152152152152155,32.192192192192195,32.232232232232235,32.272272272272275,32.312312312312315,32.352352352352355,32.392392392392395,32.432432432432435,32.472472472472475,32.512512512512515,32.552552552552555,32.592592592592595,32.632632632632635,32.672672672672675,32.712712712712715,32.752752752752755,32.792792792792795,32.832832832832835,32.872872872872875,32.912912912912915,32.952952952952955,32.992992992992995,33.033033033033036,33.073073073073076,33.113113113113116,33.153153153153156,33.193193193193196,33.233233233233236,33.273273273273276,33.313313313313316,33.353353353353356,33.393393393393396,33.433433433433436,33.473473473473476,33.513513513513516,33.553553553553556,33.593593593593596,33.633633633633636,33.673673673673676,33.713713713713716,33.753753753753756,33.793793793793796,33.833833833833836,33.873873873873876,33.913913913913916,33.953953953953956,33.993993993993996,34.034034034034036,34.074074074074076,34.114114114114116,34.154154154154156,34.194194194194196,34.234234234234236,34.274274274274276,34.314314314314316,34.354354354354356,34.394394394394396,34.434434434434436,34.474474474474476,34.514514514514516,34.554554554554556,34.594594594594597,34.634634634634637,34.674674674674677,34.714714714714717,34.754754754754757,34.794794794794797,34.834834834834837,34.874874874874877,34.914914914914917,34.954954954954957,34.994994994994997,35.035035035035037,35.075075075075077,35.115115115115117,35.155155155155157,35.195195195195197,35.235235235235237,35.275275275275277,35.315315315315317,35.355355355355357,35.395395395395397,35.435435435435437,35.475475475475477,35.515515515515517,35.555555555555557,35.595595595595597,35.635635635635637,35.675675675675677,35.715715715715717,35.755755755755757,35.795795795795797,35.835835835835837,35.875875875875877,35.915915915915917,35.955955955955957,35.995995995995997,36.036036036036037,36.076076076076077,36.116116116116117,36.156156156156158,36.196196196196198,36.236236236236238,36.276276276276278,36.316316316316318,36.356356356356358,36.396396396396398,36.436436436436438,36.476476476476478,36.516516516516518,36.556556556556558,36.596596596596598,36.636636636636638,36.676676676676678,36.716716716716718,36.756756756756758,36.796796796796798,36.836836836836838,36.876876876876878,36.916916916916918,36.956956956956958,36.996996996996998,37.037037037037038,37.077077077077078,37.117117117117118,37.157157157157158,37.197197197197198,37.237237237237238,37.277277277277278,37.317317317317318,37.357357357357358,37.397397397397398,37.437437437437438,37.477477477477478,37.517517517517518,37.557557557557558,37.597597597597598,37.637637637637638,37.677677677677679,37.717717717717719,37.757757757757759,37.797797797797799,37.837837837837839,37.877877877877879,37.917917917917919,37.957957957957959,37.997997997997999,38.038038038038039,38.078078078078079,38.118118118118119,38.158158158158159,38.198198198198199,38.238238238238239,38.278278278278279,38.318318318318319,38.358358358358359,38.398398398398399,38.438438438438439,38.478478478478479,38.518518518518519,38.558558558558559,38.598598598598599,38.638638638638639,38.678678678678679,38.718718718718719,38.758758758758759,38.798798798798799,38.838838838838839,38.878878878878879,38.918918918918919,38.958958958958959,38.998998998998999,39.039039039039039,39.079079079079079,39.119119119119119,39.159159159159159,39.199199199199199,39.23923923923924,39.27927927927928,39.31931931931932,39.35935935935936,39.3993993993994,39.43943943943944,39.47947947947948,39.51951951951952,39.55955955955956,39.5995995995996,39.63963963963964,39.67967967967968,39.71971971971972,39.75975975975976,39.7997997997998,39.83983983983984,39.87987987987988,39.91991991991992,39.95995995995996,40],"y":[3.7167987868357442e-07,3.907362939886411e-07,4.1072859440522687e-07,4.317005564006867e-07,4.536978920007848e-07,4.7676832883280181e-07,5.0096169321602231e-07,5.2632999640365918e-07,5.5292752408330975e-07,5.8081092924613132e-07,6.1003932853808978e-07,6.4067440220985661e-07,6.7278049778524043e-07,7.0642473757140173e-07,7.4167713013751768e-07,7.7861068589209262e-07,8.1730153689265769e-07,8.5782906102526004e-07,9.0027601069482906e-07,9.4472864617130953e-07,9.9127687374027504e-07,1.0400143888106722e-06,1.0910388241362931e-06,1.144451903311668e-06,1.2003595997071523e-06,1.2588723010121976e-06,1.3201049795600082e-06,1.3841773686111498e-06,1.4512141447780222e-06,1.5213451167765908e-06,1.5947054206962267e-06,1.671435721983147e-06,1.75168242433754e-06,1.8355978857291405e-06,1.9233406417408191e-06,2.0150756364545159e-06,2.1109744610987473e-06,2.2112156006817785e-06,2.3159846888395933e-06,2.4254747711327478e-06,2.5398865770313092e-06,2.6594288008321228e-06,2.7843183917578773e-06,2.9147808534925636e-06,3.0510505534132055e-06,3.1933710417829067e-06,3.3419953811756492e-06,3.4971864864085473e-06,3.659217475262518e-06,3.8283720302778658e-06,4.0049447719164586e-06,4.189241643387593e-06,4.3815803074401941e-06,4.5822905554290975e-06,4.791714728968768e-06,5.0102081544931185e-06,5.2381395910453349e-06,5.4758916916271483e-06,5.7238614784421078e-06,5.9824608323728733e-06,6.2521169970375587e-06,6.533273097775578e-06,6.8263886759184261e-06,7.1319402387060349e-06,7.4504218252141847e-06,7.7823455886635612e-06,8.1282423954859285e-06,8.4886624415273112e-06,8.864175885773382e-06,9.2553735019861639e-06,9.6628673486458609e-06,1.008729145759631e-05,1.0529302541795981e-05,1.0989580722581177e-05,1.1468830276851687e-05,1.1967780404592741e-05,1.2487186017150975e-05,1.3027828546685187e-05,1.3590516777216125e-05,1.4176087697702017e-05,1.4785407377569901e-05,1.5419371865134771e-05,1.6078908109341245e-05,1.6764974905263954e-05,1.7478563863805048e-05,1.8220700406028587e-05,1.8992444782572014e-05,1.9794893118577142e-05,2.062917848458213e-05,2.1496471993816612e-05,2.2397983926342788e-05,2.3334964880483045e-05,2.4308706951975159e-05,2.5320544941294321e-05,2.6371857589578906e-05,2.7464068843595653e-05,2.8598649150176555e-05,2.9777116780557165e-05,3.1001039185041635e-05,3.2272034378416731e-05,3.359177235653206e-05,3.4961976544457311e-05,3.6384425276625143e-05,3.7860953309357283e-05,3.9393453366168534e-05,4.0983877716234163e-05,4.2634239786398411e-05,4.4346615807093129e-05,4.6123146492526109e-05,4.7966038755489304e-05,4.9877567457125313e-05,5.1860077191980165e-05,5.3915984108657827e-05,5.6047777766378815e-05,5.8258023027731872e-05,6.0549361987893639e-05,6.2924515940575008e-05,6.5386287380938112e-05,6.7937562045710046e-05,7.0581310990701663e-05,7.3320592705923034e-05,7.6158555268464385e-05,7.9098438533294361e-05,8.2143576362104286e-05,8.5297398890305206e-05,8.8563434832261627e-05,9.1945313824821491e-05,9.544676880917765e-05,9.9071638451068557e-05,0.00010282386959929985,0.00010670751978254103,0.00011072675974432004,0.00011488587601611151,0.00011918927352837992,0.00012364147825940996,0.0001282471399217194,0.00013301103468581945,0.00013793806794104731,0.00014303327709316434,0.00014830183439836964,0.00015374904983334557,0.00015938037400090756,0.00016520140107079105,0.00017121787175506661,0.00017743567631763044,0.0001838608576171718,0.00019049961418297459,0.00019735830332286389,0.00020444344426255804,0.00021176172131563985,0.00021931998708331099,0.00022712526568303696,0.00023518475600514631,0.00024350583499638603,0.00025209606096938508,0.00026096317693691831,0.00027011511396981484,0.00027955999457728254,0.00028930613610837584,0.00029936205417326614,0.0003097364660829129,0.00032043829430567725,0.00033147666993934736,0.00034286093619699445,0.00035460065190499803,0.00036670559501152491,0.000379185766103675,0.0003920513919314429,0.00040531292893656586,0.00041898106678427794,0.00043306673189590181,0.00044758109098015002,0.00046253555456093475,0.00047794178049941278,0.0004938116775079133,0.00051015740865334479,0.00052699139484757161,0.00054432631832220695,0.00056217512608518173,0.00058055103335637019,0.00059946752697949087,0.00061893836880741763,0.00063897759905796252,0.00065959953963711892,0.00068081879742668526,0.00070265026753309017,0.00072510913649420573,0.0007482108854408204,0.00077197129320939457,0.00079640643940264279,0.00082153270739440405,0.00084736678727520673,0.00087392567873483939,0.00090122669387819501,0.000929287459970556,0.00095812592210844688,0.0009877603458120878,0.0010182093195354311,0.0010494917570896885,0.0010816268999762001,0.0011146343196244194,0.0011485339195307328,0.0011833459372937805,0.0012190909465418739,0.0012557898587480488,0.0012934639249282422,0.001332134737218034,0.0013718242303233229,0.0014125546828402842,0.0014543487184398806,0.0014972293069121856,0.0015412197650657021,0.0015863437574768552,0.0016326252970847669,0.0016800887456264247,0.0017287588139072844,0.0017786605619023595,0.0018298193986827898,0.0018822610821629044,0.0019360117186627203,0.0019910977622808615,0.0020475460140728296,0.0021053836210295882,0.0021646380748513764,0.002225337210511717,0.0022875092046065596,0.0023511825734835196,0.0024163861711461745,0.0024831491869284424,0.0025515011429340165,0.0026214718912359481,0.0026930916108314179,0.0027663908043468327,0.002841400294488415,0.0029181512202334746,0.0029966750327576419,0.0030770034910933791,0.0031591686575151564,0.0032432028926467509,0.0033291388502861975,0.0034170094719440098,0.0035068479810903639,0.0035986878771070508,0.0036925629289400654,0.0037885071684488534,0.0038865548834483149,0.0039867406104397603,0.0040890991270272218,0.0041936654440155215,0.0043004747971867787,0.004409562638752044,0.0045209646284749931,0.0046347166244647313,0.0047508546736349019,0.0048694150018264923,0.0049904340035918753,0.0051139482316378314,0.0052399943859254526,0.0053686093024250406,0.0054998299415243016,0.0056336933760883483,0.005770236779170242,0.005909497411370963,0.0060515126078480369,0.0061963197649721625,0.0063439563266314489,0.0064944597701831874,0.0066478675920531877,0.0068042172929831252,0.0069635463629264564,0.0071258922655938108,0.0072912924226490386,0.0074597841975573087,0.007631404879086979,0.0078061916644672552,0.0079841816422038907,0.0081654117745555508,0.0083499188796736738,0.0085377396134090674,0.0087289104507887027,0.0089234676671665156,0.0091214473190523501,0.0093228852246235137,0.0095278169439236438,0.0097362777587540698,0.0099483026522630552,0.01016392628823868,0.010383182990111458,0.010606106719673178,0.010832731055518699,0.011063089171217807,0.011297213813224681,0.011535137278532693,0.011776891392082758,0.012022507483933711,0.012272016366203599,0.01252544830979105,0.012782833020886352,0.013044199617281982,0.013309576604493067,0.013578991851698134,0.013852472567511287,0.014130045275596914,0.014411735790138694,0.014697569191174785,0.014987569799811475,0.015281761153327991,0.015580165980185339,0.015882806174952541,0.016189702773163762,0.016500875926120324,0.016816344875651819,0.017136127928850796,0.017460242432795915,0.017788704749278617,0.018121530229548814,0.018458733189095161,0.018800326882475946,0.019146323478216803,0.019496734033791714,0.019851568470703969,0.020210835549684197,0.020574542846022385,0.02094269672505163,0.02131530231780095,0.021692363496835069,0.022073882852299258,0.022459861668187229,0.022850299898850627,0.023245196145768414,0.023644547634594924,0.024048350192505282,0.024456598225857058,0.02486928469818718,0.025286401108563086,0.025707937470307408,0.026133882290115124,0.026564222547582766,0.026998943675168606,0.027438029538603411,0.027881462417770824,0.028329222988076799,0.028781290302327248,0.029237641773133149,0.029698253155862206,0.0301630985321561,0.030632150294032386,0.031105379128589711,0.031582754003335253,0.032064242152152742,0.03254980906192969,0.033039418459861775,0.03353303230145268,0.034030610759226948,0.034532112212173532,0.035037493235937384,0.035546708593775928,0.036059711228297493,0.03657645225399779,0.037096880950610811,0.037620944757289831,0.038148589267633877,0.038679758225574866,0.039214393522139894,0.039752435193102953,0.040293821417539975,0.040838488517300445,0.041386370957408498,0.041937401347406034,0.042491510443649558,0.04304862715257237,0.043608678534922798,0.044171589810988988,0.044737284366819847,0.045305683761451422,0.045876707735147314,0.0464502742186612,0.047026299343528651,0.047604697453395177,0.048185381116386539,0.048768261138526774,0.049353246578208616,0.049940244761720619,0.050529161299834098,0.051119900105452809,0.051712363412327107,0.052306451794834098,0.052902064188824045,0.0534990979135328,0.054097448694559437,0.054697010687907215,0.055297676505085214,0.055899337239267606,0.056501882492506185,0.057105200403991502,0.057709177679356821,0.058313699621018386,0.058918650159544825,0.059523911886047609,0.060129366085583585,0.060734892771560071,0.061340370721131722,0.061945677511578409,0.062550689557651279,0.063155282149874842,0.063759329493790692,0.064362704750128924,0.064965280075891585,0.065566926666332195,0.066167514797814492,0.066766913871532621,0.067364992458074549,0.067961618342809296,0.068556658572078183,0.069149979500169309,0.069741446837054064,0.070330925696862986,0.070918280647078905,0.071503375758422985,0.072086074655409976,0.072666240567547571,0.073243736381154056,0.073818424691768511,0.074390167857126169,0.074958828050671764,0.07552426731558276,0.076086347619273756,0.076644930908352782,0.077199879163999952,0.077751054457737973,0.078298319007563844,0.078841535234410579,0.079380565818906984,0.079915273758403738,0.080445522424232779,0.080971175619167501,0.081492097635049984,0.082008153310552112,0.082519208089036192,0.083025128076481075,0.083525780099439145,0.084021031762989459,0.08451075150865206,0.084994808672228403,0.085473073541532316,0.085945417413976433,0.086411712653978179,0.086871832750150063,0.087325652372238119,0.087773047427773435,0.088213895118400498,0.088648073995847149,0.089075464017500314,0.08949594660155212,0.089909404681681265,0.090315722761233938,0.090714786966869881,0.091106485101638324,0.091490706697449548,0.091867343066907595,0.092236287354470273,0.092597434586902699,0.092950681722991174,0.093295927702484349,0.093633073494229432,0.09396202214347095,0.094282678818280938,0.094594950855089135,0.094898747803282682,0.095193981468845459,0.095480565957007213,0.09575841771387418,0.096027455567012393,0.096287600764956516,0.096538777015616972,0.096780910523559527,0.097013930026131415,0.097237766828409525,0.097452354836946628,0.097657630592292335,0.097853533300266429,0.098040004861963168,0.09821698990246544,0.098384435798249389,0.09854229270326012,0.098690513573640615,0.098829054191096596,0.098957873184881209,0.09907693205238402,0.099186195178310205,0.09928562985243633,0.099375206285930634,0.09945489762622603,0.099524679970435778,0.099584532377302262,0.099634436877670485,0.099674378483479098,0.09970434519526257,0.099724328008159155,0.099734320916420649,0.099734320916420649,0.099724328008159155,0.09970434519526257,0.099674378483479098,0.099634436877670485,0.099584532377302262,0.099524679970435778,0.09945489762622603,0.099375206285930634,0.09928562985243633,0.099186195178310205,0.09907693205238402,0.098957873184881209,0.098829054191096596,0.098690513573640615,0.09854229270326012,0.098384435798249389,0.09821698990246544,0.098040004861963168,0.097853533300266429,0.097657630592292335,0.097452354836946628,0.097237766828409525,0.097013930026131415,0.096780910523559527,0.096538777015616972,0.096287600764956516,0.096027455567012393,0.09575841771387418,0.095480565957007213,0.095193981468845459,0.094898747803282682,0.094594950855089135,0.094282678818280938,0.09396202214347095,0.093633073494229432,0.093295927702484349,0.092950681722991174,0.092597434586902699,0.092236287354470273,0.091867343066907595,0.091490706697449548,0.091106485101638324,0.090714786966869881,0.090315722761233938,0.089909404681681265,0.08949594660155212,0.089075464017500314,0.088648073995847149,0.088213895118400498,0.087773047427773435,0.087325652372238119,0.086871832750150063,0.086411712653978179,0.085945417413976433,0.085473073541532316,0.084994808672228403,0.08451075150865206,0.084021031762989459,0.083525780099439145,0.083025128076481075,0.082519208089036192,0.082008153310552112,0.081492097635049984,0.080971175619167501,0.080445522424232779,0.079915273758403738,0.079380565818906984,0.078841535234410579,0.078298319007563844,0.077751054457737973,0.077199879163999952,0.076644930908352782,0.076086347619273756,0.07552426731558276,0.074958828050671764,0.074390167857126169,0.073818424691768511,0.073243736381154056,0.072666240567547571,0.072086074655409976,0.071503375758422985,0.070918280647078905,0.070330925696862986,0.069741446837054064,0.069149979500169309,0.068556658572078183,0.067961618342809296,0.067364992458074549,0.066766913871532621,0.066167514797814492,0.065566926666332195,0.064965280075891585,0.064362704750128924,0.063759329493790692,0.063155282149874842,0.062550689557651279,0.061945677511578409,0.061340370721131722,0.060734892771560071,0.06012936608558362,0.059523911886047644,0.058918650159544853,0.058313699621018407,0.057709177679356849,0.057105200403991523,0.056501882492506206,0.055899337239267627,0.055297676505085241,0.054697010687907235,0.054097448694559472,0.053499097913532821,0.05290206418882408,0.052306451794834133,0.051712363412327128,0.05111990010545283,0.050529161299834133,0.049940244761720647,0.049353246578208644,0.048768261138526794,0.048185381116386566,0.047604697453395205,0.047026299343528678,0.046450274218661228,0.045876707735147342,0.045305683761451443,0.044737284366819875,0.044171589810989016,0.043608678534922819,0.043048627152572391,0.042491510443649586,0.041937401347406054,0.041386370957408526,0.040838488517300466,0.040293821417539996,0.039752435193102974,0.039214393522139915,0.038679758225574887,0.038148589267633898,0.037620944757289852,0.037096880950610839,0.036576452253997763,0.036059711228297466,0.0355467085937759,0.035037493235937363,0.034532112212173512,0.03403061075922692,0.033533032301452652,0.033039418459861754,0.032549809061929669,0.032064242152152721,0.031582754003335226,0.031105379128589697,0.030632150294032358,0.030163098532156082,0.029698253155862185,0.029237641773133125,0.028781290302327223,0.028329222988076778,0.027881462417770807,0.027438029538603394,0.026998943675168592,0.026564222547582745,0.026133882290115106,0.02570793747030739,0.025286401108563068,0.024869284698187163,0.024456598225857044,0.024048350192505268,0.02364454763459491,0.023245196145768397,0.022850299898850613,0.022459861668187215,0.022073882852299238,0.021692363496835055,0.021315302317800933,0.020942696725051616,0.020574542846022371,0.020210835549684183,0.019851568470703969,0.019496734033791714,0.019146323478216803,0.018800326882475946,0.018458733189095161,0.018121530229548814,0.017788704749278617,0.017460242432795915,0.017136127928850796,0.016816344875651819,0.016500875926120324,0.016189702773163762,0.015882806174952541,0.015580165980185339,0.015281761153327991,0.014987569799811475,0.014697569191174785,0.014411735790138694,0.014130045275596914,0.013852472567511287,0.013578991851698134,0.013309576604493067,0.013044199617281982,0.012782833020886352,0.01252544830979105,0.012272016366203599,0.012022507483933711,0.011776891392082758,0.011535137278532693,0.011297213813224681,0.011063089171217807,0.010832731055518699,0.010606106719673178,0.010383182990111458,0.01016392628823868,0.0099483026522630552,0.0097362777587540698,0.0095278169439236438,0.0093228852246235137,0.0091214473190523501,0.0089234676671665156,0.0087289104507887027,0.0085377396134090674,0.0083499188796736738,0.0081654117745555508,0.0079841816422038907,0.0078061916644672552,0.007631404879086979,0.0074597841975573087,0.0072912924226490386,0.0071258922655938108,0.0069635463629264564,0.0068042172929831252,0.0066478675920531877,0.0064944597701831874,0.0063439563266314489,0.0061963197649721625,0.0060515126078480369,0.005909497411370963,0.005770236779170242,0.0056336933760883483,0.0054998299415243016,0.0053686093024250406,0.0052399943859254526,0.0051139482316378314,0.0049904340035918753,0.0048694150018264923,0.0047508546736349019,0.0046347166244647313,0.0045209646284749931,0.004409562638752044,0.0043004747971867787,0.0041936654440155215,0.0040890991270272218,0.0039867406104397603,0.0038865548834483149,0.0037885071684488534,0.0036925629289400654,0.0035986878771070508,0.0035068479810903639,0.0034170094719440098,0.0033291388502861975,0.0032432028926467509,0.0031591686575151564,0.0030770034910933791,0.0029966750327576419,0.0029181512202334746,0.002841400294488415,0.0027663908043468327,0.0026930916108314179,0.0026214718912359481,0.0025515011429340165,0.0024831491869284424,0.0024163861711461745,0.0023511825734835196,0.0022875092046065596,0.002225337210511717,0.0021646380748513764,0.0021053836210295882,0.0020475460140728296,0.0019910977622808615,0.0019360117186627203,0.0018822610821629044,0.0018298193986827898,0.0017786605619023595,0.0017287588139072844,0.0016800887456264247,0.0016326252970847669,0.0015863437574768552,0.0015412197650657021,0.0014972293069121856,0.0014543487184398806,0.0014125546828402842,0.0013718242303233229,0.001332134737218034,0.0012934639249282422,0.0012557898587480488,0.0012190909465418739,0.0011833459372937805,0.0011485339195307328,0.0011146343196244194,0.0010816268999761975,0.0010494917570896857,0.0010182093195354282,0.0009877603458120852,0.00095812592210844428,0.00092928745997055361,0.00090122669387819165,0.00087392567873483689,0.00084736678727520445,0.00082153270739440199,0.00079640643940264073,0.00077197129320939251,0.00074821088544081845,0.00072510913649420378,0.00070265026753308843,0.00068081879742668341,0.00065959953963711719,0.00063897759905796024,0.00061893836880741601,0.00059946752697948914,0.00058055103335636802,0.00056217512608517978,0.00054432631832220543,0.0005269913948475701,0.00051015740865334349,0.000493811677507912,0.00047794178049941104,0.00046253555456093355,0.00044758109098014877,0.00043306673189590029,0.0004189810667842768,0.0004053129289365644,0.00039205139193144149,0.00037918576610367397,0.00036670559501152361,0.00035460065190499705,0.00034286093619699353,0.00033147666993934622,0.00032043829430567611,0.00030973646608291235,0.0002993620541732656,0.00028930613610837535,0.0002795599945772821,0.00027011511396981462,0.00026096317693691809,0.00025209606096938459,0.00024350583499638582,0.0002351847560051459,0.00022712526568303653,0.00021931998708331059,0.00021176172131563963,0.00020444344426255771,0.0001973583033228637,0.0001904996141829744,0.00018386085761717147,0.00017743567631763011,0.00017121787175506631,0.00016520140107079075,0.00015938037400090727,0.0001537490498333453,0.0001483018343983694,0.0001430332770931641,0.00013793806794104707,0.0001330110346858192,0.00012824713992171918,0.00012364147825940974,0.0001191892735283797,0.00011488587601611129,0.00011072675974431983,0.00010670751978254085,0.00010282386959929967,9.9071638451068381e-05,9.5446768809177474e-05,9.1945313824821329e-05,8.8563434832261465e-05,8.5297398890305057e-05,8.2143576362104137e-05,7.9098438533294226e-05,7.6158555268464263e-05,7.3320592705922912e-05,7.0581310990701555e-05,6.7937562045709937e-05,6.538628738093799e-05,6.29245159405749e-05,6.054936198789353e-05,5.825802302773177e-05,5.6047777766378713e-05,5.3915984108657725e-05,5.186007719198007e-05,4.9877567457125224e-05,4.7966038755489216e-05,4.6123146492526069e-05,4.4346615807093054e-05,4.2634239786398337e-05,4.0983877716234095e-05,3.9393453366168467e-05,3.7860953309357222e-05,3.6384425276625082e-05,3.496197654445725e-05,3.3591772356531999e-05,3.2272034378416731e-05,3.1001039185041635e-05,2.9777116780557165e-05,2.8598649150176555e-05,2.7464068843595653e-05,2.6371857589578906e-05,2.5320544941294321e-05,2.4308706951975159e-05,2.3334964880483045e-05,2.2397983926342788e-05,2.1496471993816612e-05,2.062917848458213e-05,1.9794893118577142e-05,1.8992444782572014e-05,1.8220700406028587e-05,1.7478563863805048e-05,1.6764974905263954e-05,1.6078908109341245e-05,1.5419371865134771e-05,1.4785407377569901e-05,1.4176087697702017e-05,1.3590516777216125e-05,1.3027828546685187e-05,1.2487186017150975e-05,1.1967780404592741e-05,1.1468830276851687e-05,1.0989580722581177e-05,1.0529302541795981e-05,1.008729145759631e-05,9.6628673486458609e-06,9.2553735019861639e-06,8.864175885773382e-06,8.4886624415273112e-06,8.1282423954859285e-06,7.7823455886635612e-06,7.4504218252141847e-06,7.1319402387060349e-06,6.8263886759184261e-06,6.533273097775578e-06,6.2521169970375587e-06,5.9824608323728733e-06,5.7238614784421078e-06,5.4758916916271483e-06,5.2381395910453349e-06,5.0102081544931185e-06,4.791714728968768e-06,4.5822905554290975e-06,4.3815803074401941e-06,4.189241643387593e-06,4.0049447719164586e-06,3.8283720302778658e-06,3.659217475262518e-06,3.4971864864085473e-06,3.3419953811756492e-06,3.1933710417829067e-06,3.0510505534132055e-06,2.9147808534925636e-06,2.7843183917578773e-06,2.6594288008321228e-06,2.5398865770313092e-06,2.4254747711327478e-06,2.3159846888395933e-06,2.2112156006817785e-06,2.1109744610987473e-06,2.0150756364545159e-06,1.9233406417408191e-06,1.8355978857291405e-06,1.75168242433754e-06,1.671435721983147e-06,1.5947054206962267e-06,1.5213451167765908e-06,1.4512141447780222e-06,1.3841773686111498e-06,1.3201049795600082e-06,1.2588723010121976e-06,1.2003595997071523e-06,1.144451903311668e-06,1.0910388241362931e-06,1.0400143888106722e-06,9.9127687374027504e-07,9.4472864617130953e-07,9.0027601069482906e-07,8.5782906102526004e-07,8.1730153689265769e-07,7.7861068589209262e-07,7.4167713013751768e-07,7.0642473757140173e-07,6.7278049778524043e-07,6.4067440220985661e-07,6.1003932853808978e-07,5.8081092924613132e-07,5.5292752408330975e-07,5.2632999640365918e-07,5.0096169321602231e-07,4.7676832883280181e-07,4.536978920007848e-07,4.317005564006867e-07,4.1072859440522687e-07,3.907362939886411e-07,3.7167987868357442e-07],"type":"scatter","mode":"lines","line":{"color":"darkblue","width":3},"name":"Densidad normal","marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-normal-interactiva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Distribución normal y probabilidad de un intervalo (Plotly)
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="actividades-de-experimentación" class="level2">
+<h2 class="anchored" data-anchor-id="actividades-de-experimentación">Actividades de experimentación</h2>
+<ol type="1">
+<li>En la simulación, cambie el tamaño de muestra a 100, 1000 y 100000 observaciones. Compare las estimaciones con la probabilidad teórica.</li>
+<li>Repita la simulación con distintas semillas y analice la variabilidad de las estimaciones.</li>
+<li>En la gráfica Plotly, cambie la media de 20 a 25, manteniendo constantes los demás parámetros. Compare las probabilidades.</li>
+<li>Cambie la desviación estándar de 4 a 6 y después modifique los límites del intervalo. Interprete cómo varía el área sombreada.</li>
+<li>Explique por qué una estimación simulada no coincide necesariamente con el valor teórico y qué ocurre al aumentar el tamaño de la muestra.</li>
+</ol>
+</section>
+<section id="recursos-computacionales" class="level2">
+<h2 class="anchored" data-anchor-id="recursos-computacionales">Recursos computacionales</h2>
+<p>Para reproducir los cálculos puede utilizar el <a href="https://github.com/EdwCuCu/Estad-stica-y-Probabilidad-con-R/blob/main/practica_distribucion_normal.R">script de R de la práctica</a>. El enlace debe verificarse al publicar el laboratorio.</p>
+<p><strong>Requisitos:</strong> R, Quarto y el paquete <code>plotly</code>. Instale el paquete una sola vez con <code>install.packages("plotly")</code> si todavía no está disponible.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Código R</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"Ejemplo"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Ejemplo"</code></pre>
+</div>
+</div>
+</section>
+<section id="exploración-interactiva-de-la-distribución-normal" class="level2">
+<h2 class="anchored" data-anchor-id="exploración-interactiva-de-la-distribución-normal">Exploración interactiva de la distribución normal</h2>
+<p>En esta actividad puede modificar la media, la desviación estándar y los límites del intervalo para analizar cómo cambia la probabilidad.</p>
+<iframe src="normal_interactiva.html" width="100%" height="850" style="border: 1px solid #ddd; border-radius: 8px;" title="Aplicación interactiva de distribución normal">
+</iframe>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
