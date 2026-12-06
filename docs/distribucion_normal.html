@@ -105,35 +105,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -217,28 +188,9 @@ window.Quarto = {
   </ul></li>
   <li><a href="#simulación-computacional" id="toc-simulación-computacional" class="nav-link" data-scroll-target="#simulación-computacional"><span class="header-section-number">2.9</span> Simulación computacional</a></li>
   <li><a href="#representación-gráfica" id="toc-representación-gráfica" class="nav-link" data-scroll-target="#representación-gráfica"><span class="header-section-number">2.10</span> Representación gráfica</a></li>
-  <li><a href="#experimentación-computacional-distribución-normal" id="toc-experimentación-computacional-distribución-normal" class="nav-link" data-scroll-target="#experimentación-computacional-distribución-normal"><span class="header-section-number">2.11</span> Experimentación computacional: distribución normal</a></li>
-  <li><a href="#experimentación-computacional-distribución-normal-1" id="toc-experimentación-computacional-distribución-normal-1" class="nav-link" data-scroll-target="#experimentación-computacional-distribución-normal-1"><span class="header-section-number">2.12</span> Experimentación computacional: distribución normal</a>
-  <ul class="collapse">
-  <li><a href="#guardar-y-visualizar" id="toc-guardar-y-visualizar" class="nav-link" data-scroll-target="#guardar-y-visualizar"><span class="header-section-number">2.12.1</span> 12.3. Guardar y visualizar</a></li>
-  <li><a href="#actividad-para-el-estudiante" id="toc-actividad-para-el-estudiante" class="nav-link" data-scroll-target="#actividad-para-el-estudiante"><span class="header-section-number">2.12.2</span> 12.4. Actividad para el estudiante</a></li>
-  <li><a href="#ahora-realiza-únicamente-el-paso-12" id="toc-ahora-realiza-únicamente-el-paso-12" class="nav-link" data-scroll-target="#ahora-realiza-únicamente-el-paso-12"><span class="header-section-number">2.12.3</span> Ahora realiza únicamente el PASO 12</a></li>
-  </ul></li>
-  <li><a href="#dibujar-la-curva-normal" id="toc-dibujar-la-curva-normal" class="nav-link" data-scroll-target="#dibujar-la-curva-normal"><span class="header-section-number">3</span> Dibujar la curva normal</a></li>
-  <li><a href="#definir-el-intervalo-de-probabilidad" id="toc-definir-el-intervalo-de-probabilidad" class="nav-link" data-scroll-target="#definir-el-intervalo-de-probabilidad"><span class="header-section-number">4</span> Definir el intervalo de probabilidad</a></li>
-  <li><a href="#construir-el-área-que-se-desea-sombrear" id="toc-construir-el-área-que-se-desea-sombrear" class="nav-link" data-scroll-target="#construir-el-área-que-se-desea-sombrear"><span class="header-section-number">5</span> Construir el área que se desea sombrear</a></li>
-  <li><a href="#sombrear-la-región-bajo-la-curva" id="toc-sombrear-la-región-bajo-la-curva" class="nav-link" data-scroll-target="#sombrear-la-región-bajo-la-curva"><span class="header-section-number">6</span> Sombrear la región bajo la curva</a></li>
-  <li><a href="#volver-a-dibujar-la-curva" id="toc-volver-a-dibujar-la-curva" class="nav-link" data-scroll-target="#volver-a-dibujar-la-curva"><span class="header-section-number">7</span> Volver a dibujar la curva</a></li>
-  <li><a href="#identificar-los-límites-del-intervalo" id="toc-identificar-los-límites-del-intervalo" class="nav-link" data-scroll-target="#identificar-los-límites-del-intervalo"><span class="header-section-number">8</span> Identificar los límites del intervalo</a></li>
-  <li><a href="#calcular-la-probabilidad" id="toc-calcular-la-probabilidad" class="nav-link" data-scroll-target="#calcular-la-probabilidad"><span class="header-section-number">9</span> Calcular la probabilidad</a></li>
-  <li><a href="#mostrar-la-probabilidad-en-la-gráfica" id="toc-mostrar-la-probabilidad-en-la-gráfica" class="nav-link" data-scroll-target="#mostrar-la-probabilidad-en-la-gráfica"><span class="header-section-number">10</span> Mostrar la probabilidad en la gráfica</a>
-  <ul class="collapse">
-  <li><a href="#actividades-de-experimentación" id="toc-actividades-de-experimentación" class="nav-link" data-scroll-target="#actividades-de-experimentación"><span class="header-section-number">10.1</span> Actividades de experimentación</a></li>
-  <li><a href="#recursos-computacionales" id="toc-recursos-computacionales" class="nav-link" data-scroll-target="#recursos-computacionales"><span class="header-section-number">10.2</span> Recursos computacionales</a></li>
-  <li><a href="#recursos-computacionales-1" id="toc-recursos-computacionales-1" class="nav-link" data-scroll-target="#recursos-computacionales-1"><span class="header-section-number">10.3</span> Recursos computacionales</a></li>
-  <li><a href="#quarto" id="toc-quarto" class="nav-link" data-scroll-target="#quarto"><span class="header-section-number">10.4</span> Quarto</a></li>
-  <li><a href="#running-code" id="toc-running-code" class="nav-link" data-scroll-target="#running-code"><span class="header-section-number">10.5</span> Running Code</a></li>
-  </ul></li>
+  <li><a href="#exploración-interactiva-de-la-distribución-normal" id="toc-exploración-interactiva-de-la-distribución-normal" class="nav-link" data-scroll-target="#exploración-interactiva-de-la-distribución-normal"><span class="header-section-number">2.11</span> Exploración interactiva de la distribución normal</a></li>
+  <li><a href="#actividades-de-experimentación" id="toc-actividades-de-experimentación" class="nav-link" data-scroll-target="#actividades-de-experimentación"><span class="header-section-number">2.12</span> Actividades de experimentación</a></li>
+  <li><a href="#recursos-computacionales" id="toc-recursos-computacionales" class="nav-link" data-scroll-target="#recursos-computacionales"><span class="header-section-number">2.13</span> Recursos computacionales</a></li>
   </ul>
 </nav>
     </div>
@@ -270,26 +222,22 @@ window.Quarto = {
 </section>
 <section id="fundamentos-matemáticos" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="fundamentos-matemáticos"><span class="header-section-number">2.2</span> Fundamentos matemáticos</h2>
-<p>Sea <span class="math inline">\(X\)</span> una variable aleatoria con distribución normal:</p>
-<p><span class="math display">\[
-X \sim N(\mu,\sigma^2)
-\]</span></p>
+<p>Sea (X) una variable aleatoria con distribución normal:</p>
+<p>[ X N(,^2) ]</p>
 <p>La variable normal estándar se obtiene mediante:</p>
-<p><span class="math display">\[
-Z=\frac{X-\mu}{\sigma}
-\]</span></p>
-<p>donde <span class="math inline">\(\mu\)</span> representa la media poblacional y <span class="math inline">\(\sigma\)</span> la desviación estándar.</p>
+<p>[ Z= ]</p>
+<p>donde () representa la media poblacional y () la desviación estándar.</p>
 <p>En R, la función <code>pnorm()</code> permite calcular probabilidades acumuladas.</p>
 </section>
 <section id="problema-1.-distribución-normal-estándar" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="problema-1.-distribución-normal-estándar"><span class="header-section-number">2.3</span> Problema 1. Distribución normal estándar</h2>
-<p>Sea <span class="math inline">\(Z\sim N(0,1)\)</span>.</p>
+<p>Sea (ZN(0,1)).</p>
 <p>Calcule las siguientes probabilidades:</p>
 <ol type="a">
-<li><p><span class="math inline">\(P(Z\leq 1.5)\)</span></p></li>
-<li><p><span class="math inline">\(P(Z\leq 1)\)</span></p></li>
-<li><p><span class="math inline">\(P(1\leq Z\leq 1.5)\)</span></p></li>
-<li><p><span class="math inline">\(P(0\leq Z\leq 2.5)\)</span></p></li>
+<li><p>(P(Z))</p></li>
+<li><p>(P(Z))</p></li>
+<li><p>(P(1Z))</p></li>
+<li><p>(P(0Z))</p></li>
 </ol>
 <section id="implementación-en-r" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="implementación-en-r"><span class="header-section-number">2.3.1</span> Implementación en R</h3>
@@ -299,16 +247,22 @@ Z=\frac{X-\mu}{\sigma}
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.9331928</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad acumulada hasta 1</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.8413447</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad entre 1 y 1.5</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="fl">1.5</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.09184805</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Probabilidad entre 0 y 2.5</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="fl">2.5</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -321,10 +275,10 @@ Z=\frac{X-\mu}{\sigma}
 <h2 data-number="2.4" class="anchored" data-anchor-id="problema-2.-cálculo-de-probabilidades"><span class="header-section-number">2.4</span> Problema 2. Cálculo de probabilidades</h2>
 <p>Calcule:</p>
 <ol type="a">
-<li><p><span class="math inline">\(P(0\leq Z\leq 0.83)\)</span></p></li>
-<li><p><span class="math inline">\(P(-1.57\leq Z\leq 0)\)</span></p></li>
-<li><p><span class="math inline">\(P(Z&gt;0.44)\)</span></p></li>
-<li><p><span class="math inline">\(P(Z&gt;-0.23)\)</span></p></li>
+<li><p>(P(0Z))</p></li>
+<li><p>(P(-1.57Z))</p></li>
+<li><p>(P(Z&gt;0.44))</p></li>
+<li><p>(P(Z&gt;-0.23))</p></li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado a</span></span>
@@ -332,16 +286,22 @@ Z=\frac{X-\mu}{\sigma}
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.2967306</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado b</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">0</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fl">1.57</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.4417924</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado c</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="fl">0.44</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.3299686</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado d</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fl">0.23</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -368,12 +328,16 @@ Z=\frac{X-\mu}{\sigma}
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.25</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado b</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">25</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion) <span class="sc">-</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(<span class="dv">20</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.3943502</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apartado c</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">18</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -402,12 +366,16 @@ Z=\frac{X-\mu}{\sigma}
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.84</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># b) Probabilidad entre 12.2 y 14.3</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="fl">14.3</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion) <span class="sc">-</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(<span class="fl">12.2</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.2995458</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># c) Probabilidad de valores menores que 10</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">10</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -438,11 +406,15 @@ Z=\frac{X-\mu}{\sigma}
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.3413447</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># b) Más de 24</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">24</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.1586553</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># c) Menos de 19</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">19</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -472,12 +444,16 @@ Z=\frac{X-\mu}{\sigma}
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.4331928</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># b) Entre 395 y 400</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">400</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion) <span class="sc">-</span></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(<span class="dv">395</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.1914625</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># c) Menor que 395</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">395</span>, <span class="at">mean =</span> media, <span class="at">sd =</span> desviacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -489,9 +465,7 @@ Z=\frac{X-\mu}{\sigma}
 <section id="simulación-computacional" class="level2" data-number="2.9">
 <h2 data-number="2.9" class="anchored" data-anchor-id="simulación-computacional"><span class="header-section-number">2.9</span> Simulación computacional</h2>
 <p>Vamos a estimar mediante simulación la probabilidad:</p>
-<p><span class="math display">\[
-P(1\leq Z\leq 1.5)
-\]</span></p>
+<p>[ P(1Z) ]</p>
 <p>Primero calculamos su valor teórico y después generamos observaciones aleatorias de una distribución normal estándar.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
@@ -558,236 +532,34 @@ P(1\leq Z\leq 1.5)
 <span id="cb43-37"><a href="#cb43-37" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">round</span>(probabilidad, <span class="dv">4</span>)),</span>
 <span id="cb43-38"><a href="#cb43-38" aria-hidden="true" tabindex="-1"></a>       <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-normal-sombreada" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-normal-sombreada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="distribucion_normal_files/figure-html/fig-normal-sombreada-1.png" class="img-fluid figure-img" width="768">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-normal-sombreada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.1: Probabilidad bajo la curva normal estándar
-</figcaption>
+<div>
+<figure class="figure">
+<p><img src="distribucion_normal_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="experimentación-computacional-distribución-normal" class="level2" data-number="2.11">
-<h2 data-number="2.11" class="anchored" data-anchor-id="experimentación-computacional-distribución-normal"><span class="header-section-number">2.11</span> Experimentación computacional: distribución normal</h2>
-<p>#En esta actividad se estudia cómo cambia la probabilidad de un intervalo al modificar los parámetros de una distribución normal.</p>
-<p>Sea:</p>
-</section>
-<section id="experimentación-computacional-distribución-normal-1" class="level2" data-number="2.12">
-<h2 data-number="2.12" class="anchored" data-anchor-id="experimentación-computacional-distribución-normal-1"><span class="header-section-number">2.12</span> Experimentación computacional: distribución normal</h2>
-<pre><code>
-## Experimentación computacional: distribución normal
-
-En esta actividad se estudia cómo cambia la probabilidad de un intervalo al modificar los parámetros de una distribución normal.
-
-Sea:
-
-$$
-X \sim N(\mu,\sigma^2)
-$$
-
-La probabilidad de que $X$ tome valores entre $a$ y $b$ se calcula mediante:
-
-$$
-P(a\leq X\leq b)=
-\Phi\left(\frac{b-\mu}{\sigma}\right)-
-\Phi\left(\frac{a-\mu}{\sigma}\right)
-$$
-
-
-::: {.cell}
-
-```{.r .cell-code}
-# label: fig-normal-interactiva
-# warning: false
-# message: false</code></pre>
-<p>:::</p>
-<pre><code>
-# Parámetros de la distribución
-media &lt;- 20
-desviacion &lt;- 4
-
-# Límites del intervalo
-a &lt;- 20
-b &lt;- 25
-
-# Valores de la distribución
-x &lt;- seq(media - 4*desviacion,
-         media + 4*desviacion,
-         length.out = 1000)
-
-y &lt;- dnorm(x, mean = media, sd = desviacion)
-
-# Valores del intervalo
-x_area &lt;- seq(a, b, length.out = 200)
-
-y_area &lt;- dnorm(x_area,
-                mean = media,
-                sd = desviacion)
-
-# Calcular la probabilidad
-probabilidad &lt;- pnorm(b, media, desviacion) -
-                pnorm(a, media, desviacion)
-
-# Construir gráfica interactiva
-fig &lt;- plot_ly()
-
-fig &lt;- fig |&gt;
-  add_lines(
-    x = x,
-    y = y,
-    name = "Distribución normal"
-  )
-
-fig &lt;- fig |&gt;
-  add_trace(
-    x = c(a, x_area, b),
-    y = c(0, y_area, 0),
-    type = "scatter",
-    mode = "lines",
-    fill = "toself",
-    name = "Área de probabilidad"
-  )
-
-fig &lt;- fig |&gt;
-  layout(
-    title = paste(
-      "Probabilidad del intervalo =",
-      round(probabilidad, 4)
-    ),
-    xaxis = list(title = "Valores de X"),
-    yaxis = list(title = "Densidad")
-  )
-
-fig</code></pre>
-<section id="guardar-y-visualizar" class="level3" data-number="2.12.1">
-<h3 data-number="2.12.1" class="anchored" data-anchor-id="guardar-y-visualizar"><span class="header-section-number">2.12.1</span> 12.3. Guardar y visualizar</h3>
-<ol type="1">
-<li>Guarda con <strong>Ctrl + S</strong>.</li>
-<li>Haz clic en <strong>Render</strong>.</li>
-<li>Comprueba que aparece la gráfica interactiva.</li>
-<li>Pasa el cursor sobre la curva para observar los valores.</li>
-</ol>
-</section>
-<section id="actividad-para-el-estudiante" class="level3" data-number="2.12.2">
-<h3 data-number="2.12.2" class="anchored" data-anchor-id="actividad-para-el-estudiante"><span class="header-section-number">2.12.2</span> 12.4. Actividad para el estudiante</h3>
-<p>Agrega debajo de la gráfica:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">### Actividades</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Modifique la media de 20 a 25 y compare las probabilidades.</span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Cambie la desviación estándar de 4 a 6.</span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Modifique los límites del intervalo.</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Analice cómo cambia el área bajo la curva.</span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Explique la relación entre los parámetros y la probabilidad calculada.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Una aclaración importante:</strong> esta versión permite explorar la gráfica con el cursor, pero para cambiar los parámetros el estudiante debe modificar el código y volver a ejecutarlo. Todavía no tiene controles interactivos para modificar la media y la desviación estándar directamente desde la página.</p>
-<p>En el siguiente paso podemos incorporar controles mediante Shiny, aunque eso requerirá alojar la aplicación en un servicio que ejecute R. GitHub Pages, por sí solo, no puede ejecutar aplicaciones Shiny tradicionales.</p>
-<hr>
-</section>
-<section id="ahora-realiza-únicamente-el-paso-12" class="level3" data-number="2.12.3">
-<h3 data-number="2.12.3" class="anchored" data-anchor-id="ahora-realiza-únicamente-el-paso-12"><span class="header-section-number">2.12.3</span> Ahora realiza únicamente el PASO 12</h3>
-<p>Instala <code>plotly</code>, incorpora el código y ejecuta <strong>Render</strong>.</p>
-<p>Cuando veas la gráfica interactiva correctamente, escribe <strong>OK</strong>.</p>
-<p>Después avanzaremos hacia una de las partes más interesantes del laboratorio: <strong>permitir que el estudiante modifique los parámetros desde la página web sin necesidad de utilizar RStudio</strong>. # Valores para representar la distribución normal x &lt;- seq(-4, 4, length.out = 1000) y &lt;- dnorm(x)</p>
-</section>
-</section>
-<section id="dibujar-la-curva-normal" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Dibujar la curva normal</h1>
-<p>plot( x, y, type = “l”, lwd = 2, col = “darkblue”, main = “Distribución normal estándar”, xlab = “Valores de Z”, ylab = “Densidad” )</p>
-</section>
-<section id="definir-el-intervalo-de-probabilidad" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Definir el intervalo de probabilidad</h1>
-<p>limite_inferior &lt;- 1 limite_superior &lt;- 1.5</p>
-</section>
-<section id="construir-el-área-que-se-desea-sombrear" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Construir el área que se desea sombrear</h1>
-<p>x_area &lt;- seq(limite_inferior, limite_superior, length.out = 200)</p>
-<p>y_area &lt;- dnorm(x_area)</p>
-</section>
-<section id="sombrear-la-región-bajo-la-curva" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Sombrear la región bajo la curva</h1>
-<p>polygon( c(limite_inferior, x_area, limite_superior), c(0, y_area, 0), col = “lightblue”, border = NA )</p>
-</section>
-<section id="volver-a-dibujar-la-curva" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Volver a dibujar la curva</h1>
-<p>lines(x, y, col = “darkblue”, lwd = 2)</p>
-</section>
-<section id="identificar-los-límites-del-intervalo" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> Identificar los límites del intervalo</h1>
-<p>abline(v = c(limite_inferior, limite_superior), col = “red”, lty = 2)</p>
-</section>
-<section id="calcular-la-probabilidad" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Calcular la probabilidad</h1>
-<p>probabilidad &lt;- pnorm(limite_superior) - pnorm(limite_inferior)</p>
-</section>
-<section id="mostrar-la-probabilidad-en-la-gráfica" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Mostrar la probabilidad en la gráfica</h1>
-<p>legend( “topright”, legend = paste0( “P(1 &lt;= Z &lt;= 1.5) =”, round(probabilidad, 4) ), bty = “n” )</p>
-<pre><code># Construir valores para la curva normal
-x &lt;- seq(-4, 4, length.out = 1000)
-
-# Calcular la densidad
-y &lt;- dnorm(x)
-
-# Dibujar la distribución
-plot(
-  x, y,
-  type = "l",
-  lwd = 2,
-  main = "Distribución normal estándar",
-  xlab = "Valores de Z",
-  ylab = "Densidad"
-)
-
-# Señalar el intervalo estudiado
-abline(v = c(1, 1.5), col = "red", lty = 2)</code></pre>
-<section id="actividades-de-experimentación" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="actividades-de-experimentación"><span class="header-section-number">10.1</span> Actividades de experimentación</h2>
-<ol type="1">
-<li><p>Modifique el tamaño de la muestra a 100, 1000 y 100000 observaciones.</p></li>
-<li><p>Compare las probabilidades simuladas con la probabilidad teórica.</p></li>
-<li><p>Repita cada experimento varias veces.</p></li>
-<li><p>Analice cómo cambia la variabilidad de las estimaciones al aumentar el tamaño de la muestra.</p></li>
-<li><p>Explique por qué las probabilidades simuladas no coinciden necesariamente con el valor teórico.</p></li>
-</ol>
-</section>
-<section id="recursos-computacionales" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="recursos-computacionales"><span class="header-section-number">10.2</span> Recursos computacionales</h2>
-</section>
-<section id="recursos-computacionales-1" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="recursos-computacionales-1"><span class="header-section-number">10.3</span> Recursos computacionales</h2>
-<p>Para desarrollar esta práctica, descargue el código R y ejecútelo en RStudio.</p>
-<p><a href="https://github.com/EdwCuCu/Estad-stica-y-Probabilidad-con-R/blob/main/practica_distribucion_normal.R"><strong>Ver y descargar el código R en GitHub</strong></a></p>
-<p>El archivo contiene los problemas de distribución normal, sus procedimientos computacionales y actividades de simulación. —</p>
-</section>
-<section id="quarto" class="level2" data-number="10.4">
-<h2 data-number="10.4" class="anchored" data-anchor-id="quarto"><span class="header-section-number">10.4</span> Quarto</h2>
-<p>Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <a href="https://quarto.org" class="uri">https://quarto.org</a>.</p>
-</section>
-<section id="running-code" class="level2" data-number="10.5">
-<h2 data-number="10.5" class="anchored" data-anchor-id="running-code"><span class="header-section-number">10.5</span> Running Code</h2>
-<p>When you click the <strong>Render</strong> button a document will be generated that includes both content and the output of embedded code. You can embed code like this:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2</code></pre>
-</div>
-</div>
-<p>You can add options to executable code like this</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 4</code></pre>
-</div>
-</div>
-<p>En esta actividad puede modificar la media, la desviación estándar y los límites del intervalo para analizar cómo cambia la probabilidad.</p>
+<section id="exploración-interactiva-de-la-distribución-normal" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="exploración-interactiva-de-la-distribución-normal"><span class="header-section-number">2.11</span> Exploración interactiva de la distribución normal</h2>
+<p>Modifique la media, la desviación estándar y los límites del intervalo para observar los cambios en la curva y en la probabilidad acumulada.</p>
 <iframe src="normal_interactiva.html" width="100%" height="850" style="border: 1px solid #ddd; border-radius: 8px;" title="Aplicación interactiva de distribución normal">
 </iframe>
-<p>The <code>echo: false</code> option disables the printing of code (only output is displayed).</p>
-
-
 </section>
+<section id="actividades-de-experimentación" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="actividades-de-experimentación"><span class="header-section-number">2.12</span> Actividades de experimentación</h2>
+<ol type="1">
+<li>Modifique el tamaño de la muestra a 100, 1000 y 100000 observaciones.</li>
+<li>Compare las probabilidades simuladas con la probabilidad teórica.</li>
+<li>Repita cada experimento y examine la variabilidad de las estimaciones.</li>
+<li>Explique cómo cambia la precisión de la estimación al aumentar el tamaño de la muestra.</li>
+</ol>
+</section>
+<section id="recursos-computacionales" class="level2" data-number="2.13">
+<h2 data-number="2.13" class="anchored" data-anchor-id="recursos-computacionales"><span class="header-section-number">2.13</span> Recursos computacionales</h2>
+<p>Para reproducir los cálculos puede consultar el <a href="https://github.com/EdwCuCu/Estad-stica-y-Probabilidad-con-R/blob/main/practica_distribucion_normal.R">código R de la práctica</a>.</p>
+
+
 </section>
 
 </main> <!-- /main -->
