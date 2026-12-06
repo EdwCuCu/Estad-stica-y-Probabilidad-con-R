@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Laboratorio 3. Pruebas de hipótesis con R – Laboratorio de Estadística Computacional</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./graficas_descriptivas.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./pruebas_hipotesis.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Laboratorio 3. Pruebas de hipótesis con R</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Laboratorio de Estadística Computacional</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Presentación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./distribucion_normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Práctica computacional 1. Distribución normal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./graficas_descriptivas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Laboratorio 2. Gráficas de estadística descriptiva con R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pruebas_hipotesis.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Laboratorio 3. Pruebas de hipótesis con R</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#propósito-y-preparación" id="toc-propósito-y-preparación" class="nav-link active" data-scroll-target="#propósito-y-preparación"><span class="header-section-number">5</span> Propósito y preparación</a></li>
+  <li><a href="#fundamentos-de-los-contrastes" id="toc-fundamentos-de-los-contrastes" class="nav-link" data-scroll-target="#fundamentos-de-los-contrastes"><span class="header-section-number">6</span> Fundamentos de los contrastes</a></li>
+  <li><a href="#pruebas-z" id="toc-pruebas-z" class="nav-link" data-scroll-target="#pruebas-z"><span class="header-section-number">7</span> Pruebas Z</a>
+  <ul class="collapse">
+  <li><a href="#z-para-una-media-con-desviación-poblacional-conocida" id="toc-z-para-una-media-con-desviación-poblacional-conocida" class="nav-link" data-scroll-target="#z-para-una-media-con-desviación-poblacional-conocida"><span class="header-section-number">7.1</span> Z para una media con desviación poblacional conocida</a></li>
+  <li><a href="#z-para-una-proporción" id="toc-z-para-una-proporción" class="nav-link" data-scroll-target="#z-para-una-proporción"><span class="header-section-number">7.2</span> Z para una proporción</a></li>
+  </ul></li>
+  <li><a href="#pruebas-t-de-student-y-welch" id="toc-pruebas-t-de-student-y-welch" class="nav-link" data-scroll-target="#pruebas-t-de-student-y-welch"><span class="header-section-number">8</span> Pruebas t de Student y Welch</a>
+  <ul class="collapse">
+  <li><a href="#comparación-de-dos-grupos-independientes" id="toc-comparación-de-dos-grupos-independientes" class="nav-link" data-scroll-target="#comparación-de-dos-grupos-independientes"><span class="header-section-number">8.1</span> Comparación de dos grupos independientes</a></li>
+  <li><a href="#una-muestra-y-datos-pareados-ejemplos-didácticos" id="toc-una-muestra-y-datos-pareados-ejemplos-didácticos" class="nav-link" data-scroll-target="#una-muestra-y-datos-pareados-ejemplos-didácticos"><span class="header-section-number">8.2</span> Una muestra y datos pareados: ejemplos didácticos</a></li>
+  </ul></li>
+  <li><a href="#chi-cuadrado-y-prueba-exacta-de-fisher" id="toc-chi-cuadrado-y-prueba-exacta-de-fisher" class="nav-link" data-scroll-target="#chi-cuadrado-y-prueba-exacta-de-fisher"><span class="header-section-number">9</span> Chi-cuadrado y prueba exacta de Fisher</a>
+  <ul class="collapse">
+  <li><a href="#bondad-de-ajuste-ejemplo-didáctico" id="toc-bondad-de-ajuste-ejemplo-didáctico" class="nav-link" data-scroll-target="#bondad-de-ajuste-ejemplo-didáctico"><span class="header-section-number">9.1</span> Bondad de ajuste: ejemplo didáctico</a></li>
+  </ul></li>
+  <li><a href="#anova-de-un-factor-y-alternativas" id="toc-anova-de-un-factor-y-alternativas" class="nav-link" data-scroll-target="#anova-de-un-factor-y-alternativas"><span class="header-section-number">10</span> ANOVA de un factor y alternativas</a>
+  <ul class="collapse">
+  <li><a href="#comparaciones-múltiples-y-kruskal-wallis" id="toc-comparaciones-múltiples-y-kruskal-wallis" class="nav-link" data-scroll-target="#comparaciones-múltiples-y-kruskal-wallis"><span class="header-section-number">10.1</span> Comparaciones múltiples y Kruskal-Wallis</a></li>
+  </ul></li>
+  <li><a href="#correlación-de-pearson-y-spearman" id="toc-correlación-de-pearson-y-spearman" class="nav-link" data-scroll-target="#correlación-de-pearson-y-spearman"><span class="header-section-number">11</span> Correlación de Pearson y Spearman</a></li>
+  <li><a href="#simulación-error-de-tipo-i-y-potencia" id="toc-simulación-error-de-tipo-i-y-potencia" class="nav-link" data-scroll-target="#simulación-error-de-tipo-i-y-potencia"><span class="header-section-number">12</span> Simulación: error de tipo I y potencia</a></li>
+  <li><a href="#explorador-interactivo" id="toc-explorador-interactivo" class="nav-link" data-scroll-target="#explorador-interactivo"><span class="header-section-number">13</span> Explorador interactivo</a></li>
+  <li><a href="#actividad-integradora" id="toc-actividad-integradora" class="nav-link" data-scroll-target="#actividad-integradora"><span class="header-section-number">14</span> Actividad integradora</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Laboratorio 3. Pruebas de hipótesis con R</span></h1>
+<p class="subtitle lead">Contrastes paramétricos, alternativas no paramétricas y simulación</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="propósito-y-preparación" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Propósito y preparación</h1>
+<p>Este laboratorio desarrolla contrastes de hipótesis a partir de cuatro bases de datos utilizadas en clase. Se distinguen las decisiones estadísticas, sus supuestos y la interpretación de los resultados. Los ejemplos Z son nuevos y didácticos; las secciones t, chi-cuadrado, ANOVA y correlación adaptan los programas originales suministrados por el docente.</p>
+<p>Al terminar, el estudiante podrá formular hipótesis, identificar la prueba apropiada, comprobar condiciones de aplicación, interpretar valores <span class="math inline">\(p\)</span> e intervalos de confianza y reconocer la diferencia entre significancia estadística e importancia práctica.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Base =</span> <span class="fu">c</span>(<span class="st">"t de Student"</span>, <span class="st">"Chi-cuadrado"</span>, <span class="st">"ANOVA"</span>, <span class="st">"Correlación"</span>),</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">Registros_completos =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(base_t), <span class="fu">nrow</span>(base_chi), <span class="fu">nrow</span>(base_aov), <span class="fu">nrow</span>(base_cor)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          Base Registros_completos
+1 t de Student                 544
+2 Chi-cuadrado                 544
+3        ANOVA                  90
+4  Correlación                 153</code></pre>
+</div>
+</div>
+</section>
+<section id="fundamentos-de-los-contrastes" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Fundamentos de los contrastes</h1>
+<p>Una prueba contrasta una hipótesis nula <span class="math inline">\(H_0\)</span> frente a una alternativa <span class="math inline">\(H_1\)</span> a partir de un estadístico cuya distribución bajo <span class="math inline">\(H_0\)</span> es conocida o aproximada. El valor <span class="math inline">\(p\)</span> es la probabilidad, <strong>suponiendo <span class="math inline">\(H_0\)</span> y el modelo de prueba</strong>, de observar un estadístico al menos tan extremo como el obtenido. No es la probabilidad de que <span class="math inline">\(H_0\)</span> sea verdadera.</p>
+<p>Para un nivel de significancia <span class="math inline">\(\alpha\)</span>, se rechaza <span class="math inline">\(H_0\)</span> cuando <span class="math inline">\(p&lt;\alpha\)</span>. Cuando <span class="math inline">\(p\geq\alpha\)</span>, <strong>no se rechaza</strong> <span class="math inline">\(H_0\)</span>; esto no equivale a demostrar que sea verdadera. El error de tipo I consiste en rechazar una hipótesis nula verdadera; el de tipo II, en no rechazar una hipótesis nula falsa. La potencia es <span class="math inline">\(1-\beta\)</span>.</p>
+<p><strong>Actividad.</strong> Explique por qué dos muestras con tamaños distintos pueden conducir a valores <span class="math inline">\(p\)</span> diferentes incluso cuando sus diferencias de medias son parecidas.</p>
+</section>
+<section id="pruebas-z" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Pruebas Z</h1>
+<section id="z-para-una-media-con-desviación-poblacional-conocida" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="z-para-una-media-con-desviación-poblacional-conocida"><span class="header-section-number">7.1</span> Z para una media con desviación poblacional conocida</h2>
+<p>Si las observaciones son independientes y la media muestral tiene distribución normal exacta o suficientemente aproximada, con <span class="math inline">\(\sigma\)</span> poblacional conocida, se utiliza</p>
+<p><span class="math display">\[Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}. \]</span></p>
+<p><strong>Ejemplo didáctico.</strong> Se contrasta <span class="math inline">\(H_0:\mu=100\)</span> frente a <span class="math inline">\(H_1:\mu\ne100\)</span>, con <span class="math inline">\(\bar x=104\)</span>, <span class="math inline">\(\sigma=12\)</span> y <span class="math inline">\(n=36\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mu0 <span class="ot">&lt;-</span> <span class="dv">100</span>; xbar <span class="ot">&lt;-</span> <span class="dv">104</span>; sigma <span class="ot">&lt;-</span> <span class="dv">12</span>; n <span class="ot">&lt;-</span> <span class="dv">36</span>; alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>z_media <span class="ot">&lt;-</span> (xbar<span class="sc">-</span>mu0)<span class="sc">/</span>(sigma<span class="sc">/</span><span class="fu">sqrt</span>(n))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>p_media <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">*</span><span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(z_media))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>ic_media <span class="ot">&lt;-</span> xbar <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)<span class="sc">*</span><span class="fu">qnorm</span>(<span class="dv">1</span><span class="sc">-</span>alpha<span class="sc">/</span><span class="dv">2</span>)<span class="sc">*</span>sigma<span class="sc">/</span><span class="fu">sqrt</span>(n)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Z =</span> z_media, <span class="at">valor_p =</span> p_media, <span class="at">IC_inferior =</span> ic_media[<span class="dv">1</span>], <span class="at">IC_superior =</span> ic_media[<span class="dv">2</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Z    valor_p IC_inferior IC_superior
+1 2 0.04550026    100.0801    107.9199</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>curva <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">z=</span><span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>,<span class="dv">4</span>,<span class="at">length.out=</span><span class="dv">600</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>curva<span class="sc">$</span>densidad <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(curva<span class="sc">$</span>z)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(curva,<span class="fu">aes</span>(z,densidad)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="at">linewidth=</span><span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_area</span>(<span class="at">data=</span><span class="fu">subset</span>(curva,<span class="fu">abs</span>(z)<span class="sc">&gt;=</span><span class="fu">abs</span>(z_media)), <span class="at">fill=</span><span class="st">"steelblue"</span>,<span class="at">alpha=</span>.<span class="dv">35</span>) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept=</span><span class="fu">c</span>(<span class="sc">-</span><span class="fu">abs</span>(z_media),<span class="fu">abs</span>(z_media)),<span class="at">linetype=</span><span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Valor p bilateral bajo H0"</span>,<span class="at">x=</span><span class="st">"Estadístico Z"</span>,<span class="at">y=</span><span class="st">"Densidad"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pruebas_hipotesis_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="z-para-una-proporción" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="z-para-una-proporción"><span class="header-section-number">7.2</span> Z para una proporción</h2>
+<p>Bajo <span class="math inline">\(H_0:p=p_0\)</span>, el estadístico aproximado es</p>
+<p><span class="math display">\[Z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}.\]</span></p>
+<p>La aproximación normal exige que <span class="math inline">\(np_0\)</span> y <span class="math inline">\(n(1-p_0)\)</span> sean suficientemente grandes. Para muestras pequeñas puede preferirse una prueba binomial exacta.</p>
+<p><strong>Ejemplo didáctico.</strong> En 200 observaciones se registran 118 éxitos. Contraste <span class="math inline">\(H_0:p=0.50\)</span> frente a <span class="math inline">\(H_1:p&gt;0.50\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">118</span>; n <span class="ot">&lt;-</span> <span class="dv">200</span>; p0 <span class="ot">&lt;-</span> <span class="fl">0.50</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>phat <span class="ot">&lt;-</span> x<span class="sc">/</span>n</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>z_prop <span class="ot">&lt;-</span> (phat<span class="sc">-</span>p0)<span class="sc">/</span><span class="fu">sqrt</span>(p0<span class="sc">*</span>(<span class="dv">1</span><span class="sc">-</span>p0)<span class="sc">/</span>n)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>p_prop <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(z_prop,<span class="at">lower.tail=</span><span class="cn">FALSE</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">proporcion=</span>phat,<span class="at">Z=</span>z_prop,<span class="at">valor_p=</span>p_prop)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  proporcion        Z     valor_p
+1       0.59 2.545584 0.005454749</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(x,n,<span class="at">p=</span>p0,<span class="at">alternative=</span><span class="st">"greater"</span>,<span class="at">correct=</span><span class="cn">FALSE</span>) <span class="co"># Aproximación score</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    1-sample proportions test without continuity correction
+
+data:  x out of n, null probability p0
+X-squared = 6.48, df = 1, p-value = 0.005455
+alternative hypothesis: true p is greater than 0.5
+95 percent confidence interval:
+ 0.5319646 1.0000000
+sample estimates:
+   p 
+0.59 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">binom.test</span>(x,n,<span class="at">p=</span>p0,<span class="at">alternative=</span><span class="st">"greater"</span>) <span class="co"># Contraste exacto</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Exact binomial test
+
+data:  x and n
+number of successes = 118, number of trials = 200, p-value = 0.006565
+alternative hypothesis: true probability of success is greater than 0.5
+95 percent confidence interval:
+ 0.5295732 1.0000000
+sample estimates:
+probability of success 
+                  0.59 </code></pre>
+</div>
+</div>
+<p><strong>Actividad.</strong> Repita los dos contrastes con <span class="math inline">\(\alpha=0.01\)</span>. Compare las decisiones y justifique si los datos respaldan una conclusión distinta.</p>
+</section>
+</section>
+<section id="pruebas-t-de-student-y-welch" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Pruebas t de Student y Welch</h1>
+<p>La base contiene <code>hemoglobina</code> y <code>sexo</code>. Los códigos originales comparan las medias entre dos grupos, comprueban la igualdad de varianzas con <code>var.test()</code> y presentan una alternativa de rangos con <code>wilcox.test()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(hemoglobina<span class="sc">~</span>sexo,base_t,<span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">n=</span><span class="fu">length</span>(x),<span class="at">media=</span><span class="fu">mean</span>(x),<span class="at">sd=</span><span class="fu">sd</span>(x)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  sexo hemoglobina.n hemoglobina.media hemoglobina.sd
+1    0    283.000000         11.460204       2.050632
+2    1    261.000000         14.544424       2.112415</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(base_t,<span class="fu">aes</span>(<span class="at">x=</span>sexo,<span class="at">y=</span>hemoglobina,<span class="at">fill=</span>sexo)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha=</span>.<span class="dv">6</span>) <span class="sc">+</span> <span class="fu">geom_jitter</span>(<span class="at">width=</span>.<span class="dv">1</span>,<span class="at">alpha=</span>.<span class="dv">35</span>) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Hemoglobina por grupo"</span>,<span class="at">x=</span><span class="st">"Grupo (sexo codificado)"</span>,<span class="at">y=</span><span class="st">"Hemoglobina"</span>) <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">guides</span>(<span class="at">fill=</span><span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pruebas_hipotesis_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="comparación-de-dos-grupos-independientes" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="comparación-de-dos-grupos-independientes"><span class="header-section-number">8.1</span> Comparación de dos grupos independientes</h2>
+<p>Para <span class="math inline">\(H_0:\mu_1=\mu_2\)</span> frente a <span class="math inline">\(H_1:\mu_1\ne\mu_2\)</span>, la prueba de Welch no requiere igualdad de varianzas. La t clásica con varianza agrupada sí la presupone. Ambas requieren independencia entre observaciones y condiciones razonables sobre las distribuciones o el tamaño muestral. La prueba F de varianzas es sensible a desviaciones de normalidad; no conviene elegir mecánicamente la prueba t basándose solo en su valor <span class="math inline">\(p\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">nlevels</span>(base_t<span class="sc">$</span>sexo) <span class="sc">==</span> <span class="dv">2</span>) {</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  t_welch <span class="ot">&lt;-</span> <span class="fu">t.test</span>(hemoglobina<span class="sc">~</span>sexo,<span class="at">data=</span>base_t,<span class="at">var.equal=</span><span class="cn">FALSE</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  t_clasica <span class="ot">&lt;-</span> <span class="fu">t.test</span>(hemoglobina<span class="sc">~</span>sexo,<span class="at">data=</span>base_t,<span class="at">var.equal=</span><span class="cn">TRUE</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(t_welch)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(t_clasica)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">var.test</span>(hemoglobina<span class="sc">~</span>sexo,<span class="at">data=</span>base_t))</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">wilcox.test</span>(hemoglobina<span class="sc">~</span>sexo,<span class="at">data=</span>base_t,<span class="at">exact=</span><span class="cn">FALSE</span>))</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  hemoglobina by sexo
+t = -17.253, df = 535.44, p-value &lt; 2.2e-16
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -3.435381 -2.733059
+sample estimates:
+mean in group 0 mean in group 1 
+       11.46020        14.54442 
+
+
+    Two Sample t-test
+
+data:  hemoglobina by sexo
+t = -17.274, df = 542, p-value &lt; 2.2e-16
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -3.434949 -2.733490
+sample estimates:
+mean in group 0 mean in group 1 
+       11.46020        14.54442 
+
+
+    F test to compare two variances
+
+data:  hemoglobina by sexo
+F = 0.94236, num df = 282, denom df = 260, p-value = 0.6244
+alternative hypothesis: true ratio of variances is not equal to 1
+95 percent confidence interval:
+ 0.7417281 1.1958588
+sample estimates:
+ratio of variances 
+         0.9423603 
+
+
+    Wilcoxon rank sum test with continuity correction
+
+data:  hemoglobina by sexo
+W = 10980, p-value &lt; 2.2e-16
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+<p>La prueba de rangos de Wilcoxon-Mann-Whitney no es, en general, una prueba de igualdad de medias. Su interpretación como diferencia de localización requiere supuestos adicionales sobre la forma de las distribuciones.</p>
+</section>
+<section id="una-muestra-y-datos-pareados-ejemplos-didácticos" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="una-muestra-y-datos-pareados-ejemplos-didácticos"><span class="header-section-number">8.2</span> Una muestra y datos pareados: ejemplos didácticos</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>muestra <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">25</span>,<span class="at">mean=</span><span class="dv">52</span>,<span class="at">sd=</span><span class="dv">8</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(muestra,<span class="at">mu=</span><span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One Sample t-test
+
+data:  muestra
+t = -0.41387, df = 24, p-value = 0.6826
+alternative hypothesis: true mean is not equal to 50
+95 percent confidence interval:
+ 46.18575 52.54002
+sample estimates:
+mean of x 
+ 49.36289 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>antes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">60</span>,<span class="dv">62</span>,<span class="dv">58</span>,<span class="dv">70</span>,<span class="dv">66</span>,<span class="dv">64</span>,<span class="dv">61</span>,<span class="dv">69</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>despues <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">63</span>,<span class="dv">65</span>,<span class="dv">60</span>,<span class="dv">72</span>,<span class="dv">69</span>,<span class="dv">66</span>,<span class="dv">64</span>,<span class="dv">71</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(despues,antes,<span class="at">paired=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Paired t-test
+
+data:  despues and antes
+t = 13.229, df = 7, p-value = 3.297e-06
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 2.053128 2.946872
+sample estimates:
+mean difference 
+            2.5 </code></pre>
+</div>
+</div>
+<p><strong>Actividad.</strong> Compare el valor <span class="math inline">\(p\)</span>, el intervalo de confianza y el sentido de la diferencia entre grupos. Explique por qué los datos pareados no deben analizarse como si fueran dos muestras independientes.</p>
+</section>
+</section>
+<section id="chi-cuadrado-y-prueba-exacta-de-fisher" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Chi-cuadrado y prueba exacta de Fisher</h1>
+<p>La base contiene dos variables categóricas: <code>depresion</code> y <code>deterioro_cognitivo</code>. Se estudia si existe asociación entre ambas, sin atribuir causalidad.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">table</span>(base_chi<span class="sc">$</span>depresion,base_chi<span class="sc">$</span>deterioro_cognitivo)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>tab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    
+      No  Si
+  No 376  86
+  Si  51  31</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">prop.table</span>(tab,<span class="dv">1</span>)<span class="sc">*</span><span class="dv">100</span>,<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    
+       No   Si
+  No 81.4 18.6
+  Si 62.2 37.8</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">t</span>(<span class="fu">prop.table</span>(tab,<span class="dv">1</span>)),<span class="at">beside=</span><span class="cn">FALSE</span>,<span class="at">legend.text=</span><span class="cn">TRUE</span>,</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">main=</span><span class="st">"Distribución del deterioro por grupo de depresión"</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab=</span><span class="st">"Proporción"</span>,<span class="at">xlab=</span><span class="st">"Depresión"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pruebas_hipotesis_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Para una tabla de contingencia, <span class="math inline">\(H_0\)</span> establece independencia. El estadístico es <span class="math inline">\(\chi^2=\sum_{ij}(O_{ij}-E_{ij})^2/E_{ij}\)</span>. La aproximación asintótica requiere frecuencias esperadas suficientemente grandes; si no se cumple, considere una alternativa exacta apropiada.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>chi <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">chisq.test</span>(tab,<span class="at">correct=</span><span class="cn">FALSE</span>))</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>chi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pearson's Chi-squared test
+
+data:  tab
+X-squared = 15.191, df = 1, p-value = 9.714e-05</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>chi<span class="sc">$</span>expected</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    
+            No       Si
+  No 362.63603 99.36397
+  Si  64.36397 17.63603</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fisher.test</span>(tab)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Fisher's Exact Test for Count Data
+
+data:  tab
+p-value = 0.0002256
+alternative hypothesis: true odds ratio is not equal to 1
+95 percent confidence interval:
+ 1.543270 4.512315
+sample estimates:
+odds ratio 
+  2.651824 </code></pre>
+</div>
+</div>
+<p><strong>Tamaño del efecto.</strong> Para una tabla de dimensión <span class="math inline">\(r\times c\)</span>, <span class="math inline">\(V\)</span> de Cramér se calcula como <span class="math inline">\(\sqrt{\chi^2/[n\min(r-1,c-1)]}\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>v_cramer <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">unname</span>(chi<span class="sc">$</span>statistic)<span class="sc">/</span>(<span class="fu">sum</span>(tab)<span class="sc">*</span><span class="fu">min</span>(<span class="fu">nrow</span>(tab)<span class="sc">-</span><span class="dv">1</span>,<span class="fu">ncol</span>(tab)<span class="sc">-</span><span class="dv">1</span>)))</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>v_cramer</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1671089</code></pre>
+</div>
+</div>
+<section id="bondad-de-ajuste-ejemplo-didáctico" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="bondad-de-ajuste-ejemplo-didáctico"><span class="header-section-number">9.1</span> Bondad de ajuste: ejemplo didáctico</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>observadas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">42</span>,<span class="dv">33</span>,<span class="dv">25</span>)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(observadas,<span class="at">p=</span><span class="fu">c</span>(.<span class="dv">4</span>,.<span class="dv">35</span>,.<span class="dv">25</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Chi-squared test for given probabilities
+
+data:  observadas
+X-squared = 0.21429, df = 2, p-value = 0.8984</code></pre>
+</div>
+</div>
+<p><strong>Actividad.</strong> Distinga una prueba de independencia de una de bondad de ajuste. Revise las frecuencias esperadas y explique cuándo la aproximación chi-cuadrado puede ser poco fiable.</p>
+</section>
+</section>
+<section id="anova-de-un-factor-y-alternativas" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> ANOVA de un factor y alternativas</h1>
+<p>Se comparan las calificaciones entre colegios. La hipótesis nula del ANOVA establece igualdad de medias poblacionales. El modelo supone independencia, distribución aproximadamente normal de los errores y homogeneidad de varianzas para el ANOVA clásico.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(calificacion<span class="sc">~</span>colegio,base_aov,<span class="cf">function</span>(x)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">n=</span><span class="fu">length</span>(x),<span class="at">media=</span><span class="fu">mean</span>(x),<span class="at">mediana=</span><span class="fu">median</span>(x),<span class="at">p25=</span><span class="fu">unname</span>(<span class="fu">quantile</span>(x,.<span class="dv">25</span>)),<span class="at">p75=</span><span class="fu">unname</span>(<span class="fu">quantile</span>(x,.<span class="dv">75</span>))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  colegio calificacion.n calificacion.media calificacion.mediana
+1       1       30.00000           16.52685             16.54965
+2       2       30.00000           15.07649             14.95541
+3       3       30.00000           13.82405             13.44885
+  calificacion.p25 calificacion.p75
+1         15.43644         17.75582
+2         13.97484         16.82343
+3         12.38691         15.25711</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(base_aov,<span class="fu">aes</span>(colegio,calificacion,<span class="at">fill=</span>colegio)) <span class="sc">+</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Calificaciones por colegio"</span>,<span class="at">x=</span><span class="st">"Colegio"</span>,<span class="at">y=</span><span class="st">"Calificación"</span>) <span class="sc">+</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">guides</span>(<span class="at">fill=</span><span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pruebas_hipotesis_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">aov</span>(calificacion<span class="sc">~</span>colegio,<span class="at">data=</span>base_aov)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+colegio      2  109.8   54.89   13.85 6.02e-06 ***
+Residuals   87  344.9    3.96                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Diagnóstico de residuos (sin omitir valores extremos)</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo,<span class="at">which=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pruebas_hipotesis_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo,<span class="at">which=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pruebas_hipotesis_files/figure-html/unnamed-chunk-13-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bartlett.test</span>(calificacion<span class="sc">~</span>colegio,<span class="at">data=</span>base_aov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Bartlett test of homogeneity of variances
+
+data:  calificacion by colegio
+Bartlett's K-squared = 0.51371, df = 2, p-value = 0.7735</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternativa más resistente a varianzas desiguales</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(calificacion<span class="sc">~</span>colegio,<span class="at">data=</span>base_aov,<span class="at">var.equal=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One-way analysis of means (not assuming equal variances)
+
+data:  calificacion and colegio
+F = 14.528, num df = 2.000, denom df = 57.812, p-value = 7.733e-06</code></pre>
+</div>
+</div>
+<section id="comparaciones-múltiples-y-kruskal-wallis" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="comparaciones-múltiples-y-kruskal-wallis"><span class="header-section-number">10.1</span> Comparaciones múltiples y Kruskal-Wallis</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(base_aov<span class="sc">$</span>calificacion,base_aov<span class="sc">$</span>colegio,<span class="at">p.adjust.method=</span><span class="st">"bonferroni"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pairwise comparisons using t tests with pooled SD 
+
+data:  base_aov$calificacion and base_aov$colegio 
+
+  1       2    
+2 0.018   -    
+3 3.1e-06 0.051
+
+P value adjustment method: bonferroni </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kruskal.test</span>(calificacion<span class="sc">~</span>colegio,<span class="at">data=</span>base_aov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Kruskal-Wallis rank sum test
+
+data:  calificacion by colegio
+Kruskal-Wallis chi-squared = 21.08, df = 2, p-value = 2.646e-05</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairwise.wilcox.test</span>(base_aov<span class="sc">$</span>calificacion,base_aov<span class="sc">$</span>colegio,</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">p.adjust.method=</span><span class="st">"bonferroni"</span>,<span class="at">exact=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pairwise comparisons using Wilcoxon rank sum test with continuity correction 
+
+data:  base_aov$calificacion and base_aov$colegio 
+
+  1       2    
+2 0.028   -    
+3 2.7e-05 0.081
+
+P value adjustment method: bonferroni </code></pre>
+</div>
+</div>
+<p>Kruskal-Wallis contrasta distribuciones de rangos entre grupos. Interpretarlo como una comparación de medianas requiere condiciones adicionales sobre las distribuciones.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>tabla_aov <span class="ot">&lt;-</span> <span class="fu">summary</span>(modelo)[[<span class="dv">1</span>]]</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>eta2 <span class="ot">&lt;-</span> tabla_aov[<span class="dv">1</span>,<span class="st">"Sum Sq"</span>]<span class="sc">/</span><span class="fu">sum</span>(tabla_aov[,<span class="st">"Sum Sq"</span>])</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>eta2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2414345</code></pre>
+</div>
+</div>
+<p><strong>Actividad.</strong> Compare ANOVA clásico, Welch y Kruskal-Wallis. ¿En qué condiciones podrían diferir sus conclusiones? Interprete <span class="math inline">\(\eta^2\)</span> sin confundir tamaño del efecto con significancia estadística.</p>
+</section>
+</section>
+<section id="correlación-de-pearson-y-spearman" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Correlación de Pearson y Spearman</h1>
+<p>Se analiza la relación entre <code>peso</code> y <code>presion_arterial</code>. Pearson cuantifica asociación lineal; Spearman cuantifica asociación monótona basada en rangos. Ninguno establece causalidad.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(base_cor,<span class="fu">aes</span>(peso,presion_arterial)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha=</span>.<span class="dv">6</span>) <span class="sc">+</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">"lm"</span>,<span class="at">se=</span><span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Peso y presión arterial"</span>,<span class="at">x=</span><span class="st">"Peso"</span>,<span class="at">y=</span><span class="st">"Presión arterial"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pruebas_hipotesis_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(base_cor<span class="sc">$</span>peso,base_cor<span class="sc">$</span>presion_arterial,<span class="at">method=</span><span class="st">"pearson"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pearson's product-moment correlation
+
+data:  base_cor$peso and base_cor$presion_arterial
+t = 6.4356, df = 151, p-value = 1.541e-09
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.3295295 0.5799326
+sample estimates:
+      cor 
+0.4639482 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(base_cor<span class="sc">$</span>peso,base_cor<span class="sc">$</span>presion_arterial,<span class="at">method=</span><span class="st">"spearman"</span>,<span class="at">exact=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Spearman's rank correlation rho
+
+data:  base_cor$peso and base_cor$presion_arterial
+S = 329212, p-value = 6.118e-09
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.4484678 </code></pre>
+</div>
+</div>
+<p><strong>Actividad.</strong> Compare dirección, magnitud y valor <span class="math inline">\(p\)</span> de ambas correlaciones. Revise el diagrama de dispersión antes de interpretar los coeficientes.</p>
+</section>
+<section id="simulación-error-de-tipo-i-y-potencia" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Simulación: error de tipo I y potencia</h1>
+<p>En esta simulación, cada repetición genera una muestra independiente y aplica una prueba t bilateral contra <span class="math inline">\(H_0:\mu=0\)</span>. Cuando la media real es cero, la proporción de rechazos estima el error de tipo I. Cuando la media real es distinta de cero, estima la potencia bajo esa alternativa específica.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>simular_rechazo <span class="ot">&lt;-</span> <span class="cf">function</span>(mu_real,<span class="at">n=</span><span class="dv">30</span>,<span class="at">B=</span><span class="dv">1000</span>,<span class="at">alpha=</span>.<span class="dv">05</span>) {</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">replicate</span>(B,{</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>    x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n,<span class="at">mean=</span>mu_real,<span class="at">sd=</span><span class="dv">1</span>)</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">t.test</span>(x,<span class="at">mu=</span><span class="dv">0</span>)<span class="sc">$</span>p.value <span class="sc">&lt;</span> alpha</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>medidas <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">media_real=</span><span class="fu">c</span>(<span class="dv">0</span>,.<span class="dv">2</span>,.<span class="dv">5</span>,.<span class="dv">8</span>))</span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a>medidas<span class="sc">$</span>prob_rechazo <span class="ot">&lt;-</span> <span class="fu">vapply</span>(medidas<span class="sc">$</span>media_real,simular_rechazo,<span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a>medidas</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  media_real prob_rechazo
+1        0.0        0.044
+2        0.2        0.175
+3        0.5        0.756
+4        0.8        0.991</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(medidas,<span class="fu">aes</span>(media_real,prob_rechazo)) <span class="sc">+</span> <span class="fu">geom_line</span>() <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size=</span><span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">x=</span><span class="st">"Media real"</span>,<span class="at">y=</span><span class="st">"Proporción de rechazos"</span>,</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">title=</span><span class="st">"Error de tipo I y potencia estimados por simulación"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pruebas_hipotesis_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="explorador-interactivo" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Explorador interactivo</h1>
+<p>La aplicación permite modificar un estadístico Z y el nivel de significancia para visualizar la región de rechazo. Su cálculo es bilateral y presupone una distribución normal estándar bajo la hipótesis nula.</p>
+<iframe src="pruebas_hipotesis_interactivo.html" width="100%" height="620" style="border:1px solid #ddd;border-radius:8px" title="Explorador de pruebas Z">
+</iframe>
+</section>
+<section id="actividad-integradora" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Actividad integradora</h1>
+<p>Seleccione una de las cuatro bases originales. Formule la pregunta estadística, las hipótesis y el nivel de significancia antes de ejecutar la prueba. Describa el diseño de muestreo y las condiciones que puede verificar con la información disponible. Informe estadístico, grados de libertad cuando correspondan, valor <span class="math inline">\(p\)</span>, intervalo de confianza y una medida de magnitud del efecto pertinente. Concluya en términos de la variable estudiada, sin presentar una asociación como evidencia causal.</p>
+<p><strong>Nota de reproducibilidad.</strong> Los resultados dependen de las bases adjuntas. Las simulaciones usan una semilla fija. Los ejemplos didácticos Z, t de una muestra, t pareada y bondad de ajuste no proceden de las bases originales.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./graficas_descriptivas.html" class="pagination-link" aria-label="Laboratorio 2. Gráficas de estadística descriptiva con R">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Laboratorio 2. Gráficas de estadística descriptiva con R</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
