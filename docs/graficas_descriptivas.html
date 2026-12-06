@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Laboratorio 2. Gráficas de estadística descriptiva con R – Laboratorio de Estadística Computacional</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./distribucion_normal.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./graficas_descriptivas.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Laboratorio 2. Gráficas de estadística descriptiva con R</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Laboratorio de Estadística Computacional</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Presentación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./distribucion_normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Práctica computacional 1. Distribución normal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./graficas_descriptivas.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Laboratorio 2. Gráficas de estadística descriptiva con R</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#propósito" id="toc-propósito" class="nav-link active" data-scroll-target="#propósito"><span class="header-section-number">3.1</span> Propósito</a></li>
+  <li><a href="#preparación-de-los-datos" id="toc-preparación-de-los-datos" class="nav-link" data-scroll-target="#preparación-de-los-datos"><span class="header-section-number">3.2</span> Preparación de los datos</a></li>
+  <li><a href="#identificación-de-variables" id="toc-identificación-de-variables" class="nav-link" data-scroll-target="#identificación-de-variables"><span class="header-section-number">3.3</span> Identificación de variables</a></li>
+  <li><a href="#actividad-inicial" id="toc-actividad-inicial" class="nav-link" data-scroll-target="#actividad-inicial"><span class="header-section-number">3.4</span> Actividad inicial</a></li>
+  <li><a href="#gráficos-de-barras" id="toc-gráficos-de-barras" class="nav-link" data-scroll-target="#gráficos-de-barras"><span class="header-section-number">3.5</span> Gráficos de barras</a>
+  <ul class="collapse">
+  <li><a href="#frecuencias-absolutas-por-país" id="toc-frecuencias-absolutas-por-país" class="nav-link" data-scroll-target="#frecuencias-absolutas-por-país"><span class="header-section-number">3.5.1</span> Frecuencias absolutas por país</a></li>
+  <li><a href="#frecuencias-relativas" id="toc-frecuencias-relativas" class="nav-link" data-scroll-target="#frecuencias-relativas"><span class="header-section-number">3.5.2</span> Frecuencias relativas</a></li>
+  <li><a href="#barras-con-ggplot2" id="toc-barras-con-ggplot2" class="nav-link" data-scroll-target="#barras-con-ggplot2"><span class="header-section-number">3.5.3</span> Barras con <code>ggplot2</code></a></li>
+  <li><a href="#comprobación-con-la-tabla-suministrada" id="toc-comprobación-con-la-tabla-suministrada" class="nav-link" data-scroll-target="#comprobación-con-la-tabla-suministrada"><span class="header-section-number">3.5.4</span> Comprobación con la tabla suministrada</a></li>
+  <li><a href="#actividad-de-interpretación" id="toc-actividad-de-interpretación" class="nav-link" data-scroll-target="#actividad-de-interpretación"><span class="header-section-number">3.5.5</span> Actividad de interpretación</a></li>
+  </ul></li>
+  <li><a href="#gráficos-circulares" id="toc-gráficos-circulares" class="nav-link" data-scroll-target="#gráficos-circulares"><span class="header-section-number">3.6</span> Gráficos circulares</a>
+  <ul class="collapse">
+  <li><a href="#cálculo-de-porcentajes-y-ángulos" id="toc-cálculo-de-porcentajes-y-ángulos" class="nav-link" data-scroll-target="#cálculo-de-porcentajes-y-ángulos"><span class="header-section-number">3.6.1</span> Cálculo de porcentajes y ángulos</a></li>
+  <li><a href="#gráfico-circular-con-r-base" id="toc-gráfico-circular-con-r-base" class="nav-link" data-scroll-target="#gráfico-circular-con-r-base"><span class="header-section-number">3.6.2</span> Gráfico circular con R base</a></li>
+  <li><a href="#gráfico-circular-con-ggplot2" id="toc-gráfico-circular-con-ggplot2" class="nav-link" data-scroll-target="#gráfico-circular-con-ggplot2"><span class="header-section-number">3.6.3</span> Gráfico circular con <code>ggplot2</code></a></li>
+  <li><a href="#cuándo-conviene-usar-barras-en-lugar-de-sectores" id="toc-cuándo-conviene-usar-barras-en-lugar-de-sectores" class="nav-link" data-scroll-target="#cuándo-conviene-usar-barras-en-lugar-de-sectores"><span class="header-section-number">3.6.4</span> ¿Cuándo conviene usar barras en lugar de sectores?</a></li>
+  <li><a href="#actividad-de-interpretación-1" id="toc-actividad-de-interpretación-1" class="nav-link" data-scroll-target="#actividad-de-interpretación-1"><span class="header-section-number">3.6.5</span> Actividad de interpretación</a></li>
+  </ul></li>
+  <li><a href="#histogramas" id="toc-histogramas" class="nav-link" data-scroll-target="#histogramas"><span class="header-section-number">3.7</span> Histogramas</a></li>
+  <li><a href="#polígono-de-frecuencias" id="toc-polígono-de-frecuencias" class="nav-link" data-scroll-target="#polígono-de-frecuencias"><span class="header-section-number">3.8</span> Polígono de frecuencias</a></li>
+  <li><a href="#ojiva-o-curva-de-frecuencia-acumulada" id="toc-ojiva-o-curva-de-frecuencia-acumulada" class="nav-link" data-scroll-target="#ojiva-o-curva-de-frecuencia-acumulada"><span class="header-section-number">3.9</span> Ojiva o curva de frecuencia acumulada</a></li>
+  <li><a href="#diagramas-de-caja-y-bigotes" id="toc-diagramas-de-caja-y-bigotes" class="nav-link" data-scroll-target="#diagramas-de-caja-y-bigotes"><span class="header-section-number">3.10</span> Diagramas de caja y bigotes</a></li>
+  <li><a href="#diagramas-de-dispersión" id="toc-diagramas-de-dispersión" class="nav-link" data-scroll-target="#diagramas-de-dispersión"><span class="header-section-number">3.11</span> Diagramas de dispersión</a>
+  <ul class="collapse">
+  <li><a href="#matriz-de-diagramas-de-dispersión" id="toc-matriz-de-diagramas-de-dispersión" class="nav-link" data-scroll-target="#matriz-de-diagramas-de-dispersión"><span class="header-section-number">3.11.1</span> Matriz de diagramas de dispersión</a></li>
+  </ul></li>
+  <li><a href="#matrices-de-correlación" id="toc-matrices-de-correlación" class="nav-link" data-scroll-target="#matrices-de-correlación"><span class="header-section-number">3.12</span> Matrices de correlación</a></li>
+  <li><a href="#gráficos-de-líneas-series-temporales" id="toc-gráficos-de-líneas-series-temporales" class="nav-link" data-scroll-target="#gráficos-de-líneas-series-temporales"><span class="header-section-number">3.13</span> Gráficos de líneas: series temporales</a>
+  <ul class="collapse">
+  <li><a href="#gráfico-de-líneas-múltiples" id="toc-gráfico-de-líneas-múltiples" class="nav-link" data-scroll-target="#gráfico-de-líneas-múltiples"><span class="header-section-number">3.13.1</span> Gráfico de líneas múltiples</a></li>
+  </ul></li>
+  <li><a href="#exploración-interactiva" id="toc-exploración-interactiva" class="nav-link" data-scroll-target="#exploración-interactiva"><span class="header-section-number">3.14</span> Exploración interactiva</a></li>
+  <li><a href="#actividad-integradora" id="toc-actividad-integradora" class="nav-link" data-scroll-target="#actividad-integradora"><span class="header-section-number">3.15</span> Actividad integradora</a></li>
+  <li><a href="#consideraciones-de-reproducibilidad" id="toc-consideraciones-de-reproducibilidad" class="nav-link" data-scroll-target="#consideraciones-de-reproducibilidad"><span class="header-section-number">3.16</span> Consideraciones de reproducibilidad</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Laboratorio 2. Gráficas de estadística descriptiva con R</span></h1>
+<p class="subtitle lead">Laboratorio completo: análisis, visualización e interpretación</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="propósito" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="propósito"><span class="header-section-number">3.1</span> Propósito</h2>
+<p>Reconocer la estructura de las bases de datos y distinguir las variables según su naturaleza antes de elegir una representación gráfica. El laboratorio retoma los ejemplos del código R suministrado y los amplía con representaciones complementarias y una exploración interactiva.</p>
+</section>
+<section id="preparación-de-los-datos" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="preparación-de-los-datos"><span class="header-section-number">3.2</span> Preparación de los datos</h2>
+<p>Guarde los archivos CSV suministrados en la misma carpeta que este documento. Los datos se importan sin modificar sus valores.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>latinos <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"Latinos.csv"</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>autos <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"mtcars.csv"</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>indices <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"indices_bursatiles_retornos_2020.csv"</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>conteo_paises <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"Corredores_Latinos_por_Pais.csv"</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Comprobar dimensiones y nombres de variables</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">lapply</span>(<span class="fu">list</span>(<span class="at">Latinos =</span> latinos, <span class="at">Autos =</span> autos, <span class="at">Indices =</span> indices), dim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$Latinos
+[1] 28  6
+
+$Autos
+[1] 32 12
+
+$Indices
+[1] 72  7</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(latinos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Corredor"           "Lugar en que llego" "Sexo"              
+[4] "Edad"               "Pais"               "Tiempo"            </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(autos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "Modelo" "mpg"    "cyl"    "disp"   "hp"     "drat"   "wt"     "qsec"  
+ [9] "vs"     "am"     "gear"   "carb"  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(indices)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Date"  "FCHI"  "GDAXI" "IBEX"  "NDX"   "N225"  "STI"  </code></pre>
+</div>
+</div>
+</section>
+<section id="identificación-de-variables" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="identificación-de-variables"><span class="header-section-number">3.3</span> Identificación de variables</h2>
+<p>La selección de una gráfica depende del tipo de variable y de la pregunta estadística. En <code>latinos</code>, <code>Pais</code> y <code>Sexo</code> son cualitativas nominales, mientras que <code>Edad</code> y <code>Tiempo</code> son cuantitativas. El campo <code>Corredor</code> se trata como identificador, no como medida continua. En <code>autos</code>, <code>Modelo</code> identifica vehículos y las demás columnas contienen atributos numéricos; algunas, como <code>cyl</code> o <code>gear</code>, representan categorías codificadas numéricamente. En <code>indices</code>, <code>Date</code> ordena temporalmente las observaciones y las restantes columnas contienen rendimientos de distintos índices.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Revisar clases importadas</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(latinos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   28 obs. of  6 variables:
+ $ Corredor          : int  8713 15726 2504 5617 12955 23003 4447 13184 8622 20137 ...
+ $ Lugar en que llego: int  8915 16010 2596 5768 13208 23373 4579 13440 8823 20481 ...
+ $ Sexo              : chr  "Male" "Male" "Male" "Female" ...
+ $ Edad              : int  41 44 27 40 51 18 42 31 20 72 ...
+ $ Pais              : chr  "BRA" "MEX" "MEX" "MEX" ...
+ $ Tiempo            : num  249 284 207 232 269 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(autos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   32 obs. of  12 variables:
+ $ Modelo: chr  "Mazda RX4" "Mazda RX4 Wag" "Datsun 710" "Hornet 4 Drive" ...
+ $ mpg   : num  21 21 22.8 21.4 18.7 18.1 14.3 24.4 22.8 19.2 ...
+ $ cyl   : int  6 6 4 6 8 6 8 4 4 6 ...
+ $ disp  : num  160 160 108 258 360 ...
+ $ hp    : int  110 110 93 110 175 105 245 62 95 123 ...
+ $ drat  : num  3.9 3.9 3.85 3.08 3.15 2.76 3.21 3.69 3.92 3.92 ...
+ $ wt    : num  2.62 2.88 2.32 3.21 3.44 ...
+ $ qsec  : num  16.5 17 18.6 19.4 17 ...
+ $ vs    : int  0 0 1 1 0 1 0 1 1 1 ...
+ $ am    : int  1 1 1 0 0 0 0 0 0 0 ...
+ $ gear  : int  4 4 4 3 3 3 3 4 4 4 ...
+ $ carb  : int  4 4 1 1 2 1 4 2 2 4 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(indices)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   72 obs. of  7 variables:
+ $ Date : chr  "1/6/2020" "1/7/2020" "1/8/2020" "1/9/2020" ...
+ $ FCHI : num  0.523 -0.0206 0.3097 0.1913 -0.0901 ...
+ $ GDAXI: num  -0.9252 0.7577 0.7033 1.3044 -0.0871 ...
+ $ IBEX : num  -0.1218 -0.22 0.121 -0.1001 -0.0856 ...
+ $ NDX  : num  1.5809 -0.0234 0.7424 0.8631 -0.2561 ...
+ $ N225 : num  -1.928 1.586 -1.586 2.28 0.465 ...
+ $ STI  : num  -0.1112 0.8969 -0.0607 0.049 0.2605 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Preparar fecha para posteriores gráficos de líneas</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>indices<span class="sc">$</span>Date <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(indices<span class="sc">$</span>Date, <span class="at">format =</span> <span class="st">"%m/%d/%Y"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyNA</span>(indices<span class="sc">$</span>Date))</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Resúmenes exploratorios</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(latinos[<span class="fu">c</span>(<span class="st">"Edad"</span>, <span class="st">"Tiempo"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      Edad           Tiempo     
+ Min.   :18.00   Min.   :182.8  
+ 1st Qu.:30.25   1st Qu.:231.5  
+ Median :40.50   Median :261.3  
+ Mean   :38.50   Mean   :265.7  
+ 3rd Qu.:46.00   3rd Qu.:290.5  
+ Max.   :72.00   Max.   :408.3  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(latinos<span class="sc">$</span>Pais)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ARG BRA MEX PER 
+  3   4  15   6 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(autos[<span class="fu">c</span>(<span class="st">"mpg"</span>, <span class="st">"hp"</span>, <span class="st">"wt"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      mpg              hp              wt       
+ Min.   :10.40   Min.   : 52.0   Min.   :1.513  
+ 1st Qu.:15.43   1st Qu.: 96.5   1st Qu.:2.581  
+ Median :19.20   Median :123.0   Median :3.325  
+ Mean   :20.09   Mean   :146.7   Mean   :3.217  
+ 3rd Qu.:22.80   3rd Qu.:180.0   3rd Qu.:3.610  
+ Max.   :33.90   Max.   :335.0   Max.   :5.424  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(indices<span class="sc">$</span>Date)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "2020-01-06" "2020-04-30"</code></pre>
+</div>
+</div>
+</section>
+<section id="actividad-inicial" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="actividad-inicial"><span class="header-section-number">3.4</span> Actividad inicial</h2>
+<ol type="1">
+<li>Identifique dos variables cualitativas y dos cuantitativas en las bases disponibles.</li>
+<li>Explique por qué <code>Corredor</code> no debería representarse mediante un histograma, aunque esté almacenada como número.</li>
+<li>Determine qué variable utilizaría en el eje horizontal de un gráfico de líneas de rendimientos bursátiles y justifique su elección.</li>
+<li>Distinga entre la variable <code>cyl</code> de <code>autos</code> y una medida cuantitativa continua como <code>wt</code>.</li>
+</ol>
+<p><strong>Nota sobre los datos:</strong> <code>Estudiantes_d.xlsx</code> se incorporará en una etapa posterior como base de reconstrucción didáctica, con su procedencia y supuestos explícitos. No se confunde con datos originales verificados.</p>
+</section>
+<section id="gráficos-de-barras" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="gráficos-de-barras"><span class="header-section-number">3.5</span> Gráficos de barras</h2>
+<p>Un gráfico de barras representa frecuencias o valores resumidos de categorías. La altura de cada barra debe corresponder a una magnitud claramente definida; las categorías se disponen en un eje discreto y las barras se presentan separadas. Para comparar países en la base <code>Latinos</code>, primero contamos los corredores registrados por país.</p>
+<section id="frecuencias-absolutas-por-país" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="frecuencias-absolutas-por-país"><span class="header-section-number">3.5.1</span> Frecuencias absolutas por país</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>frecuencias_pais <span class="ot">&lt;-</span> <span class="fu">table</span>(latinos<span class="sc">$</span>Pais)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>frecuencias_pais</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ARG BRA MEX PER 
+  3   4  15   6 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(frecuencias_pais,</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Corredores registrados por país"</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"País"</span>, <span class="at">ylab =</span> <span class="st">"Frecuencia absoluta"</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(frecuencias_pais) <span class="sc">*</span> <span class="fl">1.2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Cada barra indica cuántos corredores de la base pertenecen a un país. La gráfica describe estos 28 registros; no permite inferir la distribución de todos los corredores latinoamericanos.</p>
+</section>
+<section id="frecuencias-relativas" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="frecuencias-relativas"><span class="header-section-number">3.5.2</span> Frecuencias relativas</h3>
+<p>Las frecuencias relativas se obtienen al dividir cada frecuencia absoluta entre el número total de registros. Su suma debe ser uno.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>proporciones_pais <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(frecuencias_pais)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(proporciones_pais, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  ARG   BRA   MEX   PER 
+0.107 0.143 0.536 0.214 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="dv">100</span> <span class="sc">*</span> proporciones_pais,</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Distribución porcentual por país"</span>,</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"País"</span>, <span class="at">ylab =</span> <span class="st">"Porcentaje (%)"</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"skyblue"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(<span class="dv">100</span> <span class="sc">*</span> proporciones_pais) <span class="sc">*</span> <span class="fl">1.2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="barras-con-ggplot2" class="level3" data-number="3.5.3">
+<h3 data-number="3.5.3" class="anchored" data-anchor-id="barras-con-ggplot2"><span class="header-section-number">3.5.3</span> Barras con <code>ggplot2</code></h3>
+<p>El siguiente ejemplo reproduce las frecuencias absolutas. Requiere tener instalado el paquete <code>ggplot2</code> antes de ejecutar el documento.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"ggplot2"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(ggplot2)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(latinos, <span class="fu">aes</span>(<span class="at">x =</span> Pais)) <span class="sc">+</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_bar</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Corredores registrados por país"</span>,</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"País"</span>, <span class="at">y =</span> <span class="st">"Frecuencia absoluta"</span>) <span class="sc">+</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_classic</span>()</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Para reproducir este gráfico instale ggplot2 con install.packages('ggplot2')."</span>)</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="comprobación-con-la-tabla-suministrada" class="level3" data-number="3.5.4">
+<h3 data-number="3.5.4" class="anchored" data-anchor-id="comprobación-con-la-tabla-suministrada"><span class="header-section-number">3.5.4</span> Comprobación con la tabla suministrada</h3>
+<p>El archivo <code>Corredores_Latinos_por_Pais.csv</code> proporciona un resumen de frecuencias. Comparamos su columna de conteos con el cálculo directo sobre los registros individuales, sin modificar ninguna de las dos fuentes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>comparacion <span class="ot">&lt;-</span> <span class="fu">merge</span>(</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">Pais =</span> <span class="fu">names</span>(frecuencias_pais), <span class="at">calculado =</span> <span class="fu">as.integer</span>(frecuencias_pais)),</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  conteo_paises[, <span class="fu">c</span>(<span class="st">"Pais"</span>, <span class="st">"total_por_Pais"</span>)],</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> <span class="st">"Pais"</span>, <span class="at">all =</span> <span class="cn">TRUE</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>comparacion<span class="sc">$</span>coinciden <span class="ot">&lt;-</span> <span class="fu">with</span>(comparacion, calculado <span class="sc">==</span> total_por_Pais)</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>comparacion</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Pais calculado total_por_Pais coinciden
+1  ARG         3              3      TRUE
+2  BRA         4              4      TRUE
+3  MEX        15             15      TRUE
+4  PER         6              6      TRUE</code></pre>
+</div>
+</div>
+</section>
+<section id="actividad-de-interpretación" class="level3" data-number="3.5.5">
+<h3 data-number="3.5.5" class="anchored" data-anchor-id="actividad-de-interpretación"><span class="header-section-number">3.5.5</span> Actividad de interpretación</h3>
+<ol type="1">
+<li>¿Qué país presenta la mayor frecuencia absoluta? ¿Qué porcentaje del conjunto representa?</li>
+<li>¿Por qué el eje vertical de la primera gráfica debe llamarse «Frecuencia absoluta» y no «Frecuencia relativa»?</li>
+<li>Compare las gráficas de frecuencias absolutas y porcentajes. ¿Cambian el orden de los países? Justifique.</li>
+<li>¿Sería apropiado representar <code>Tiempo</code> mediante un gráfico de barras con una barra por cada valor observado? Proponga una alternativa y explique por qué.</li>
+</ol>
+</section>
+</section>
+<section id="gráficos-circulares" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="gráficos-circulares"><span class="header-section-number">3.6</span> Gráficos circulares</h2>
+<p>Un gráfico circular representa la distribución de un total entre categorías mutuamente excluyentes. Cada sector tiene un ángulo proporcional a su frecuencia relativa. Si la categoría <span class="math inline">\(i\)</span> tiene frecuencia <span class="math inline">\(f_i\)</span> y el total es <span class="math inline">\(n\)</span>, su porcentaje es <span class="math inline">\(100f_i/n\)</span> y su ángulo central es <span class="math inline">\(360f_i/n\)</span> grados.</p>
+<p>En este ejemplo utilizamos la variable <code>Pais</code> de <code>Latinos.csv</code>. El gráfico describe la composición de los 28 registros disponibles, no la participación de cada país en una población más amplia.</p>
+<section id="cálculo-de-porcentajes-y-ángulos" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="cálculo-de-porcentajes-y-ángulos"><span class="header-section-number">3.6.1</span> Cálculo de porcentajes y ángulos</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>frecuencias_pais <span class="ot">&lt;-</span> <span class="fu">table</span>(latinos<span class="sc">$</span>Pais)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>porcentajes_pais <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">prop.table</span>(frecuencias_pais)</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>angulos_pais <span class="ot">&lt;-</span> <span class="dv">360</span> <span class="sc">*</span> <span class="fu">prop.table</span>(frecuencias_pais)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>resumen_circular <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Pais =</span> <span class="fu">names</span>(frecuencias_pais),</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Frecuencia =</span> <span class="fu">as.integer</span>(frecuencias_pais),</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Porcentaje =</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(porcentajes_pais), <span class="dv">2</span>),</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Angulo_grados =</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(angulos_pais), <span class="dv">2</span>)</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>resumen_circular</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Pais Frecuencia Porcentaje Angulo_grados
+1  ARG          3      10.71         38.57
+2  BRA          4      14.29         51.43
+3  MEX         15      53.57        192.86
+4  PER          6      21.43         77.14</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(porcentajes_pais)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 100</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(angulos_pais)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 360</code></pre>
+</div>
+</div>
+</section>
+<section id="gráfico-circular-con-r-base" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="gráfico-circular-con-r-base"><span class="header-section-number">3.6.2</span> Gráfico circular con R base</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>etiquetas <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="fu">names</span>(frecuencias_pais), <span class="st">" ("</span>,</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">round</span>(porcentajes_pais, <span class="dv">1</span>), <span class="st">" %)"</span>)</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pie</span>(frecuencias_pais,</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> etiquetas,</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#4477AA"</span>, <span class="st">"#66CCEE"</span>, <span class="st">"#228833"</span>, <span class="st">"#CCBB44"</span>),</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">main =</span> <span class="st">"Distribución de corredores por país"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> El tamaño de cada sector corresponde a la proporción de registros de ese país. Las etiquetas muestran porcentajes calculados a partir de las frecuencias, no de una estimación poblacional.</p>
+</section>
+<section id="gráfico-circular-con-ggplot2" class="level3" data-number="3.6.3">
+<h3 data-number="3.6.3" class="anchored" data-anchor-id="gráfico-circular-con-ggplot2"><span class="header-section-number">3.6.3</span> Gráfico circular con <code>ggplot2</code></h3>
+<p>En <code>ggplot2</code>, el gráfico circular se construye mediante barras apiladas y una transformación a coordenadas polares. Este ejemplo es opcional: si el paquete no está instalado, el resto del laboratorio puede seguir ejecutándose.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"ggplot2"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  datos_pie <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Pais =</span> <span class="fu">names</span>(frecuencias_pais),</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Frecuencia =</span> <span class="fu">as.integer</span>(frecuencias_pais)</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(datos_pie,</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>                  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">y =</span> Frecuencia, <span class="at">fill =</span> Pais)) <span class="sc">+</span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(<span class="at">width =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">coord_polar</span>(<span class="at">theta =</span> <span class="st">"y"</span>) <span class="sc">+</span></span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribución de corredores por país"</span>, <span class="at">fill =</span> <span class="st">"País"</span>)</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Gráfico opcional: instale ggplot2 para reproducirlo."</span>)</span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="cuándo-conviene-usar-barras-en-lugar-de-sectores" class="level3" data-number="3.6.4">
+<h3 data-number="3.6.4" class="anchored" data-anchor-id="cuándo-conviene-usar-barras-en-lugar-de-sectores"><span class="header-section-number">3.6.4</span> ¿Cuándo conviene usar barras en lugar de sectores?</h3>
+<p>Los gráficos circulares permiten reconocer la participación de cada categoría en un total, especialmente cuando hay pocas categorías. Sin embargo, cuando interesa comparar diferencias pequeñas entre frecuencias, las barras facilitan la lectura porque comparten una escala común. Para la misma base, contraste las gráficas de barras de la sección anterior con los sectores de esta sección.</p>
+</section>
+<section id="actividad-de-interpretación-1" class="level3" data-number="3.6.5">
+<h3 data-number="3.6.5" class="anchored" data-anchor-id="actividad-de-interpretación-1"><span class="header-section-number">3.6.5</span> Actividad de interpretación</h3>
+<ol type="1">
+<li>A partir de la tabla, identifique el país con mayor participación e indique su frecuencia, porcentaje y ángulo central.</li>
+<li>Compruebe manualmente el porcentaje y el ángulo de uno de los países utilizando las fórmulas presentadas.</li>
+<li>Explique por qué los porcentajes suman 100 % y los ángulos suman 360 grados, salvo pequeñas diferencias debidas al redondeo de la tabla.</li>
+<li>Compare la precisión con la que puede identificar diferencias entre países en el gráfico circular y en el gráfico de barras. ¿Cuál utilizaría para comunicar los resultados y por qué?</li>
+<li>¿Sería correcto construir un gráfico circular con los valores individuales de <code>Tiempo</code>? Justifique su respuesta.</li>
+</ol>
+</section>
+</section>
+<section id="histogramas" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="histogramas"><span class="header-section-number">3.7</span> Histogramas</h2>
+<p>El histograma agrupa observaciones cuantitativas en intervalos contiguos. La elección del número de clases modifica la apariencia de la distribución; no cambia las observaciones. Cuando los intervalos tienen anchuras diferentes, el área —no la altura— debe representar la frecuencia.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(latinos<span class="sc">$</span>Tiempo, <span class="at">breaks =</span> <span class="dv">8</span>, <span class="at">col =</span> <span class="st">"skyblue"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Distribución de los tiempos"</span>, <span class="at">xlab =</span> <span class="st">"Tiempo"</span>, <span class="at">ylab =</span> <span class="st">"Frecuencia"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"ggplot2"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(latinos, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> Tiempo)) <span class="sc">+</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">8</span>, <span class="at">fill =</span> <span class="st">"#457b9d"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Tiempos de corredores"</span>, <span class="at">x =</span> <span class="st">"Tiempo"</span>, <span class="at">y =</span> <span class="st">"Frecuencia"</span>) <span class="sc">+</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">theme_classic</span>()</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Actividad.</strong> Compare histogramas con 5, 8 y 12 clases. ¿Qué características permanecen y cuáles dependen de la agrupación? Calcule la mediana e identifique observaciones alejadas del centro.</p>
+</section>
+<section id="polígono-de-frecuencias" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="polígono-de-frecuencias"><span class="header-section-number">3.8</span> Polígono de frecuencias</h2>
+<p>El polígono une las marcas de clase con sus frecuencias. A diferencia del gráfico de líneas temporales, aquí el eje horizontal corresponde a intervalos de una variable cuantitativa.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">hist</span>(latinos<span class="sc">$</span>Tiempo, <span class="at">breaks =</span> <span class="dv">8</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(h<span class="sc">$</span>mids, h<span class="sc">$</span>counts, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#236b8e"</span>,</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Marca de clase (tiempo)"</span>, <span class="at">ylab =</span> <span class="st">"Frecuencia"</span>,</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Polígono de frecuencias"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Actividad.</strong> Compare el polígono con el histograma anterior. Explique por qué sus puntos deben ubicarse en las marcas de clase y no en los límites.</p>
+</section>
+<section id="ojiva-o-curva-de-frecuencia-acumulada" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="ojiva-o-curva-de-frecuencia-acumulada"><span class="header-section-number">3.9</span> Ojiva o curva de frecuencia acumulada</h2>
+<p>La ojiva muestra cuántas observaciones se encuentran por debajo o hasta un límite de clase. Su versión relativa permite leer porcentajes acumulados.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">hist</span>(latinos<span class="sc">$</span>Tiempo, <span class="at">breaks =</span> <span class="dv">8</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>limites <span class="ot">&lt;-</span> <span class="fu">c</span>(h<span class="sc">$</span>breaks[<span class="dv">1</span>], h<span class="sc">$</span>breaks[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>acumuladas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">cumsum</span>(h<span class="sc">$</span>counts))</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(limites, acumuladas, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#2a8b67"</span>,</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Límite superior del intervalo"</span>, <span class="at">ylab =</span> <span class="st">"Frecuencia acumulada"</span>,</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Ojiva de tiempos"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">length</span>(latinos<span class="sc">$</span>Tiempo)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(limites, <span class="dv">100</span> <span class="sc">*</span> acumuladas <span class="sc">/</span> <span class="fu">sum</span>(h<span class="sc">$</span>counts), <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">19</span>,</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Límite superior del intervalo"</span>, <span class="at">ylab =</span> <span class="st">"Porcentaje acumulado (%)"</span>,</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Ojiva porcentual"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Actividad.</strong> Determine el porcentaje aproximado de corredores cuyo tiempo no supera un límite de clase elegido. Compare esa lectura con el cálculo directo <code>mean(latinos$Tiempo &lt;= limite) * 100</code>.</p>
+</section>
+<section id="diagramas-de-caja-y-bigotes" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="diagramas-de-caja-y-bigotes"><span class="header-section-number">3.10</span> Diagramas de caja y bigotes</h2>
+<p>La caja representa los cuartiles primero y tercero, y la línea interior corresponde a la mediana. Los bigotes de <code>boxplot()</code> se extienden hasta observaciones situadas dentro de 1,5 veces el rango intercuartílico desde los cuartiles; los valores exteriores se dibujan por separado. No deben interpretarse automáticamente como errores.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(latinos<span class="sc">$</span>Tiempo, <span class="at">col =</span> <span class="st">"#b7d7e8"</span>, <span class="at">ylab =</span> <span class="st">"Tiempo"</span>,</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Distribución general de los tiempos"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(Tiempo <span class="sc">~</span> Pais, <span class="at">data =</span> latinos, <span class="at">col =</span> <span class="st">"#c9e4d1"</span>,</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"País"</span>, <span class="at">ylab =</span> <span class="st">"Tiempo"</span>, <span class="at">main =</span> <span class="st">"Tiempos por país"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-15-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"ggplot2"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(latinos, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> Pais, <span class="at">y =</span> Tiempo, <span class="at">fill =</span> Pais)) <span class="sc">+</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_boxplot</span>() <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">theme_classic</span>() <span class="sc">+</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Tiempos por país"</span>, <span class="at">x =</span> <span class="st">"País"</span>, <span class="at">y =</span> <span class="st">"Tiempo"</span>) <span class="sc">+</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">guides</span>(<span class="at">fill =</span> <span class="st">"none"</span>)</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Actividad.</strong> Compare las medianas y la dispersión por país. Considere el tamaño de cada grupo antes de interpretar diferencias entre cajas.</p>
+</section>
+<section id="diagramas-de-dispersión" class="level2" data-number="3.11">
+<h2 data-number="3.11" class="anchored" data-anchor-id="diagramas-de-dispersión"><span class="header-section-number">3.11</span> Diagramas de dispersión</h2>
+<p>Un diagrama de dispersión muestra pares de observaciones y permite examinar forma, dirección y dispersión de una asociación. Una relación visual no demuestra causalidad.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(latinos<span class="sc">$</span>Edad, latinos<span class="sc">$</span>Tiempo, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#cf6a56"</span>,</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Edad"</span>, <span class="at">ylab =</span> <span class="st">"Tiempo"</span>, <span class="at">main =</span> <span class="st">"Edad y tiempo"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(autos<span class="sc">$</span>wt, autos<span class="sc">$</span>mpg, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#457b9d"</span>,</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Peso del vehículo (wt)"</span>, <span class="at">ylab =</span> <span class="st">"Rendimiento (mpg)"</span>,</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Peso y rendimiento de combustible"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-17-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"ggplot2"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(latinos, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> Edad, <span class="at">y =</span> Tiempo)) <span class="sc">+</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#cf6a56"</span>) <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">theme_classic</span>() <span class="sc">+</span></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Edad y tiempo"</span>, <span class="at">x =</span> <span class="st">"Edad"</span>, <span class="at">y =</span> <span class="st">"Tiempo"</span>)</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="matriz-de-diagramas-de-dispersión" class="level3" data-number="3.11.1">
+<h3 data-number="3.11.1" class="anchored" data-anchor-id="matriz-de-diagramas-de-dispersión"><span class="header-section-number">3.11.1</span> Matriz de diagramas de dispersión</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(autos[, <span class="fu">c</span>(<span class="st">"mpg"</span>, <span class="st">"disp"</span>, <span class="st">"hp"</span>, <span class="st">"wt"</span>, <span class="st">"qsec"</span>)],</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">0.5</span>, <span class="at">main =</span> <span class="st">"Relaciones entre características de vehículos"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Actividad.</strong> Describa la asociación entre <code>wt</code> y <code>mpg</code>. Identifique una pareja de variables con asociación menos clara y explique qué información adicional sería necesaria para estudiarla.</p>
+</section>
+</section>
+<section id="matrices-de-correlación" class="level2" data-number="3.12">
+<h2 data-number="3.12" class="anchored" data-anchor-id="matrices-de-correlación"><span class="header-section-number">3.12</span> Matrices de correlación</h2>
+<p>La correlación de Pearson cuantifica la dirección e intensidad de la asociación lineal entre variables numéricas. No debe aplicarse indiscriminadamente a códigos que representan categorías. Por ello seleccionamos cinco medidas cuantitativas de <code>mtcars</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>variables_autos <span class="ot">&lt;-</span> autos[, <span class="fu">c</span>(<span class="st">"mpg"</span>, <span class="st">"disp"</span>, <span class="st">"hp"</span>, <span class="st">"wt"</span>, <span class="st">"qsec"</span>)]</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>matriz_cor <span class="ot">&lt;-</span> <span class="fu">cor</span>(variables_autos, <span class="at">use =</span> <span class="st">"complete.obs"</span>, <span class="at">method =</span> <span class="st">"pearson"</span>)</span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(matriz_cor, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       mpg  disp    hp    wt  qsec
+mpg   1.00 -0.85 -0.78 -0.87  0.42
+disp -0.85  1.00  0.79  0.89 -0.43
+hp   -0.78  0.79  1.00  0.66 -0.71
+wt   -0.87  0.89  0.66  1.00 -0.17
+qsec  0.42 -0.43 -0.71 -0.17  1.00</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="fu">seq_len</span>(<span class="fu">ncol</span>(matriz_cor)), <span class="fu">seq_len</span>(<span class="fu">nrow</span>(matriz_cor)),</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>      <span class="fu">t</span>(matriz_cor[<span class="fu">nrow</span>(matriz_cor)<span class="sc">:</span><span class="dv">1</span>, ]),</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">col =</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"#b2182b"</span>, <span class="st">"white"</span>, <span class="st">"#2166ac"</span>))(<span class="dv">101</span>),</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>      <span class="at">zlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), <span class="at">axes =</span> <span class="cn">FALSE</span>, <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">""</span>,</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">main =</span> <span class="st">"Correlaciones de Pearson"</span>)</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="fu">seq_len</span>(<span class="fu">ncol</span>(matriz_cor)), <span class="at">labels =</span> <span class="fu">colnames</span>(matriz_cor))</span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>, <span class="at">at =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(matriz_cor)), <span class="at">labels =</span> <span class="fu">rev</span>(<span class="fu">rownames</span>(matriz_cor)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"corrplot"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  corrplot<span class="sc">::</span><span class="fu">corrplot</span>(matriz_cor, <span class="at">method =</span> <span class="st">"circle"</span>, <span class="at">type =</span> <span class="st">"lower"</span>, <span class="at">addCoef.col =</span> <span class="st">"black"</span>)</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"ggcorrplot"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(ggcorrplot<span class="sc">::</span><span class="fu">ggcorrplot</span>(matriz_cor, <span class="at">type =</span> <span class="st">"lower"</span>, <span class="at">lab =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-21-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Actividad.</strong> Identifique la correlación de mayor magnitud absoluta. Compare su signo con el patrón observado en la matriz de dispersión. Explique por qué correlación no implica causalidad.</p>
+</section>
+<section id="gráficos-de-líneas-series-temporales" class="level2" data-number="3.13">
+<h2 data-number="3.13" class="anchored" data-anchor-id="gráficos-de-líneas-series-temporales"><span class="header-section-number">3.13</span> Gráficos de líneas: series temporales</h2>
+<p>Un gráfico de líneas conecta observaciones en un orden con significado, como el tiempo. Los datos bursátiles proporcionados contienen rendimientos, no niveles de los índices; por tanto, no debe interpretarse la altura como cotización.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>indices <span class="ot">&lt;-</span> indices[<span class="fu">order</span>(indices<span class="sc">$</span>Date), ]</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(indices<span class="sc">$</span>Date, indices<span class="sc">$</span>FCHI, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"#2c6e91"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Fecha"</span>, <span class="at">ylab =</span> <span class="st">"Rendimiento (unidad de la fuente)"</span>,</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Serie temporal: FCHI"</span>)</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="gráfico-de-líneas-múltiples" class="level3" data-number="3.13.1">
+<h3 data-number="3.13.1" class="anchored" data-anchor-id="gráfico-de-líneas-múltiples"><span class="header-section-number">3.13.1</span> Gráfico de líneas múltiples</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>series <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"FCHI"</span>, <span class="st">"GDAXI"</span>, <span class="st">"IBEX"</span>)</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="fu">matplot</span>(indices<span class="sc">$</span>Date, <span class="fu">as.matrix</span>(indices[, series]), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>,</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#2c6e91"</span>, <span class="st">"#d17a22"</span>, <span class="st">"#31845b"</span>),</span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Fecha"</span>, <span class="at">ylab =</span> <span class="st">"Rendimiento (unidad de la fuente)"</span>,</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Comparación de tres series de rendimientos"</span>)</span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> series, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#2c6e91"</span>, <span class="st">"#d17a22"</span>, <span class="st">"#31845b"</span>),</span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="graficas_descriptivas_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Actividad.</strong> Localice un periodo con fluctuaciones pronunciadas y compare la dirección de los cambios entre series. Distinga volatilidad visual, rendimiento acumulado y nivel de un índice: no son equivalentes.</p>
+</section>
+</section>
+<section id="exploración-interactiva" class="level2" data-number="3.14">
+<h2 data-number="3.14" class="anchored" data-anchor-id="exploración-interactiva"><span class="header-section-number">3.14</span> Exploración interactiva</h2>
+<p>La aplicación siguiente permite cambiar la variable, el número de intervalos y las series representadas sin volver a ejecutar R. Las visualizaciones se generan en el navegador con JavaScript y Plotly; el código R anterior permanece disponible para reproducir los análisis.</p>
+<iframe src="graficas_interactivas.html" title="Explorador interactivo de gráficas estadísticas" style="width:100%;height:790px;border:1px solid #d6dfe8;border-radius:12px" loading="lazy">
+</iframe>
+<p><a href="graficas_interactivas.html"><strong>Abrir el explorador en una pestaña independiente</strong></a></p>
+</section>
+<section id="actividad-integradora" class="level2" data-number="3.15">
+<h2 data-number="3.15" class="anchored" data-anchor-id="actividad-integradora"><span class="header-section-number">3.15</span> Actividad integradora</h2>
+<ol type="1">
+<li>Elija una variable cualitativa y compare su representación en barras y sectores. Explique cuál comunica mejor las diferencias observadas.</li>
+<li>Para <code>Tiempo</code>, elabore histograma, polígono y ojiva usando los mismos límites de clase. Explique qué pregunta responde cada uno.</li>
+<li>Compare las distribuciones de <code>Tiempo</code> por <code>Pais</code> mediante diagramas de caja. Indique el tamaño de cada grupo y una limitación de la comparación.</li>
+<li>Seleccione dos variables de <code>mtcars</code> y compare el diagrama de dispersión con su correlación de Pearson.</li>
+<li>Construya un gráfico de líneas con dos rendimientos bursátiles. Identifique un intervalo donde se muevan en sentidos diferentes.</li>
+<li>Entregue el código R, las gráficas y una interpretación breve de cada una, distinguiendo descripción de inferencia.</li>
+</ol>
+</section>
+<section id="consideraciones-de-reproducibilidad" class="level2" data-number="3.16">
+<h2 data-number="3.16" class="anchored" data-anchor-id="consideraciones-de-reproducibilidad"><span class="header-section-number">3.16</span> Consideraciones de reproducibilidad</h2>
+<p>Las bases CSV se mantienen sin transformaciones de sus valores originales. Los gráficos dependen de los archivos incluidos en esta carpeta. Los paquetes opcionales (<code>ggplot2</code>, <code>corrplot</code>, <code>ggcorrplot</code>) se utilizan solo si están instalados; el resto funciona con R base. Los rendimientos bursátiles se presentan en la unidad registrada en el archivo porque no se ha verificado su escala original. Las representaciones interactivas requieren conexión para cargar Plotly desde su CDN.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./distribucion_normal.html" class="pagination-link" aria-label="Práctica computacional 1. Distribución normal">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Práctica computacional 1. Distribución normal</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
