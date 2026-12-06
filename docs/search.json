@@ -1,0 +1,222 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Laboratorio de Estadística Computacional con R",
+    "section": "",
+    "text": "1 Presentación\nEste laboratorio reúne las prácticas computacionales que acompañan el libro Estadística y Probabilidad.\nSu propósito es facilitar la aplicación de conceptos estadísticos mediante programación en R, análisis de datos y simulación computacional.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Presentación</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#objetivos",
+    "href": "index.html#objetivos",
+    "title": "Laboratorio de Estadística Computacional con R",
+    "section": "1.1 Objetivos",
+    "text": "1.1 Objetivos\nLas prácticas están diseñadas para que el estudiante pueda:\n\nAplicar procedimientos estadísticos mediante R.\nReproducir los cálculos desarrollados en el libro.\nAnalizar datos y construir representaciones gráficas.\nRealizar simulaciones para estudiar el comportamiento de variables aleatorias y estimadores.\nInterpretar los resultados obtenidos.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Presentación</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#prácticas-computacionales",
+    "href": "index.html#prácticas-computacionales",
+    "title": "Laboratorio de Estadística Computacional con R",
+    "section": "1.2 Prácticas computacionales",
+    "text": "1.2 Prácticas computacionales\n\n\n\nPráctica\nTema\nRecursos\n\n\n\n\n1\nDistribución normal\nCódigo R y simulaciones\n\n\n2\nCorrelación de Pearson\nCódigo R y Excel\n\n\n3\nPrueba t de Student\nCódigo R y Excel\n\n\n4\nPrueba de chi-cuadrado\nCódigo R y Excel\n\n\n5\nAnálisis de varianza\nCódigo R y Excel",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Presentación</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#desarrollo-de-las-prácticas",
+    "href": "index.html#desarrollo-de-las-prácticas",
+    "title": "Laboratorio de Estadística Computacional con R",
+    "section": "1.3 Desarrollo de las prácticas",
+    "text": "1.3 Desarrollo de las prácticas\nCada práctica contiene un problema estadístico, su implementación en R y actividades para analizar los resultados.\nCuando corresponda, se incorporan simulaciones que permiten modificar parámetros y comparar los resultados experimentales con los valores teóricos.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Presentación</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#recursos-computacionales",
+    "href": "index.html#recursos-computacionales",
+    "title": "Laboratorio de Estadística Computacional con R",
+    "section": "1.4 Recursos computacionales",
+    "text": "1.4 Recursos computacionales\nLos códigos de R y las bases de datos están disponibles en GitHub.\nConsultar los recursos en GitHub",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Presentación</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html",
+    "href": "distribucion_normal.html",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "",
+    "text": "2.1 Objetivo\nCalcular probabilidades asociadas con una variable aleatoria normal mediante R y comparar los resultados teóricos con estimaciones obtenidas por simulación.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#fundamentos-matemáticos",
+    "href": "distribucion_normal.html#fundamentos-matemáticos",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.2 Fundamentos matemáticos",
+    "text": "2.2 Fundamentos matemáticos\nSea \\(X\\) una variable aleatoria con distribución normal:\n\\[\nX \\sim N(\\mu,\\sigma^2)\n\\]\nLa variable normal estándar se obtiene mediante:\n\\[\nZ=\\frac{X-\\mu}{\\sigma}\n\\]\ndonde \\(\\mu\\) representa la media poblacional y \\(\\sigma\\) la desviación estándar.\nEn R, la función pnorm() permite calcular probabilidades acumuladas.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-1.-distribución-normal-estándar",
+    "href": "distribucion_normal.html#problema-1.-distribución-normal-estándar",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.3 Problema 1. Distribución normal estándar",
+    "text": "2.3 Problema 1. Distribución normal estándar\nSea \\(Z\\sim N(0,1)\\).\nCalcule las siguientes probabilidades:\n\n\\(P(Z\\leq 1.5)\\)\n\\(P(Z\\leq 1)\\)\n\\(P(1\\leq Z\\leq 1.5)\\)\n\\(P(0\\leq Z\\leq 2.5)\\)\n\n\n2.3.1 Implementación en R\n\n# Probabilidad acumulada hasta 1.5\npnorm(1.5)\n\n[1] 0.9331928\n\n# Probabilidad acumulada hasta 1\npnorm(1)\n\n[1] 0.8413447\n\n# Probabilidad entre 1 y 1.5\npnorm(1.5) - pnorm(1)\n\n[1] 0.09184805\n\n# Probabilidad entre 0 y 2.5\npnorm(2.5) - pnorm(0)\n\n[1] 0.4937903",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-2.-cálculo-de-probabilidades",
+    "href": "distribucion_normal.html#problema-2.-cálculo-de-probabilidades",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.4 Problema 2. Cálculo de probabilidades",
+    "text": "2.4 Problema 2. Cálculo de probabilidades\nCalcule:\n\n\\(P(0\\leq Z\\leq 0.83)\\)\n\\(P(-1.57\\leq Z\\leq 0)\\)\n\\(P(Z&gt;0.44)\\)\n\\(P(Z&gt;-0.23)\\)\n\n\n# Apartado a\npnorm(0.83) - pnorm(0)\n\n[1] 0.2967306\n\n# Apartado b\npnorm(0) - pnorm(-1.57)\n\n[1] 0.4417924\n\n# Apartado c\n1 - pnorm(0.44)\n\n[1] 0.3299686\n\n# Apartado d\n1 - pnorm(-0.23)\n\n[1] 0.5909541",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-3.-distribución-normal-general",
+    "href": "distribucion_normal.html#problema-3.-distribución-normal-general",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.5 Problema 3. Distribución normal general",
+    "text": "2.5 Problema 3. Distribución normal general\nUna población normal tiene media 20 y desviación estándar 4.\nCalcule:\n\nEl valor estandarizado correspondiente a 25.\nLa proporción de la población entre 20 y 25.\nLa proporción de la población menor que 18.\n\n\nmedia &lt;- 20\ndesviacion &lt;- 4\n\n# Apartado a\nz &lt;- (25 - media) / desviacion\nz\n\n[1] 1.25\n\n# Apartado b\npnorm(25, mean = media, sd = desviacion) -\n  pnorm(20, mean = media, sd = desviacion)\n\n[1] 0.3943502\n\n# Apartado c\npnorm(18, mean = media, sd = desviacion)\n\n[1] 0.3085375",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-4.-distribución-normal-con-media-12.2",
+    "href": "distribucion_normal.html#problema-4.-distribución-normal-con-media-12.2",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.6 Problema 4. Distribución normal con media 12.2",
+    "text": "2.6 Problema 4. Distribución normal con media 12.2\nUna población tiene distribución normal con media 12.2 y desviación estándar 2.5.\nCalcule:\n\nEl valor estandarizado correspondiente a 14.3.\nLa proporción de la población comprendida entre 12.2 y 14.3.\nLa proporción de la población menor que 10.\n\n\n2.6.1 Implementación computacional\n\nmedia &lt;- 12.2\ndesviacion &lt;- 2.5\n\n# a) Estandarización\nz &lt;- (14.3 - media) / desviacion\nz\n\n[1] 0.84\n\n# b) Probabilidad entre 12.2 y 14.3\npnorm(14.3, mean = media, sd = desviacion) -\n  pnorm(12.2, mean = media, sd = desviacion)\n\n[1] 0.2995458\n\n# c) Probabilidad de valores menores que 10\npnorm(10, mean = media, sd = desviacion)\n\n[1] 0.1894297",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-5.-distribución-de-salarios",
+    "href": "distribucion_normal.html#problema-5.-distribución-de-salarios",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.7 Problema 5. Distribución de salarios",
+    "text": "2.7 Problema 5. Distribución de salarios\nUn estudio sobre salarios por hora de integrantes de equipos de mantenimiento de aerolíneas encontró un salario medio de 20.50 dólares y una desviación estándar de 3.50 dólares.\nSuponga que los salarios siguen una distribución normal.\nCalcule la probabilidad de que un trabajador seleccionado aleatoriamente gane:\n\nEntre 20.50 y 24 dólares por hora.\nMás de 24 dólares por hora.\nMenos de 19 dólares por hora.\n\n\n2.7.1 Implementación computacional\n\nmedia &lt;- 20.50\ndesviacion &lt;- 3.50\n\n# a) Entre 20.50 y 24\npnorm(24, mean = media, sd = desviacion) -\n  pnorm(20.50, mean = media, sd = desviacion)\n\n[1] 0.3413447\n\n# b) Más de 24\n1 - pnorm(24, mean = media, sd = desviacion)\n\n[1] 0.1586553\n\n# c) Menos de 19\npnorm(19, mean = media, sd = desviacion)\n\n[1] 0.3341176",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-6.-distribución-de-pesos",
+    "href": "distribucion_normal.html#problema-6.-distribución-de-pesos",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.8 Problema 6. Distribución de pesos",
+    "text": "2.8 Problema 6. Distribución de pesos\nUna variable aleatoria presenta distribución normal con media de 400 libras y desviación estándar de 10 libras.\nCalcule:\n\nLa probabilidad de obtener un valor entre 400 y 415 libras.\nLa probabilidad de obtener un valor entre 395 y 400 libras.\nLa probabilidad de obtener un valor inferior a 395 libras.\n\n\n2.8.1 Implementación computacional\n\nmedia &lt;- 400\ndesviacion &lt;- 10\n\n# a) Entre 400 y 415\npnorm(415, mean = media, sd = desviacion) -\n  pnorm(400, mean = media, sd = desviacion)\n\n[1] 0.4331928\n\n# b) Entre 395 y 400\npnorm(400, mean = media, sd = desviacion) -\n  pnorm(395, mean = media, sd = desviacion)\n\n[1] 0.1914625\n\n# c) Menor que 395\npnorm(395, mean = media, sd = desviacion)\n\n[1] 0.3085375",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#simulación-computacional",
+    "href": "distribucion_normal.html#simulación-computacional",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.9 Simulación computacional",
+    "text": "2.9 Simulación computacional\nVamos a estimar mediante simulación la probabilidad:\n\\[\nP(1\\leq Z\\leq 1.5)\n\\]\nPrimero calculamos su valor teórico y después generamos observaciones aleatorias de una distribución normal estándar.\n\nset.seed(2026)\n\n# Generar 10000 observaciones\ndatos &lt;- rnorm(10000, mean = 0, sd = 1)\n\n# Probabilidad teórica\nprob_teorica &lt;- pnorm(1.5) - pnorm(1)\n\n# Estimación mediante simulación\nprob_simulada &lt;- mean(datos &gt;= 1 & datos &lt;= 1.5)\n\n# Comparación\ndata.frame(\n  Probabilidad_teorica = prob_teorica,\n  Probabilidad_simulada = prob_simulada\n)\n\n  Probabilidad_teorica Probabilidad_simulada\n1           0.09184805                0.0882",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#representación-gráfica",
+    "href": "distribucion_normal.html#representación-gráfica",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.10 Representación gráfica",
+    "text": "2.10 Representación gráfica\n\n# Valores de la distribución normal estándar\nx &lt;- seq(-4, 4, length.out = 1000)\ny &lt;- dnorm(x)\n\n# Límites del intervalo\na &lt;- 1\nb &lt;- 1.5\n\n# Dibujar la curva normal\nplot(x, y,\n     type = \"l\",\n     col = \"darkblue\",\n     lwd = 2,\n     main = \"Distribución normal estándar\",\n     xlab = \"Valores de Z\",\n     ylab = \"Densidad\")\n\n# Calcular el área del intervalo\nx_area &lt;- seq(a, b, length.out = 200)\ny_area &lt;- dnorm(x_area)\n\n# Sombrear el área\npolygon(c(a, x_area, b),\n        c(0, y_area, 0),\n        col = \"lightblue\",\n        border = NA)\n\n# Dibujar nuevamente la curva\nlines(x, y, col = \"darkblue\", lwd = 2)\n\n# Calcular la probabilidad\nprobabilidad &lt;- pnorm(b) - pnorm(a)\n\n# Mostrar el resultado\nlegend(\"topright\",\n       legend = paste(\"Probabilidad =\",\n                      round(probabilidad, 4)),\n       bty = \"n\")\n\n\n\n\n\n\n\nFigure 2.1: Probabilidad bajo la curva normal estándar",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#experimentación-computacional-distribución-normal",
+    "href": "distribucion_normal.html#experimentación-computacional-distribución-normal",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.11 Experimentación computacional: distribución normal",
+    "text": "2.11 Experimentación computacional: distribución normal\n#En esta actividad se estudia cómo cambia la probabilidad de un intervalo al modificar los parámetros de una distribución normal.\nSea:",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#experimentación-computacional-distribución-normal-1",
+    "href": "distribucion_normal.html#experimentación-computacional-distribución-normal-1",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.12 Experimentación computacional: distribución normal",
+    "text": "2.12 Experimentación computacional: distribución normal\n\n## Experimentación computacional: distribución normal\n\nEn esta actividad se estudia cómo cambia la probabilidad de un intervalo al modificar los parámetros de una distribución normal.\n\nSea:\n\n$$\nX \\sim N(\\mu,\\sigma^2)\n$$\n\nLa probabilidad de que $X$ tome valores entre $a$ y $b$ se calcula mediante:\n\n$$\nP(a\\leq X\\leq b)=\n\\Phi\\left(\\frac{b-\\mu}{\\sigma}\\right)-\n\\Phi\\left(\\frac{a-\\mu}{\\sigma}\\right)\n$$\n\n\n::: {.cell}\n\n```{.r .cell-code}\n# label: fig-normal-interactiva\n# warning: false\n# message: false\n:::\n\n# Parámetros de la distribución\nmedia &lt;- 20\ndesviacion &lt;- 4\n\n# Límites del intervalo\na &lt;- 20\nb &lt;- 25\n\n# Valores de la distribución\nx &lt;- seq(media - 4*desviacion,\n         media + 4*desviacion,\n         length.out = 1000)\n\ny &lt;- dnorm(x, mean = media, sd = desviacion)\n\n# Valores del intervalo\nx_area &lt;- seq(a, b, length.out = 200)\n\ny_area &lt;- dnorm(x_area,\n                mean = media,\n                sd = desviacion)\n\n# Calcular la probabilidad\nprobabilidad &lt;- pnorm(b, media, desviacion) -\n                pnorm(a, media, desviacion)\n\n# Construir gráfica interactiva\nfig &lt;- plot_ly()\n\nfig &lt;- fig |&gt;\n  add_lines(\n    x = x,\n    y = y,\n    name = \"Distribución normal\"\n  )\n\nfig &lt;- fig |&gt;\n  add_trace(\n    x = c(a, x_area, b),\n    y = c(0, y_area, 0),\n    type = \"scatter\",\n    mode = \"lines\",\n    fill = \"toself\",\n    name = \"Área de probabilidad\"\n  )\n\nfig &lt;- fig |&gt;\n  layout(\n    title = paste(\n      \"Probabilidad del intervalo =\",\n      round(probabilidad, 4)\n    ),\n    xaxis = list(title = \"Valores de X\"),\n    yaxis = list(title = \"Densidad\")\n  )\n\nfig\n\n2.12.1 12.3. Guardar y visualizar\n\nGuarda con Ctrl + S.\nHaz clic en Render.\nComprueba que aparece la gráfica interactiva.\nPasa el cursor sobre la curva para observar los valores.\n\n\n\n2.12.2 12.4. Actividad para el estudiante\nAgrega debajo de la gráfica:\n### Actividades\n\n1. Modifique la media de 20 a 25 y compare las probabilidades.\n2. Cambie la desviación estándar de 4 a 6.\n3. Modifique los límites del intervalo.\n4. Analice cómo cambia el área bajo la curva.\n5. Explique la relación entre los parámetros y la probabilidad calculada.\nUna aclaración importante: esta versión permite explorar la gráfica con el cursor, pero para cambiar los parámetros el estudiante debe modificar el código y volver a ejecutarlo. Todavía no tiene controles interactivos para modificar la media y la desviación estándar directamente desde la página.\nEn el siguiente paso podemos incorporar controles mediante Shiny, aunque eso requerirá alojar la aplicación en un servicio que ejecute R. GitHub Pages, por sí solo, no puede ejecutar aplicaciones Shiny tradicionales.\n\n\n\n2.12.3 Ahora realiza únicamente el PASO 12\nInstala plotly, incorpora el código y ejecuta Render.\nCuando veas la gráfica interactiva correctamente, escribe OK.\nDespués avanzaremos hacia una de las partes más interesantes del laboratorio: permitir que el estudiante modifique los parámetros desde la página web sin necesidad de utilizar RStudio. # Valores para representar la distribución normal x &lt;- seq(-4, 4, length.out = 1000) y &lt;- dnorm(x)",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#actividades-de-experimentación",
+    "href": "distribucion_normal.html#actividades-de-experimentación",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "10.1 Actividades de experimentación",
+    "text": "10.1 Actividades de experimentación\n\nModifique el tamaño de la muestra a 100, 1000 y 100000 observaciones.\nCompare las probabilidades simuladas con la probabilidad teórica.\nRepita cada experimento varias veces.\nAnalice cómo cambia la variabilidad de las estimaciones al aumentar el tamaño de la muestra.\nExplique por qué las probabilidades simuladas no coinciden necesariamente con el valor teórico.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#recursos-computacionales",
+    "href": "distribucion_normal.html#recursos-computacionales",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "10.2 Recursos computacionales",
+    "text": "10.2 Recursos computacionales",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#recursos-computacionales-1",
+    "href": "distribucion_normal.html#recursos-computacionales-1",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "10.3 Recursos computacionales",
+    "text": "10.3 Recursos computacionales\nPara desarrollar esta práctica, descargue el código R y ejecútelo en RStudio.\nVer y descargar el código R en GitHub\nEl archivo contiene los problemas de distribución normal, sus procedimientos computacionales y actividades de simulación. —",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#quarto",
+    "href": "distribucion_normal.html#quarto",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "10.4 Quarto",
+    "text": "10.4 Quarto\nQuarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see https://quarto.org.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#running-code",
+    "href": "distribucion_normal.html#running-code",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "10.5 Running Code",
+    "text": "10.5 Running Code\nWhen you click the Render button a document will be generated that includes both content and the output of embedded code. You can embed code like this:\n\n1 + 1\n\n[1] 2\n\n\nYou can add options to executable code like this\n\n\n[1] 4\n\n\nEn esta actividad puede modificar la media, la desviación estándar y los límites del intervalo para analizar cómo cambia la probabilidad.\n\n\nThe echo: false option disables the printing of code (only output is displayed).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  }
+]
