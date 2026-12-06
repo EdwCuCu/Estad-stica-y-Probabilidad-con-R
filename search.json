@@ -1,0 +1,342 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Laboratorio de Estadística Computacional",
+    "section": "",
+    "text": "1 Presentación\nEste laboratorio reúne las prácticas computacionales que acompañan el libro Estadística y Probabilidad.\nSu propósito es facilitar la aplicación de conceptos estadísticos mediante programación en R, análisis de datos y simulación computacional.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Presentación</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#objetivos",
+    "href": "index.html#objetivos",
+    "title": "Laboratorio de Estadística Computacional",
+    "section": "1.1 Objetivos",
+    "text": "1.1 Objetivos\nLas prácticas están diseñadas para que el estudiante pueda:\n\nAplicar procedimientos estadísticos mediante R.\nReproducir los cálculos desarrollados en el libro.\nAnalizar datos y construir representaciones gráficas.\nRealizar simulaciones para estudiar el comportamiento de variables aleatorias y estimadores.\nInterpretar los resultados obtenidos.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Presentación</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#prácticas-computacionales",
+    "href": "index.html#prácticas-computacionales",
+    "title": "Laboratorio de Estadística Computacional",
+    "section": "1.2 Prácticas computacionales",
+    "text": "1.2 Prácticas computacionales\n\n\n\nPráctica\nTema\nRecursos\n\n\n\n\n1\nDistribución normal\nCódigo R y simulaciones\n\n\n2\nCorrelación de Pearson\nCódigo R y Excel\n\n\n3\nPrueba t de Student\nCódigo R y Excel\n\n\n4\nPrueba de chi-cuadrado\nCódigo R y Excel\n\n\n5\nAnálisis de varianza\nCódigo R y Excel",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Presentación</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#desarrollo-de-las-prácticas",
+    "href": "index.html#desarrollo-de-las-prácticas",
+    "title": "Laboratorio de Estadística Computacional",
+    "section": "1.3 Desarrollo de las prácticas",
+    "text": "1.3 Desarrollo de las prácticas\nCada práctica contiene un problema estadístico, su implementación en R y actividades para analizar los resultados.\nCuando corresponda, se incorporan simulaciones que permiten modificar parámetros y comparar los resultados experimentales con los valores teóricos.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Presentación</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#recursos-computacionales",
+    "href": "index.html#recursos-computacionales",
+    "title": "Laboratorio de Estadística Computacional",
+    "section": "1.4 Recursos computacionales",
+    "text": "1.4 Recursos computacionales\nLos códigos de R y las bases de datos están disponibles en GitHub.\nConsultar los recursos en GitHub",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Presentación</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html",
+    "href": "distribucion_normal.html",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "",
+    "text": "2.1 Objetivo\nCalcular probabilidades asociadas con una variable aleatoria normal mediante R y comparar los resultados teóricos con estimaciones obtenidas por simulación.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#fundamentos-matemáticos",
+    "href": "distribucion_normal.html#fundamentos-matemáticos",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.2 Fundamentos matemáticos",
+    "text": "2.2 Fundamentos matemáticos\nSea (X) una variable aleatoria con distribución normal:\n[ X N(,^2) ]\nLa variable normal estándar se obtiene mediante:\n[ Z= ]\ndonde () representa la media poblacional y () la desviación estándar.\nEn R, la función pnorm() permite calcular probabilidades acumuladas.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-1.-distribución-normal-estándar",
+    "href": "distribucion_normal.html#problema-1.-distribución-normal-estándar",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.3 Problema 1. Distribución normal estándar",
+    "text": "2.3 Problema 1. Distribución normal estándar\nSea (ZN(0,1)).\nCalcule las siguientes probabilidades:\n\n(P(Z))\n(P(Z))\n(P(1Z))\n(P(0Z))\n\n\n2.3.1 Implementación en R\n\n# Probabilidad acumulada hasta 1.5\npnorm(1.5)\n\n[1] 0.9331928\n\n\n\n# Probabilidad acumulada hasta 1\npnorm(1)\n\n[1] 0.8413447\n\n\n\n# Probabilidad entre 1 y 1.5\npnorm(1.5) - pnorm(1)\n\n[1] 0.09184805\n\n\n\n# Probabilidad entre 0 y 2.5\npnorm(2.5) - pnorm(0)\n\n[1] 0.4937903",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-2.-cálculo-de-probabilidades",
+    "href": "distribucion_normal.html#problema-2.-cálculo-de-probabilidades",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.4 Problema 2. Cálculo de probabilidades",
+    "text": "2.4 Problema 2. Cálculo de probabilidades\nCalcule:\n\n(P(0Z))\n(P(-1.57Z))\n(P(Z&gt;0.44))\n(P(Z&gt;-0.23))\n\n\n# Apartado a\npnorm(0.83) - pnorm(0)\n\n[1] 0.2967306\n\n\n\n# Apartado b\npnorm(0) - pnorm(-1.57)\n\n[1] 0.4417924\n\n\n\n# Apartado c\n1 - pnorm(0.44)\n\n[1] 0.3299686\n\n\n\n# Apartado d\n1 - pnorm(-0.23)\n\n[1] 0.5909541",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-3.-distribución-normal-general",
+    "href": "distribucion_normal.html#problema-3.-distribución-normal-general",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.5 Problema 3. Distribución normal general",
+    "text": "2.5 Problema 3. Distribución normal general\nUna población normal tiene media 20 y desviación estándar 4.\nCalcule:\n\nEl valor estandarizado correspondiente a 25.\nLa proporción de la población entre 20 y 25.\nLa proporción de la población menor que 18.\n\n\nmedia &lt;- 20\ndesviacion &lt;- 4\n\n# Apartado a\nz &lt;- (25 - media) / desviacion\nz\n\n[1] 1.25\n\n\n\n# Apartado b\npnorm(25, mean = media, sd = desviacion) -\n  pnorm(20, mean = media, sd = desviacion)\n\n[1] 0.3943502\n\n\n\n# Apartado c\npnorm(18, mean = media, sd = desviacion)\n\n[1] 0.3085375",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-4.-distribución-normal-con-media-12.2",
+    "href": "distribucion_normal.html#problema-4.-distribución-normal-con-media-12.2",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.6 Problema 4. Distribución normal con media 12.2",
+    "text": "2.6 Problema 4. Distribución normal con media 12.2\nUna población tiene distribución normal con media 12.2 y desviación estándar 2.5.\nCalcule:\n\nEl valor estandarizado correspondiente a 14.3.\nLa proporción de la población comprendida entre 12.2 y 14.3.\nLa proporción de la población menor que 10.\n\n\n2.6.1 Implementación computacional\n\nmedia &lt;- 12.2\ndesviacion &lt;- 2.5\n\n# a) Estandarización\nz &lt;- (14.3 - media) / desviacion\nz\n\n[1] 0.84\n\n\n\n# b) Probabilidad entre 12.2 y 14.3\npnorm(14.3, mean = media, sd = desviacion) -\n  pnorm(12.2, mean = media, sd = desviacion)\n\n[1] 0.2995458\n\n\n\n# c) Probabilidad de valores menores que 10\npnorm(10, mean = media, sd = desviacion)\n\n[1] 0.1894297",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-5.-distribución-de-salarios",
+    "href": "distribucion_normal.html#problema-5.-distribución-de-salarios",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.7 Problema 5. Distribución de salarios",
+    "text": "2.7 Problema 5. Distribución de salarios\nUn estudio sobre salarios por hora de integrantes de equipos de mantenimiento de aerolíneas encontró un salario medio de 20.50 dólares y una desviación estándar de 3.50 dólares.\nSuponga que los salarios siguen una distribución normal.\nCalcule la probabilidad de que un trabajador seleccionado aleatoriamente gane:\n\nEntre 20.50 y 24 dólares por hora.\nMás de 24 dólares por hora.\nMenos de 19 dólares por hora.\n\n\n2.7.1 Implementación computacional\n\nmedia &lt;- 20.50\ndesviacion &lt;- 3.50\n\n# a) Entre 20.50 y 24\npnorm(24, mean = media, sd = desviacion) -\n  pnorm(20.50, mean = media, sd = desviacion)\n\n[1] 0.3413447\n\n\n\n# b) Más de 24\n1 - pnorm(24, mean = media, sd = desviacion)\n\n[1] 0.1586553\n\n\n\n# c) Menos de 19\npnorm(19, mean = media, sd = desviacion)\n\n[1] 0.3341176",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#problema-6.-distribución-de-pesos",
+    "href": "distribucion_normal.html#problema-6.-distribución-de-pesos",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.8 Problema 6. Distribución de pesos",
+    "text": "2.8 Problema 6. Distribución de pesos\nUna variable aleatoria presenta distribución normal con media de 400 libras y desviación estándar de 10 libras.\nCalcule:\n\nLa probabilidad de obtener un valor entre 400 y 415 libras.\nLa probabilidad de obtener un valor entre 395 y 400 libras.\nLa probabilidad de obtener un valor inferior a 395 libras.\n\n\n2.8.1 Implementación computacional\n\nmedia &lt;- 400\ndesviacion &lt;- 10\n\n# a) Entre 400 y 415\npnorm(415, mean = media, sd = desviacion) -\n  pnorm(400, mean = media, sd = desviacion)\n\n[1] 0.4331928\n\n\n\n# b) Entre 395 y 400\npnorm(400, mean = media, sd = desviacion) -\n  pnorm(395, mean = media, sd = desviacion)\n\n[1] 0.1914625\n\n\n\n# c) Menor que 395\npnorm(395, mean = media, sd = desviacion)\n\n[1] 0.3085375",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#simulación-computacional",
+    "href": "distribucion_normal.html#simulación-computacional",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.9 Simulación computacional",
+    "text": "2.9 Simulación computacional\nVamos a estimar mediante simulación la probabilidad:\n[ P(1Z) ]\nPrimero calculamos su valor teórico y después generamos observaciones aleatorias de una distribución normal estándar.\n\nset.seed(2026)\n\n# Generar 10000 observaciones\ndatos &lt;- rnorm(10000, mean = 0, sd = 1)\n\n# Probabilidad teórica\nprob_teorica &lt;- pnorm(1.5) - pnorm(1)\n\n# Estimación mediante simulación\nprob_simulada &lt;- mean(datos &gt;= 1 & datos &lt;= 1.5)\n\n# Comparación\ndata.frame(\n  Probabilidad_teorica = prob_teorica,\n  Probabilidad_simulada = prob_simulada\n)\n\n  Probabilidad_teorica Probabilidad_simulada\n1           0.09184805                0.0882",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#representación-gráfica",
+    "href": "distribucion_normal.html#representación-gráfica",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.10 Representación gráfica",
+    "text": "2.10 Representación gráfica\n\n# Valores de la distribución normal estándar\nx &lt;- seq(-4, 4, length.out = 1000)\ny &lt;- dnorm(x)\n\n# Límites del intervalo\na &lt;- 1\nb &lt;- 1.5\n\n# Dibujar la curva normal\nplot(x, y,\n     type = \"l\",\n     col = \"darkblue\",\n     lwd = 2,\n     main = \"Distribución normal estándar\",\n     xlab = \"Valores de Z\",\n     ylab = \"Densidad\")\n\n# Calcular el área del intervalo\nx_area &lt;- seq(a, b, length.out = 200)\ny_area &lt;- dnorm(x_area)\n\n# Sombrear el área\npolygon(c(a, x_area, b),\n        c(0, y_area, 0),\n        col = \"lightblue\",\n        border = NA)\n\n# Dibujar nuevamente la curva\nlines(x, y, col = \"darkblue\", lwd = 2)\n\n# Calcular la probabilidad\nprobabilidad &lt;- pnorm(b) - pnorm(a)\n\n# Mostrar el resultado\nlegend(\"topright\",\n       legend = paste(\"Probabilidad =\",\n                      round(probabilidad, 4)),\n       bty = \"n\")",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#exploración-interactiva-de-la-distribución-normal",
+    "href": "distribucion_normal.html#exploración-interactiva-de-la-distribución-normal",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.11 Exploración interactiva de la distribución normal",
+    "text": "2.11 Exploración interactiva de la distribución normal\nModifique la media, la desviación estándar y los límites del intervalo para observar los cambios en la curva y en la probabilidad acumulada.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#actividades-de-experimentación",
+    "href": "distribucion_normal.html#actividades-de-experimentación",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.12 Actividades de experimentación",
+    "text": "2.12 Actividades de experimentación\n\nModifique el tamaño de la muestra a 100, 1000 y 100000 observaciones.\nCompare las probabilidades simuladas con la probabilidad teórica.\nRepita cada experimento y examine la variabilidad de las estimaciones.\nExplique cómo cambia la precisión de la estimación al aumentar el tamaño de la muestra.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "distribucion_normal.html#recursos-computacionales",
+    "href": "distribucion_normal.html#recursos-computacionales",
+    "title": "2  Práctica computacional 1. Distribución normal",
+    "section": "2.13 Recursos computacionales",
+    "text": "2.13 Recursos computacionales\nPara reproducir los cálculos puede consultar el código R de la práctica.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Práctica computacional 1. Distribución normal</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html",
+    "href": "graficas_descriptivas.html",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "",
+    "text": "3.1 Propósito\nReconocer la estructura de las bases de datos y distinguir las variables según su naturaleza antes de elegir una representación gráfica. El laboratorio retoma los ejemplos del código R suministrado y los amplía con representaciones complementarias y una exploración interactiva.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#preparación-de-los-datos",
+    "href": "graficas_descriptivas.html#preparación-de-los-datos",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.2 Preparación de los datos",
+    "text": "3.2 Preparación de los datos\nGuarde los archivos CSV suministrados en la misma carpeta que este documento. Los datos se importan sin modificar sus valores.\n\nlatinos &lt;- read.csv(\"Latinos.csv\", check.names = FALSE)\nautos &lt;- read.csv(\"mtcars.csv\", check.names = FALSE)\nindices &lt;- read.csv(\"indices_bursatiles_retornos_2020.csv\", check.names = FALSE)\nconteo_paises &lt;- read.csv(\"Corredores_Latinos_por_Pais.csv\", check.names = FALSE)\n\n# Comprobar dimensiones y nombres de variables\nlapply(list(Latinos = latinos, Autos = autos, Indices = indices), dim)\n\n$Latinos\n[1] 28  6\n\n$Autos\n[1] 32 12\n\n$Indices\n[1] 72  7\n\nnames(latinos)\n\n[1] \"Corredor\"           \"Lugar en que llego\" \"Sexo\"              \n[4] \"Edad\"               \"Pais\"               \"Tiempo\"            \n\nnames(autos)\n\n [1] \"Modelo\" \"mpg\"    \"cyl\"    \"disp\"   \"hp\"     \"drat\"   \"wt\"     \"qsec\"  \n [9] \"vs\"     \"am\"     \"gear\"   \"carb\"  \n\nnames(indices)\n\n[1] \"Date\"  \"FCHI\"  \"GDAXI\" \"IBEX\"  \"NDX\"   \"N225\"  \"STI\"",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#identificación-de-variables",
+    "href": "graficas_descriptivas.html#identificación-de-variables",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.3 Identificación de variables",
+    "text": "3.3 Identificación de variables\nLa selección de una gráfica depende del tipo de variable y de la pregunta estadística. En latinos, Pais y Sexo son cualitativas nominales, mientras que Edad y Tiempo son cuantitativas. El campo Corredor se trata como identificador, no como medida continua. En autos, Modelo identifica vehículos y las demás columnas contienen atributos numéricos; algunas, como cyl o gear, representan categorías codificadas numéricamente. En indices, Date ordena temporalmente las observaciones y las restantes columnas contienen rendimientos de distintos índices.\n\n# Revisar clases importadas\nstr(latinos)\n\n'data.frame':   28 obs. of  6 variables:\n $ Corredor          : int  8713 15726 2504 5617 12955 23003 4447 13184 8622 20137 ...\n $ Lugar en que llego: int  8915 16010 2596 5768 13208 23373 4579 13440 8823 20481 ...\n $ Sexo              : chr  \"Male\" \"Male\" \"Male\" \"Female\" ...\n $ Edad              : int  41 44 27 40 51 18 42 31 20 72 ...\n $ Pais              : chr  \"BRA\" \"MEX\" \"MEX\" \"MEX\" ...\n $ Tiempo            : num  249 284 207 232 269 ...\n\nstr(autos)\n\n'data.frame':   32 obs. of  12 variables:\n $ Modelo: chr  \"Mazda RX4\" \"Mazda RX4 Wag\" \"Datsun 710\" \"Hornet 4 Drive\" ...\n $ mpg   : num  21 21 22.8 21.4 18.7 18.1 14.3 24.4 22.8 19.2 ...\n $ cyl   : int  6 6 4 6 8 6 8 4 4 6 ...\n $ disp  : num  160 160 108 258 360 ...\n $ hp    : int  110 110 93 110 175 105 245 62 95 123 ...\n $ drat  : num  3.9 3.9 3.85 3.08 3.15 2.76 3.21 3.69 3.92 3.92 ...\n $ wt    : num  2.62 2.88 2.32 3.21 3.44 ...\n $ qsec  : num  16.5 17 18.6 19.4 17 ...\n $ vs    : int  0 0 1 1 0 1 0 1 1 1 ...\n $ am    : int  1 1 1 0 0 0 0 0 0 0 ...\n $ gear  : int  4 4 4 3 3 3 3 4 4 4 ...\n $ carb  : int  4 4 1 1 2 1 4 2 2 4 ...\n\nstr(indices)\n\n'data.frame':   72 obs. of  7 variables:\n $ Date : chr  \"1/6/2020\" \"1/7/2020\" \"1/8/2020\" \"1/9/2020\" ...\n $ FCHI : num  0.523 -0.0206 0.3097 0.1913 -0.0901 ...\n $ GDAXI: num  -0.9252 0.7577 0.7033 1.3044 -0.0871 ...\n $ IBEX : num  -0.1218 -0.22 0.121 -0.1001 -0.0856 ...\n $ NDX  : num  1.5809 -0.0234 0.7424 0.8631 -0.2561 ...\n $ N225 : num  -1.928 1.586 -1.586 2.28 0.465 ...\n $ STI  : num  -0.1112 0.8969 -0.0607 0.049 0.2605 ...\n\n# Preparar fecha para posteriores gráficos de líneas\nindices$Date &lt;- as.Date(indices$Date, format = \"%m/%d/%Y\")\nstopifnot(!anyNA(indices$Date))\n\n# Resúmenes exploratorios\nsummary(latinos[c(\"Edad\", \"Tiempo\")])\n\n      Edad           Tiempo     \n Min.   :18.00   Min.   :182.8  \n 1st Qu.:30.25   1st Qu.:231.5  \n Median :40.50   Median :261.3  \n Mean   :38.50   Mean   :265.7  \n 3rd Qu.:46.00   3rd Qu.:290.5  \n Max.   :72.00   Max.   :408.3  \n\ntable(latinos$Pais)\n\n\nARG BRA MEX PER \n  3   4  15   6 \n\nsummary(autos[c(\"mpg\", \"hp\", \"wt\")])\n\n      mpg              hp              wt       \n Min.   :10.40   Min.   : 52.0   Min.   :1.513  \n 1st Qu.:15.43   1st Qu.: 96.5   1st Qu.:2.581  \n Median :19.20   Median :123.0   Median :3.325  \n Mean   :20.09   Mean   :146.7   Mean   :3.217  \n 3rd Qu.:22.80   3rd Qu.:180.0   3rd Qu.:3.610  \n Max.   :33.90   Max.   :335.0   Max.   :5.424  \n\nrange(indices$Date)\n\n[1] \"2020-01-06\" \"2020-04-30\"",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#actividad-inicial",
+    "href": "graficas_descriptivas.html#actividad-inicial",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.4 Actividad inicial",
+    "text": "3.4 Actividad inicial\n\nIdentifique dos variables cualitativas y dos cuantitativas en las bases disponibles.\nExplique por qué Corredor no debería representarse mediante un histograma, aunque esté almacenada como número.\nDetermine qué variable utilizaría en el eje horizontal de un gráfico de líneas de rendimientos bursátiles y justifique su elección.\nDistinga entre la variable cyl de autos y una medida cuantitativa continua como wt.\n\nNota sobre los datos: Estudiantes_d.xlsx se incorporará en una etapa posterior como base de reconstrucción didáctica, con su procedencia y supuestos explícitos. No se confunde con datos originales verificados.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#gráficos-de-barras",
+    "href": "graficas_descriptivas.html#gráficos-de-barras",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.5 Gráficos de barras",
+    "text": "3.5 Gráficos de barras\nUn gráfico de barras representa frecuencias o valores resumidos de categorías. La altura de cada barra debe corresponder a una magnitud claramente definida; las categorías se disponen en un eje discreto y las barras se presentan separadas. Para comparar países en la base Latinos, primero contamos los corredores registrados por país.\n\n3.5.1 Frecuencias absolutas por país\n\nfrecuencias_pais &lt;- table(latinos$Pais)\nfrecuencias_pais\n\n\nARG BRA MEX PER \n  3   4  15   6 \n\nbarplot(frecuencias_pais,\n        main = \"Corredores registrados por país\",\n        xlab = \"País\", ylab = \"Frecuencia absoluta\",\n        col = \"steelblue\", ylim = c(0, max(frecuencias_pais) * 1.2))\n\n\n\n\n\n\n\n\nInterpretación. Cada barra indica cuántos corredores de la base pertenecen a un país. La gráfica describe estos 28 registros; no permite inferir la distribución de todos los corredores latinoamericanos.\n\n\n3.5.2 Frecuencias relativas\nLas frecuencias relativas se obtienen al dividir cada frecuencia absoluta entre el número total de registros. Su suma debe ser uno.\n\nproporciones_pais &lt;- prop.table(frecuencias_pais)\nround(proporciones_pais, 3)\n\n\n  ARG   BRA   MEX   PER \n0.107 0.143 0.536 0.214 \n\nbarplot(100 * proporciones_pais,\n        main = \"Distribución porcentual por país\",\n        xlab = \"País\", ylab = \"Porcentaje (%)\",\n        col = \"skyblue\", ylim = c(0, max(100 * proporciones_pais) * 1.2))\n\n\n\n\n\n\n\n\n\n\n3.5.3 Barras con ggplot2\nEl siguiente ejemplo reproduce las frecuencias absolutas. Requiere tener instalado el paquete ggplot2 antes de ejecutar el documento.\n\nif (requireNamespace(\"ggplot2\", quietly = TRUE)) {\n  library(ggplot2)\n  ggplot(latinos, aes(x = Pais)) +\n    geom_bar(fill = \"steelblue\", color = \"white\") +\n    labs(title = \"Corredores registrados por país\",\n         x = \"País\", y = \"Frecuencia absoluta\") +\n    theme_classic()\n} else {\n  cat(\"Para reproducir este gráfico instale ggplot2 con install.packages('ggplot2').\")\n}\n\n\n\n\n\n\n\n\n\n\n3.5.4 Comprobación con la tabla suministrada\nEl archivo Corredores_Latinos_por_Pais.csv proporciona un resumen de frecuencias. Comparamos su columna de conteos con el cálculo directo sobre los registros individuales, sin modificar ninguna de las dos fuentes.\n\ncomparacion &lt;- merge(\n  data.frame(Pais = names(frecuencias_pais), calculado = as.integer(frecuencias_pais)),\n  conteo_paises[, c(\"Pais\", \"total_por_Pais\")],\n  by = \"Pais\", all = TRUE\n)\ncomparacion$coinciden &lt;- with(comparacion, calculado == total_por_Pais)\ncomparacion\n\n  Pais calculado total_por_Pais coinciden\n1  ARG         3              3      TRUE\n2  BRA         4              4      TRUE\n3  MEX        15             15      TRUE\n4  PER         6              6      TRUE\n\n\n\n\n3.5.5 Actividad de interpretación\n\n¿Qué país presenta la mayor frecuencia absoluta? ¿Qué porcentaje del conjunto representa?\n¿Por qué el eje vertical de la primera gráfica debe llamarse «Frecuencia absoluta» y no «Frecuencia relativa»?\nCompare las gráficas de frecuencias absolutas y porcentajes. ¿Cambian el orden de los países? Justifique.\n¿Sería apropiado representar Tiempo mediante un gráfico de barras con una barra por cada valor observado? Proponga una alternativa y explique por qué.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#gráficos-circulares",
+    "href": "graficas_descriptivas.html#gráficos-circulares",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.6 Gráficos circulares",
+    "text": "3.6 Gráficos circulares\nUn gráfico circular representa la distribución de un total entre categorías mutuamente excluyentes. Cada sector tiene un ángulo proporcional a su frecuencia relativa. Si la categoría \\(i\\) tiene frecuencia \\(f_i\\) y el total es \\(n\\), su porcentaje es \\(100f_i/n\\) y su ángulo central es \\(360f_i/n\\) grados.\nEn este ejemplo utilizamos la variable Pais de Latinos.csv. El gráfico describe la composición de los 28 registros disponibles, no la participación de cada país en una población más amplia.\n\n3.6.1 Cálculo de porcentajes y ángulos\n\nfrecuencias_pais &lt;- table(latinos$Pais)\nporcentajes_pais &lt;- 100 * prop.table(frecuencias_pais)\nangulos_pais &lt;- 360 * prop.table(frecuencias_pais)\nresumen_circular &lt;- data.frame(\n  Pais = names(frecuencias_pais),\n  Frecuencia = as.integer(frecuencias_pais),\n  Porcentaje = round(as.numeric(porcentajes_pais), 2),\n  Angulo_grados = round(as.numeric(angulos_pais), 2)\n)\nresumen_circular\n\n  Pais Frecuencia Porcentaje Angulo_grados\n1  ARG          3      10.71         38.57\n2  BRA          4      14.29         51.43\n3  MEX         15      53.57        192.86\n4  PER          6      21.43         77.14\n\nsum(porcentajes_pais)\n\n[1] 100\n\nsum(angulos_pais)\n\n[1] 360\n\n\n\n\n3.6.2 Gráfico circular con R base\n\netiquetas &lt;- paste0(names(frecuencias_pais), \" (\",\n                    round(porcentajes_pais, 1), \" %)\")\npie(frecuencias_pais,\n    labels = etiquetas,\n    col = c(\"#4477AA\", \"#66CCEE\", \"#228833\", \"#CCBB44\"),\n    main = \"Distribución de corredores por país\")\n\n\n\n\n\n\n\n\nInterpretación. El tamaño de cada sector corresponde a la proporción de registros de ese país. Las etiquetas muestran porcentajes calculados a partir de las frecuencias, no de una estimación poblacional.\n\n\n3.6.3 Gráfico circular con ggplot2\nEn ggplot2, el gráfico circular se construye mediante barras apiladas y una transformación a coordenadas polares. Este ejemplo es opcional: si el paquete no está instalado, el resto del laboratorio puede seguir ejecutándose.\n\nif (requireNamespace(\"ggplot2\", quietly = TRUE)) {\n  datos_pie &lt;- data.frame(\n    Pais = names(frecuencias_pais),\n    Frecuencia = as.integer(frecuencias_pais)\n  )\n  ggplot2::ggplot(datos_pie,\n                  ggplot2::aes(x = \"\", y = Frecuencia, fill = Pais)) +\n    ggplot2::geom_col(width = 1, color = \"white\") +\n    ggplot2::coord_polar(theta = \"y\") +\n    ggplot2::theme_void() +\n    ggplot2::labs(title = \"Distribución de corredores por país\", fill = \"País\")\n} else {\n  cat(\"Gráfico opcional: instale ggplot2 para reproducirlo.\")\n}\n\n\n\n\n\n\n\n\n\n\n3.6.4 ¿Cuándo conviene usar barras en lugar de sectores?\nLos gráficos circulares permiten reconocer la participación de cada categoría en un total, especialmente cuando hay pocas categorías. Sin embargo, cuando interesa comparar diferencias pequeñas entre frecuencias, las barras facilitan la lectura porque comparten una escala común. Para la misma base, contraste las gráficas de barras de la sección anterior con los sectores de esta sección.\n\n\n3.6.5 Actividad de interpretación\n\nA partir de la tabla, identifique el país con mayor participación e indique su frecuencia, porcentaje y ángulo central.\nCompruebe manualmente el porcentaje y el ángulo de uno de los países utilizando las fórmulas presentadas.\nExplique por qué los porcentajes suman 100 % y los ángulos suman 360 grados, salvo pequeñas diferencias debidas al redondeo de la tabla.\nCompare la precisión con la que puede identificar diferencias entre países en el gráfico circular y en el gráfico de barras. ¿Cuál utilizaría para comunicar los resultados y por qué?\n¿Sería correcto construir un gráfico circular con los valores individuales de Tiempo? Justifique su respuesta.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#histogramas",
+    "href": "graficas_descriptivas.html#histogramas",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.7 Histogramas",
+    "text": "3.7 Histogramas\nEl histograma agrupa observaciones cuantitativas en intervalos contiguos. La elección del número de clases modifica la apariencia de la distribución; no cambia las observaciones. Cuando los intervalos tienen anchuras diferentes, el área —no la altura— debe representar la frecuencia.\n\nhist(latinos$Tiempo, breaks = 8, col = \"skyblue\", border = \"white\",\n     main = \"Distribución de los tiempos\", xlab = \"Tiempo\", ylab = \"Frecuencia\")\n\n\n\n\n\n\n\n\n\nif (requireNamespace(\"ggplot2\", quietly = TRUE)) {\n  ggplot2::ggplot(latinos, ggplot2::aes(x = Tiempo)) +\n    ggplot2::geom_histogram(bins = 8, fill = \"#457b9d\", color = \"white\") +\n    ggplot2::labs(title = \"Tiempos de corredores\", x = \"Tiempo\", y = \"Frecuencia\") +\n    ggplot2::theme_classic()\n}\n\n\n\n\n\n\n\n\nActividad. Compare histogramas con 5, 8 y 12 clases. ¿Qué características permanecen y cuáles dependen de la agrupación? Calcule la mediana e identifique observaciones alejadas del centro.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#polígono-de-frecuencias",
+    "href": "graficas_descriptivas.html#polígono-de-frecuencias",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.8 Polígono de frecuencias",
+    "text": "3.8 Polígono de frecuencias\nEl polígono une las marcas de clase con sus frecuencias. A diferencia del gráfico de líneas temporales, aquí el eje horizontal corresponde a intervalos de una variable cuantitativa.\n\nh &lt;- hist(latinos$Tiempo, breaks = 8, plot = FALSE)\nplot(h$mids, h$counts, type = \"b\", pch = 19, col = \"#236b8e\",\n     xlab = \"Marca de clase (tiempo)\", ylab = \"Frecuencia\",\n     main = \"Polígono de frecuencias\")\n\n\n\n\n\n\n\n\nActividad. Compare el polígono con el histograma anterior. Explique por qué sus puntos deben ubicarse en las marcas de clase y no en los límites.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#ojiva-o-curva-de-frecuencia-acumulada",
+    "href": "graficas_descriptivas.html#ojiva-o-curva-de-frecuencia-acumulada",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.9 Ojiva o curva de frecuencia acumulada",
+    "text": "3.9 Ojiva o curva de frecuencia acumulada\nLa ojiva muestra cuántas observaciones se encuentran por debajo o hasta un límite de clase. Su versión relativa permite leer porcentajes acumulados.\n\nh &lt;- hist(latinos$Tiempo, breaks = 8, plot = FALSE)\nlimites &lt;- c(h$breaks[1], h$breaks[-1])\nacumuladas &lt;- c(0, cumsum(h$counts))\nplot(limites, acumuladas, type = \"b\", pch = 19, col = \"#2a8b67\",\n     xlab = \"Límite superior del intervalo\", ylab = \"Frecuencia acumulada\",\n     main = \"Ojiva de tiempos\", ylim = c(0, length(latinos$Tiempo)))\n\n\n\n\n\n\n\n\n\nplot(limites, 100 * acumuladas / sum(h$counts), type = \"b\", pch = 19,\n     xlab = \"Límite superior del intervalo\", ylab = \"Porcentaje acumulado (%)\",\n     main = \"Ojiva porcentual\", ylim = c(0, 100))\n\n\n\n\n\n\n\n\nActividad. Determine el porcentaje aproximado de corredores cuyo tiempo no supera un límite de clase elegido. Compare esa lectura con el cálculo directo mean(latinos$Tiempo &lt;= limite) * 100.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#diagramas-de-caja-y-bigotes",
+    "href": "graficas_descriptivas.html#diagramas-de-caja-y-bigotes",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.10 Diagramas de caja y bigotes",
+    "text": "3.10 Diagramas de caja y bigotes\nLa caja representa los cuartiles primero y tercero, y la línea interior corresponde a la mediana. Los bigotes de boxplot() se extienden hasta observaciones situadas dentro de 1,5 veces el rango intercuartílico desde los cuartiles; los valores exteriores se dibujan por separado. No deben interpretarse automáticamente como errores.\n\nboxplot(latinos$Tiempo, col = \"#b7d7e8\", ylab = \"Tiempo\",\n        main = \"Distribución general de los tiempos\")\n\n\n\n\n\n\n\nboxplot(Tiempo ~ Pais, data = latinos, col = \"#c9e4d1\",\n        xlab = \"País\", ylab = \"Tiempo\", main = \"Tiempos por país\")\n\n\n\n\n\n\n\n\n\nif (requireNamespace(\"ggplot2\", quietly = TRUE)) {\n  ggplot2::ggplot(latinos, ggplot2::aes(x = Pais, y = Tiempo, fill = Pais)) +\n    ggplot2::geom_boxplot() + ggplot2::theme_classic() +\n    ggplot2::labs(title = \"Tiempos por país\", x = \"País\", y = \"Tiempo\") +\n    ggplot2::guides(fill = \"none\")\n}\n\n\n\n\n\n\n\n\nActividad. Compare las medianas y la dispersión por país. Considere el tamaño de cada grupo antes de interpretar diferencias entre cajas.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#diagramas-de-dispersión",
+    "href": "graficas_descriptivas.html#diagramas-de-dispersión",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.11 Diagramas de dispersión",
+    "text": "3.11 Diagramas de dispersión\nUn diagrama de dispersión muestra pares de observaciones y permite examinar forma, dirección y dispersión de una asociación. Una relación visual no demuestra causalidad.\n\nplot(latinos$Edad, latinos$Tiempo, pch = 19, col = \"#cf6a56\",\n     xlab = \"Edad\", ylab = \"Tiempo\", main = \"Edad y tiempo\")\n\n\n\n\n\n\n\nplot(autos$wt, autos$mpg, pch = 19, col = \"#457b9d\",\n     xlab = \"Peso del vehículo (wt)\", ylab = \"Rendimiento (mpg)\",\n     main = \"Peso y rendimiento de combustible\")\n\n\n\n\n\n\n\n\n\nif (requireNamespace(\"ggplot2\", quietly = TRUE)) {\n  ggplot2::ggplot(latinos, ggplot2::aes(x = Edad, y = Tiempo)) +\n    ggplot2::geom_point(color = \"#cf6a56\") + ggplot2::theme_classic() +\n    ggplot2::labs(title = \"Edad y tiempo\", x = \"Edad\", y = \"Tiempo\")\n}\n\n\n\n\n\n\n\n\n\n3.11.1 Matriz de diagramas de dispersión\n\npairs(autos[, c(\"mpg\", \"disp\", \"hp\", \"wt\", \"qsec\")],\n      pch = 19, cex = 0.5, main = \"Relaciones entre características de vehículos\")\n\n\n\n\n\n\n\n\nActividad. Describa la asociación entre wt y mpg. Identifique una pareja de variables con asociación menos clara y explique qué información adicional sería necesaria para estudiarla.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#matrices-de-correlación",
+    "href": "graficas_descriptivas.html#matrices-de-correlación",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.12 Matrices de correlación",
+    "text": "3.12 Matrices de correlación\nLa correlación de Pearson cuantifica la dirección e intensidad de la asociación lineal entre variables numéricas. No debe aplicarse indiscriminadamente a códigos que representan categorías. Por ello seleccionamos cinco medidas cuantitativas de mtcars.\n\nvariables_autos &lt;- autos[, c(\"mpg\", \"disp\", \"hp\", \"wt\", \"qsec\")]\nmatriz_cor &lt;- cor(variables_autos, use = \"complete.obs\", method = \"pearson\")\nround(matriz_cor, 2)\n\n       mpg  disp    hp    wt  qsec\nmpg   1.00 -0.85 -0.78 -0.87  0.42\ndisp -0.85  1.00  0.79  0.89 -0.43\nhp   -0.78  0.79  1.00  0.66 -0.71\nwt   -0.87  0.89  0.66  1.00 -0.17\nqsec  0.42 -0.43 -0.71 -0.17  1.00\n\nimage(seq_len(ncol(matriz_cor)), seq_len(nrow(matriz_cor)),\n      t(matriz_cor[nrow(matriz_cor):1, ]),\n      col = colorRampPalette(c(\"#b2182b\", \"white\", \"#2166ac\"))(101),\n      zlim = c(-1, 1), axes = FALSE, xlab = \"\", ylab = \"\",\n      main = \"Correlaciones de Pearson\")\naxis(1, at = seq_len(ncol(matriz_cor)), labels = colnames(matriz_cor))\naxis(2, at = seq_len(nrow(matriz_cor)), labels = rev(rownames(matriz_cor)))\n\n\n\n\n\n\n\n\n\nif (requireNamespace(\"corrplot\", quietly = TRUE)) {\n  corrplot::corrplot(matriz_cor, method = \"circle\", type = \"lower\", addCoef.col = \"black\")\n}\n\n\n\n\n\n\n\nif (requireNamespace(\"ggcorrplot\", quietly = TRUE)) {\n  print(ggcorrplot::ggcorrplot(matriz_cor, type = \"lower\", lab = TRUE))\n}\n\n\n\n\n\n\n\n\nActividad. Identifique la correlación de mayor magnitud absoluta. Compare su signo con el patrón observado en la matriz de dispersión. Explique por qué correlación no implica causalidad.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#gráficos-de-líneas-series-temporales",
+    "href": "graficas_descriptivas.html#gráficos-de-líneas-series-temporales",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.13 Gráficos de líneas: series temporales",
+    "text": "3.13 Gráficos de líneas: series temporales\nUn gráfico de líneas conecta observaciones en un orden con significado, como el tiempo. Los datos bursátiles proporcionados contienen rendimientos, no niveles de los índices; por tanto, no debe interpretarse la altura como cotización.\n\nindices &lt;- indices[order(indices$Date), ]\nplot(indices$Date, indices$FCHI, type = \"l\", col = \"#2c6e91\", lwd = 2,\n     xlab = \"Fecha\", ylab = \"Rendimiento (unidad de la fuente)\",\n     main = \"Serie temporal: FCHI\")\nabline(h = 0, lty = 2, col = \"gray50\")\n\n\n\n\n\n\n\n\n\n3.13.1 Gráfico de líneas múltiples\n\nseries &lt;- c(\"FCHI\", \"GDAXI\", \"IBEX\")\nmatplot(indices$Date, as.matrix(indices[, series]), type = \"l\", lty = 1,\n        lwd = 2, col = c(\"#2c6e91\", \"#d17a22\", \"#31845b\"),\n        xlab = \"Fecha\", ylab = \"Rendimiento (unidad de la fuente)\",\n        main = \"Comparación de tres series de rendimientos\")\nabline(h = 0, lty = 2, col = \"gray50\")\nlegend(\"topright\", legend = series, col = c(\"#2c6e91\", \"#d17a22\", \"#31845b\"),\n       lty = 1, lwd = 2, bty = \"n\")\n\n\n\n\n\n\n\n\nActividad. Localice un periodo con fluctuaciones pronunciadas y compare la dirección de los cambios entre series. Distinga volatilidad visual, rendimiento acumulado y nivel de un índice: no son equivalentes.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#exploración-interactiva",
+    "href": "graficas_descriptivas.html#exploración-interactiva",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.14 Exploración interactiva",
+    "text": "3.14 Exploración interactiva\nLa aplicación siguiente permite cambiar la variable, el número de intervalos y las series representadas sin volver a ejecutar R. Las visualizaciones se generan en el navegador con JavaScript y Plotly; el código R anterior permanece disponible para reproducir los análisis.\n\n\nAbrir el explorador en una pestaña independiente",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#actividad-integradora",
+    "href": "graficas_descriptivas.html#actividad-integradora",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.15 Actividad integradora",
+    "text": "3.15 Actividad integradora\n\nElija una variable cualitativa y compare su representación en barras y sectores. Explique cuál comunica mejor las diferencias observadas.\nPara Tiempo, elabore histograma, polígono y ojiva usando los mismos límites de clase. Explique qué pregunta responde cada uno.\nCompare las distribuciones de Tiempo por Pais mediante diagramas de caja. Indique el tamaño de cada grupo y una limitación de la comparación.\nSeleccione dos variables de mtcars y compare el diagrama de dispersión con su correlación de Pearson.\nConstruya un gráfico de líneas con dos rendimientos bursátiles. Identifique un intervalo donde se muevan en sentidos diferentes.\nEntregue el código R, las gráficas y una interpretación breve de cada una, distinguiendo descripción de inferencia.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  },
+  {
+    "objectID": "graficas_descriptivas.html#consideraciones-de-reproducibilidad",
+    "href": "graficas_descriptivas.html#consideraciones-de-reproducibilidad",
+    "title": "3  Laboratorio 2. Gráficas de estadística descriptiva con R",
+    "section": "3.16 Consideraciones de reproducibilidad",
+    "text": "3.16 Consideraciones de reproducibilidad\nLas bases CSV se mantienen sin transformaciones de sus valores originales. Los gráficos dependen de los archivos incluidos en esta carpeta. Los paquetes opcionales (ggplot2, corrplot, ggcorrplot) se utilizan solo si están instalados; el resto funciona con R base. Los rendimientos bursátiles se presentan en la unidad registrada en el archivo porque no se ha verificado su escala original. Las representaciones interactivas requieren conexión para cargar Plotly desde su CDN.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Laboratorio 2. Gráficas de estadística descriptiva con R</span>"
+    ]
+  }
+]
